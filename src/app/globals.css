@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-graphik: var(--font-graphik-sans);
+  --font-cagliari: var(--font-cagliari-serif);
+}
+
+@layer components {
+  .text-gradient-color {
+    @apply bg-gradient-to-b from-[#8B48FB] to-[#8B48FB] inline-block text-transparent bg-clip-text;
+  }
+  .bg-gradient-color {
+    @apply bg-gradient-to-tl from-[#8B48FB] to-[#8B48FB];
+  }
+}
+
+@theme {
+  --color-primary-color: #ffffff;
+  --color-background-color: #f3f3f3;
+  --color-secondary-color: #8b48fb;
+  --color-base-color: #313233;
+  --color-secondbase-color: #28314e;
+  --color-third-color: #8b48fb;
+  --color-highlight: #5e6062;
+  --color-input-color: #5d5d5d;
+  --color-error: #e53935;
+  --color-success: #11c186;
+  --color-warning: #ffa500;
+}
+
+html,
+body {
+  font-family: var(--font-graphik-sans), sans-serif;
+  scroll-behavior: smooth;
+  background-color: #ffffff !important;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #8b48fb, #8b48fb);
+  margin-left: 2px;
+  margin-right: 2px;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ffffff;
+}
+
+/* ::-moz-selection {
+  color: #ffffff;
+  background: #273d62dd;
+}
+
+::selection {
+  color: #ffffff;
+  background: #273d62dd;
+} */
+
+/* Darken the Ant Design image preview mask */
+.ant-image-preview-root .ant-image-preview-mask {
+  background-color: rgba(0, 0, 0, 0.85) !important; /* darker */
+}
+
+.ant-image-preview-switch-left,
+.ant-image-preview-switch-right {
+  color: #ffffff !important;
+  background-color: #8b48fb55 !important;
+}
+.ant-image-preview-switch-left:hover,
+.ant-image-preview-switch-right:hover {
+  color: #ffffff !important;
+  background-color: #8b48fb !important;
+}
+
+.ant-image-preview-close {
+  color: #8b48fb !important;
+  background-color: #ffffff !important;
+}
+
+/** SIDEBAR: Only added a border to the left of the menu items and changed the background color of the selected item. */
+/* .ant-menu-item {
+  background-color: transparent !important;
+  border-left: 6px solid #8B48FB00 !important;
+  border-radius: 0px !important;
+  margin: 5px !important;
+}
+.ant-menu-item .ant-menu-item-title {
+  background-color: transparent !important;
+  border-left: 6px solid #8B48FB00 !important;
+  border-radius: 0px !important;
+  margin: 5px !important;
+}
+.ant-menu-item-selected {
+  background-color: transparent !important;
+  border-left: 6px solid #8B48FB !important;
+  border-radius: 0px !important;
+  margin: 5px !important;
+}
+.ant-menu-submenu .ant-menu-submenu-title {
+  background-color: transparent !important;
+  border-left: 6px solid #8B48FB00 !important;
+  border-radius: 0px !important;
+  margin: 5px !important;
+}
+
+.ant-menu-submenu-selected .ant-menu-submenu-title {
+  background-color: transparent !important;
+  border-left: 6px solid #8B48FB !important;
+  border-radius: 0px !important;
+}
+.ant-menu-submenu-selected .ant-menu-item {
+  border-left: 6px solid #8B48FB00 !important;
+  background-color: transparent !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  margin: 5px !important;
+  margin-bottom: 5px !important;
+  border-radius: 0px !important;
+}
+.ant-menu-submenu-selected .ant-menu-item-selected {
+  border-left: 6px solid #8B48FB00 !important;
+  background-color: transparent !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  margin: 5px !important;
+  margin-bottom: 5px !important;
+}
+.ant-menu-item-selected .ant-menu-title-content a {
+  color: #8B48FB !important;
+  font-weight: 700 !important;
+}
+.ant-menu-submenu-selected .ant-menu-item-selected a {
+  color: #8B48FB !important;
+}
+.ant-menu-submenu-selected .ant-menu-item-selected .ant-menu-item-icon {
+  color: #8B48FB !important;
+} */
+
+.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner {
+  background-color: #8b48fb !important;
+  color: #ffffff !important;
+}
+
+.ant-picker-now-btn {
+  color: #8b48fb !important;
+}
+
+.ant-picker-ok button {
+  background-color: #8b48fb !important;
+  color: #ffffff !important;
+}
+
+.ant-picker-calendar-mode-switch {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.ant-picker-calendar-header {
+  margin-bottom: 20px !important;
+  justify-content: flex-start !important;
+}
+
+.ant-badge-status-dot {
+  margin: 0px !important;
+  margin-top: 6px !important;
+  padding: 0px !important;
+  width: 7px !important;
+  height: 7px !important;
+}
+
+/* .ant-modal-mask {
+  z-index: 9999999 !important;
+}
+.ant-modal-wrap {
+  z-index: 9999999 !important;
+} */

@@ -1,0 +1,35 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import Image from 'next/image';
+import React from 'react';
+import { HiOutlineLocationMarker } from 'react-icons/hi';
+
+const PartnersCard = ({ partner }: { partner: any }) => {
+    return (
+        <div
+            className="relative rounded-2xl overflow-hidden aspect-[3/4] w-full max-w-[320px] sm:max-w-[400px] cursor-pointer group"
+        >
+            <Image
+                src={partner.image}
+                alt={partner.name}
+                fill
+                fetchPriority='high'
+                priority={true}
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            {/* Bottom gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            {/* Text */}
+            <div className="absolute bottom-0 left-0 right-0 p-4">
+                <p className="text-white font-bold font-cagliari text-base sm:text-lg leading-tight">
+                    {partner.name}
+                </p>
+                <p className="text-white/80 text-xs sm:text-sm flex items-center gap-1 mt-1">
+                    <HiOutlineLocationMarker className="shrink-0" />
+                    {partner.location}
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export default PartnersCard;

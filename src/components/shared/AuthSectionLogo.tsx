@@ -1,0 +1,38 @@
+
+import Image from "next/image";
+import Link from "next/link";
+import { IoIosArrowRoundBack } from "react-icons/io";
+import { AllImages } from "../../../public/assets/AllImages";
+
+const AuthSectionLogo = ({
+  skip = false,
+  showLogo = false,
+}: {
+  skip?: boolean;
+  showLogo?: boolean;
+}) => {
+  return (
+    <div className={`${skip ? "hidden" : "block"} mt-10`}>
+      {showLogo ? (
+        <Link href="/join">
+          <Image
+            src={AllImages.logo}
+            alt="Frafol Logo"
+            width={1000}
+            height={1000}
+            className="w-40 h-auto"
+          />
+        </Link>
+      ) : (
+        <div className="">
+          <IoIosArrowRoundBack
+            onClick={() => window.history.back()}
+            className="text-3xl text-secondary-color font-extrabold cursor-pointer"
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AuthSectionLogo;
