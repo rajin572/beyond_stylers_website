@@ -11,6 +11,7 @@ import GradientCard from "@/components/shared/GradientCard";
 import { AllImages } from "../../../public/assets/AllImages";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { loginUser } from "@/service/AuthService";
+import Cookies from "js-cookie";
 
 interface SignInValues {
     email: string;
@@ -31,6 +32,9 @@ const SignIn = () => {
             }
         );
         if (res?.success) {
+            Cookies.remove("bsw_forget_token");
+            Cookies.remove("bsw_forgot_otp_match_token");
+            Cookies.remove("bsw_signup_token");
             router.push("/");
         }
     };

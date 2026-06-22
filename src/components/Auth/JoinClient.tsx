@@ -1,7 +1,7 @@
 "use client";
 import { Form } from "antd";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MdOutlineEmail, MdPassword } from "react-icons/md";
 import { RiPhoneLine } from "react-icons/ri";
 import Image from "next/image";
@@ -12,6 +12,7 @@ import AuthSectionTemplate from "@/components/shared/AuthSectionTemplet";
 import { AllImages } from "../../../public/assets/AllImages";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { registerUser } from "@/service/AuthService";
+import Cookies from "js-cookie";
 
 interface FormValues {
     firstName: string;
@@ -26,13 +27,17 @@ const JoinClient = () => {
     const [form] = Form.useForm();
     const router = useRouter();
 
+    const myRoute = usePathname();
+    const path = myRoute.split('/').filter(Boolean).pop()
+
     const onFinish = async (values: FormValues) => {
+
         const data = {
-            firstName: values.firstName,
-            lastName: values.lastName,
+            fullName: values.firstName + " " + values.lastName,
             email: values.email,
             mobile: values.mobile,
-            password: values.repeatPassword
+            password: values.repeatPassword,
+            role: path === "client" && "user",
         };
 
         const res = await tryCatchWrapper(
@@ -43,7 +48,11 @@ const JoinClient = () => {
                 toastSuccessMessage: "OTP sent To your email!",
             }
         );
+        console.log(res)
         if (res?.success) {
+            Cookies.remove("bsw_forget_token");
+            Cookies.remove("bsw_access_token");
+            Cookies.remove("bsw_forgot_otp_match_token");
             form.resetFields();
             router.push("/join/client/otp-verify");
         }

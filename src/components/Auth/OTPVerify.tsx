@@ -29,6 +29,9 @@ const OTPVerify = () => {
             }
         );
         if (res?.success) {
+            Cookies.remove("bsw_forget_token");
+            Cookies.remove("bsw_access_token");
+            Cookies.remove("bsw_signup_token");
             router.push("/forgot-password/update-password");
         }
     };

@@ -31,7 +31,7 @@ const SignUpOtp = () => {
     const handleResendOtp = async () => {
         await tryCatchWrapper(
             resendOtp,
-            { body: { purpose: "email-verification" } },
+            { body: { purpose: "create" } },
             {
                 toastLoadingMessage: "wait a moment...",
                 toastSuccessMessage: "OTP sent successfully!",

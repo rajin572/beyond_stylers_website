@@ -33,6 +33,9 @@ const ForgotPassword = () => {
             }
         );
         if (res?.success) {
+            Cookies.remove("bsw_signup_token");
+            Cookies.remove("bsw_access_token");
+            Cookies.remove("bsw_forgot_otp_match_token");
             form.resetFields();
             router.push("/forgot-password/otp-verify");
         }

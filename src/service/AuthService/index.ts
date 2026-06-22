@@ -83,22 +83,21 @@ export const resendOtp = async (
     }
 ) => {
   try {
+    const queryString = new URLSearchParams(req.body as Record<string, string>).toString();
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/otp/resend-otp`,
+      `${process.env.NEXT_PUBLIC_BASE_API}/otp/resend-email-otp?${queryString}`,
       {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           token:
-            req?.body?.purpose === "email-verification"
+            req?.body?.purpose === "create"
               ? (await cookies()).get("bsw_signup_token")!.value
               : (await cookies()).get("bsw_forget_token")!.value,
         },
-        body: JSON.stringify(req.body),
       }
     );
     const result = await res.json();
-
     // if (result.success) {
     //   (await cookies()).set("bsw_signup_token", result.data, {
     //     path: "/",
@@ -213,7 +212,7 @@ export const forgetPasswordOtp = async (
       (await cookies()).delete("bsw_forget_token");
       (await cookies()).set(
         "bsw_forgot_otp_match_token",
-        result.data?.accessToken,
+        result.data,
         {
           path: "/",
           expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour

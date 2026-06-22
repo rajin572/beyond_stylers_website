@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AllImages } from "../../../public/assets/AllImages";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Button, Dropdown, MenuProps } from "antd";
 import * as motion from "motion/react-client";
 import { useScroll, useMotionValueEvent } from "motion/react";
@@ -17,6 +17,8 @@ import { FaRegHeart } from "react-icons/fa";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
 import { useGetUserData } from "@/context/useGetUserData";
+import { logout } from "@/service/AuthService";
+import { ISignInUser } from "@/types";
 
 
 const allNotifications = [
@@ -36,11 +38,8 @@ const allNotifications = [
 
 const Navbar = () => {
   const path = usePathname();
-  // const router = useRouter();
-  // const userData: ISignInUser | null = useGetUserData();
-
-  const userData = useGetUserData();
-  // const userData = null;
+  const router = useRouter();
+  const userData: ISignInUser | null = useGetUserData();
 
   const isHomeLike = path === "/";
 
@@ -79,12 +78,11 @@ const Navbar = () => {
   }, [mobileMenuOpen]);
 
   const handleLogOut = () => {
-    console.log("haha Logout")
-    // logout();
-    // router.push("/");
-    // setTimeout(() => {
-    //   router.refresh();
-    // }, 1000);
+    logout();
+    router.push("/");
+    setTimeout(() => {
+      router.refresh();
+    }, 1000);
   };
 
 

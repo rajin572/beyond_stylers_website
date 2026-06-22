@@ -11,6 +11,7 @@ import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
 import { changePassword } from "@/service/AuthService";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import Cookies from "js-cookie";
 
 interface UpdatePasswordValues {
     password: string;
@@ -24,13 +25,21 @@ const UpdatePassword = () => {
     const onFinish = async (values: UpdatePasswordValues) => {
         const res = await tryCatchWrapper(
             changePassword,
-            { body: values },
+            {
+                body: {
+                    newPassword: values.password,
+                    confirmPassword: values.confirmPassword,
+                }
+            },
             {
                 toastLoadingMessage: "wait a moment...",
                 toastSuccessMessage: "Password changed successfully!",
             }
         );
         if (res?.success) {
+            Cookies.remove("bsw_forget_token");
+            Cookies.remove("bsw_access_token");
+            Cookies.remove("bsw_signup_token");
             form.resetFields();
             router.push("/forgot-password/password-reset-success");
         }
