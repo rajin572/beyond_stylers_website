@@ -6,7 +6,7 @@ import { getBaseUrl } from "../../helpers/config/envConfig";
 const baseQuery = fetchBaseQuery({
   baseUrl: getBaseUrl(),
   prepareHeaders: (headers) => {
-    const token = Cookies.get("beyondMainAccessToken");
+    const token = Cookies.get("bsw_access_token");
 
     if (token) {
       headers.set("authorization", `Bearer ${token}`);

@@ -94,7 +94,7 @@ const SpecialistServices = () => {
 
     const handleBook = (service: Service) => {
         const token =
-            Cookies.get("beyondMainAccessToken") || Cookies.get("frafolMainAccessToken");
+            Cookies.get("bsw_access_token") || Cookies.get("bsw_access_token");
         const user = token ? decodedToken(token) : null;
 
         if (user) {

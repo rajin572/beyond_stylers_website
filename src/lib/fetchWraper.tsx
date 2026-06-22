@@ -1,34 +1,25 @@
-// import { getAuthToken } from "./getAuthToken";
+import { getAuthToken } from "./getAuthToken";
 import { getBaseUrl } from "@/helpers/config/envConfig";
 
 // Custom fetch wrapper to handle Authorization token injection and refresh
 const baseUrl = getBaseUrl();
-if (!baseUrl) throw new Error('NEXT_PUBLIC_API_URL is not defined');
-
 export const fetchWithAuth = async (url: string, options: RequestInit = {}) => {
     try {
-        // const accessToken = await getAuthToken();
+        const accessToken = await getAuthToken();
 
-        // Add the Authorization header to the request
+        // Add the Authorization header only when a token exists
         const headers = {
             ...options.headers,
-            // Authorization: `${accessToken}`,
+            ...(accessToken ? { Authorization: `${accessToken}` } : {}),
         };
-        const body = { ...options }
-        console.log(body)
+
 
         // Make the request
         //* Right now I make it const but when I use refresh token it will be changed to let
-        // const response = await fetch(baseUrl + url, {
-        //     ...options,
-        //     headers,
-        // });
-        const response = await fetch(url, {
+        const response = await fetch(baseUrl + url, {
             ...options,
             headers,
         });
-
-        console.log()
 
         // Check if the access token expired (401 Unauthorized)
         // if (response.status === 401) {

@@ -17,7 +17,7 @@ const AuthSectionLogo = ({
         <Link href="/join">
           <Image
             src={AllImages.logo}
-            alt="Frafol Logo"
+            alt="Beyond Logo"
             width={1000}
             height={1000}
             className="w-40 h-auto"
