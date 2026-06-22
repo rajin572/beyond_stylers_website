@@ -25,11 +25,15 @@ const inputStructure = [
         placeholder: "Enter your new password",
         labelClassName: "!font-medium",
         inputClassName: "!py-2",
-        rules: [{ required: true, message: "Password is required" }, { min: 8, message: "Password must be at least 8 characters" },
-        {
-            pattern: /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>])/,
-            message: "Password must include at least one uppercase letter and one special character",
-        },],
+        rules: [
+            { required: true, message: "Password is required" },
+            { min: 8, message: "Password must be at least 8 characters" },
+            { pattern: /[A-Z]/, message: "Password must contain at least one uppercase letter" },
+            { pattern: /[a-z]/, message: "Password must contain at least one lowercase letter" },
+            { pattern: /[0-9]/, message: "Password must contain at least one number" },
+            { pattern: /[^A-Za-z0-9]/, message: "Password must contain at least one special character" },
+        ],
+
         showPasswordToggle: true,
     },
     {

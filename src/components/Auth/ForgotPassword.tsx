@@ -10,14 +10,32 @@ import ReusableForm from "@/components/ui/Form/ReuseForm";
 import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { forgetPassword } from "@/service/AuthService";
+
+interface ForgotPasswordValues {
+    email: string;
+}
 
 const ForgotPassword = () => {
     const [form] = Form.useForm();
     const router = useRouter();
 
-    const onFinish = (values: { email: string }) => {
-        Cookies.set("beyondStylers_forgetEmail", JSON.stringify(values.email));
-        router.push("/forgot-password/otp-verify");
+    const onFinish = async (values: ForgotPasswordValues) => {
+        Cookies.set("bsw_forgetEmail", JSON.stringify(values.email));
+
+        const res = await tryCatchWrapper(
+            forgetPassword,
+            { body: values },
+            {
+                toastLoadingMessage: "wait a moment...",
+                toastSuccessMessage: "OTP sent To your email!",
+            }
+        );
+        if (res?.success) {
+            form.resetFields();
+            router.push("/forgot-password/otp-verify");
+        }
     };
 
     return (

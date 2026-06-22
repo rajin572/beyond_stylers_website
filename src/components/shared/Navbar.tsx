@@ -16,6 +16,7 @@ import { LuCalendarDays } from "react-icons/lu";
 import { FaRegHeart } from "react-icons/fa";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
+import { useGetUserData } from "@/context/useGetUserData";
 
 
 const allNotifications = [
@@ -38,10 +39,7 @@ const Navbar = () => {
   // const router = useRouter();
   // const userData: ISignInUser | null = useGetUserData();
 
-  const userData = {
-    name: "John Doe",
-    email: "H4y0K@example.com",
-  };
+  const userData = useGetUserData();
   // const userData = null;
 
   const isHomeLike = path === "/";

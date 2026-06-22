@@ -6,20 +6,42 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import Cookies from "js-cookie";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
+import OTPInput from "react-otp-input";
+import { useState } from "react";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { forgetPasswordOtp, resendOtp } from "@/service/AuthService";
 
 const OTPVerify = () => {
     const router = useRouter();
+    const [otp, setOtp] = useState("");
 
     const forgottenEmail = JSON.parse(
-        Cookies.get("beyondStylers_forgetEmail") || '"your email"'
+        Cookies.get("bsw_forgetEmail") || ''
     );
 
-    const handleOpenEmail = () => {
-        router.push("/forgot-password/update-password");
+    const handleForgetOtpVerify = async () => {
+        const res = await tryCatchWrapper(
+            forgetPasswordOtp,
+            { body: { otp } },
+            {
+                toastLoadingMessage: "Verifying...",
+                toastSuccessMessage: "Verified successfully!",
+            }
+        );
+        if (res?.success) {
+            router.push("/forgot-password/update-password");
+        }
     };
 
     const handleResendOtp = async () => {
-        // resend OTP logic
+        await tryCatchWrapper(
+            resendOtp,
+            { body: { purpose: "forget-password" } },
+            {
+                toastLoadingMessage: "wait a moment...",
+                toastSuccessMessage: "OTP sent successfully!",
+            }
+        );
     };
 
     return (
@@ -48,12 +70,23 @@ const OTPVerify = () => {
                     </div>
 
                     {/* Action */}
+                    {/* OTP Input */}
+                    <OTPInput
+                        value={otp}
+                        onChange={setOtp}
+                        numInputs={6}
+                        renderInput={(props) => <input {...props} required />}
+                        inputStyle="!w-9 !h-11 sm:!w-12 sm:!h-14 lg:!w-14 lg:!h-16 text-base sm:text-xl lg:text-2xl font-semibold !bg-primary-color border !border-base-color/30 rounded-lg mx-1 sm:mx-1.5 !text-base-color focus:!border-secondary-color outline-none"
+                    />
+
+                    {/* Verify Button */}
                     <ReuseButton
                         variant="secondary"
                         className="w-full"
-                        onClick={handleOpenEmail}
+                        onClick={handleForgetOtpVerify}
+                        disabled={otp.length < 6}
                     >
-                        Open email app
+                        Verify OTP
                     </ReuseButton>
 
                     {/* Resend */}

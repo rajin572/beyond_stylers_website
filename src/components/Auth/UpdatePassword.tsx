@@ -9,14 +9,31 @@ import ReusableForm from "@/components/ui/Form/ReuseForm";
 import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
+import { changePassword } from "@/service/AuthService";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+
+interface UpdatePasswordValues {
+    password: string;
+    confirmPassword: string;
+}
 
 const UpdatePassword = () => {
     const [form] = Form.useForm();
     const router = useRouter();
 
-    const onFinish = (values: { password: string; confirmPassword: string }) => {
-        console.log(values);
-        router.push("/forgot-password/password-reset-success");
+    const onFinish = async (values: UpdatePasswordValues) => {
+        const res = await tryCatchWrapper(
+            changePassword,
+            { body: values },
+            {
+                toastLoadingMessage: "wait a moment...",
+                toastSuccessMessage: "Password changed successfully!",
+            }
+        );
+        if (res?.success) {
+            form.resetFields();
+            router.push("/forgot-password/password-reset-success");
+        }
     };
 
     return (
@@ -55,6 +72,10 @@ const UpdatePassword = () => {
                                 rules={[
                                     { required: true, message: "Password is required" },
                                     { min: 8, message: "Password must be at least 8 characters" },
+                                    { pattern: /[A-Z]/, message: "Password must contain at least one uppercase letter" },
+                                    { pattern: /[a-z]/, message: "Password must contain at least one lowercase letter" },
+                                    { pattern: /[0-9]/, message: "Password must contain at least one number" },
+                                    { pattern: /[^A-Za-z0-9]/, message: "Password must contain at least one special character" },
                                 ]}
                             />
                             <p className="text-xs sm:text-sm text-gray-500 -mt-4 mb-4">

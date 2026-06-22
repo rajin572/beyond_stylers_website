@@ -7,19 +7,36 @@ import { TbMailFilled } from "react-icons/tb";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { registerUserOtp, resendOtp } from "@/service/AuthService";
 
 const SignUpOtp = () => {
     const router = useRouter();
     const [otp, setOtp] = useState("");
 
-    const handleVerify = () => {
-        if (otp.length === 6) {
-            router.push("/");
+    const handleOTPSubmit = async () => {
+        const res = await tryCatchWrapper(
+            registerUserOtp,
+            { body: { otp } },
+            {
+                toastLoadingMessage: "Verifying...",
+                toastSuccessMessage: "Verified successfully!",
+            }
+        );
+        if (res?.success) {
+            router.push("/sign-in");
         }
     };
 
-    const handleResend = () => {
-        // resend OTP logic
+    const handleResendOtp = async () => {
+        await tryCatchWrapper(
+            resendOtp,
+            { body: { purpose: "email-verification" } },
+            {
+                toastLoadingMessage: "wait a moment...",
+                toastSuccessMessage: "OTP sent successfully!",
+            }
+        );
     };
 
     return (
@@ -59,7 +76,7 @@ const SignUpOtp = () => {
                     <ReuseButton
                         variant="secondary"
                         className="w-full"
-                        onClick={handleVerify}
+                        onClick={handleOTPSubmit}
                         disabled={otp.length < 6}
                     >
                         Verify OTP
@@ -69,7 +86,7 @@ const SignUpOtp = () => {
                     <p className="text-xs sm:text-sm lg:text-base text-gray-500">
                         Didn&apos;t receive code?{" "}
                         <span
-                            onClick={handleResend}
+                            onClick={handleResendOtp}
                             className="text-secondary-color font-semibold cursor-pointer hover:underline"
                         >
                             Click to resend

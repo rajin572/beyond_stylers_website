@@ -5,6 +5,12 @@ import { fetchWithAuth } from "@/lib/fetchWraper";
 import { jwtDecode } from "jwt-decode";
 import { cookies } from "next/headers";
 
+type ResendOtpBody = {
+  purpose?: string;
+  [key: string]: any;
+};
+
+
 export const registerUser = async (
   req = {
     body: {},
@@ -36,6 +42,7 @@ export const registerUser = async (
     return Error(error);
   }
 };
+
 export const registerUserOtp = async (
   req = {
     body: {},
@@ -64,10 +71,6 @@ export const registerUserOtp = async (
   } catch (error: any) {
     return Error(error);
   }
-};
-type ResendOtpBody = {
-  purpose?: string;
-  [key: string]: any;
 };
 
 export const resendOtp = async (
@@ -315,6 +318,7 @@ export const changeUserPassword = async (
     return Error(error);
   }
 };
+
 export const switchRole = async () => {
   try {
     const res = await fetchWithAuth(`/users/switch-role`, {

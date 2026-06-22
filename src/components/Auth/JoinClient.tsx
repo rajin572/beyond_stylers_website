@@ -10,14 +10,43 @@ import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import AuthSectionTemplate from "@/components/shared/AuthSectionTemplet";
 import { AllImages } from "../../../public/assets/AllImages";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { registerUser } from "@/service/AuthService";
+
+interface FormValues {
+    firstName: string;
+    lastName: string;
+    email: string;
+    mobile: string;
+    password: string;
+    repeatPassword: string
+}
 
 const JoinClient = () => {
     const [form] = Form.useForm();
     const router = useRouter();
 
-    const onFinish = (values: { firstName: string; lastName: string; email: string; mobile: string; password: string; repeatPassword: string }) => {
-        console.log(values);
-        router.push("/join/client/otp-verify");
+    const onFinish = async (values: FormValues) => {
+        const data = {
+            firstName: values.firstName,
+            lastName: values.lastName,
+            email: values.email,
+            mobile: values.mobile,
+            password: values.repeatPassword
+        };
+
+        const res = await tryCatchWrapper(
+            registerUser,
+            { body: data },
+            {
+                toastLoadingMessage: "Creating account...",
+                toastSuccessMessage: "OTP sent To your email!",
+            }
+        );
+        if (res?.success) {
+            form.resetFields();
+            router.push("/join/client/otp-verify");
+        }
     };
 
     return (
@@ -75,6 +104,10 @@ const JoinClient = () => {
                                 rules={[
                                     { required: true, message: "Password is required" },
                                     { min: 8, message: "Password must be at least 8 characters" },
+                                    { pattern: /[A-Z]/, message: "Password must contain at least one uppercase letter" },
+                                    { pattern: /[a-z]/, message: "Password must contain at least one lowercase letter" },
+                                    { pattern: /[0-9]/, message: "Password must contain at least one number" },
+                                    { pattern: /[^A-Za-z0-9]/, message: "Password must contain at least one special character" },
                                 ]}
                             />
                             <ReuseInput

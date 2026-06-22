@@ -9,14 +9,30 @@ import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
 import { AllImages } from "../../../public/assets/AllImages";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { loginUser } from "@/service/AuthService";
+
+interface SignInValues {
+    email: string;
+    password: string;
+}
 
 const SignIn = () => {
     const [form] = Form.useForm();
     const router = useRouter();
 
-    const onFinish = (values: { email: string; password: string }) => {
-        console.log(values);
-        router.push("/");
+    const onFinish = async (values: SignInValues) => {
+        const res = await tryCatchWrapper(
+            loginUser,
+            { body: values },
+            {
+                toastLoadingMessage: "Signing in...",
+                toastSuccessMessage: "Signed in successfully!",
+            }
+        );
+        if (res?.success) {
+            router.push("/");
+        }
     };
 
     return (
