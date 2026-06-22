@@ -5,69 +5,38 @@ import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReusableForm from "@/components/ui/Form/ReuseForm";
 import Image from "next/image";
 import { MdOutlineEmail } from "react-icons/md";
-import { LuPhone } from "react-icons/lu";
+import { LuPhone, LuUser } from "react-icons/lu";
 import { IoCameraOutline, IoClose } from "react-icons/io5";
 import { Button, Form, Upload } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AllImages } from "../../../../public/assets/AllImages";
-
-const inputStructure = [
-    {
-        name: "firstName",
-        type: "text",
-        inputType: "normal",
-        label: "First Name",
-        placeholder: "Enter your first name",
-        labelClassName: "!font-medium !text-secondary-color",
-        inputClassName: "!py-2 !w-full",
-        rules: [{ required: true, message: "First name is required" }],
-        disabled: false,
-    },
-    {
-        name: "lastName",
-        type: "text",
-        inputType: "normal",
-        label: "Last Name",
-        placeholder: "Enter your last name",
-        labelClassName: "!font-medium !text-secondary-color",
-        inputClassName: "!py-2 !w-full",
-        rules: [{ required: true, message: "Last name is required" }],
-        disabled: false,
-    },
-    {
-        name: "email",
-        type: "email",
-        inputType: "normal",
-        label: "Email",
-        placeholder: "Enter your email",
-        labelClassName: "!font-medium !text-secondary-color",
-        inputClassName: "!py-2 !w-full disabled:!text-base-color disabled:!border-input-color/60 disabled:!bg-input-color/10",
-        prefix: <MdOutlineEmail className="mr-1 text-secondary-color" />,
-        rules: [{ required: true, type: "email", message: "Valid email is required" }],
-        disabled: true,
-    },
-    {
-        name: "mobile",
-        type: "text",
-        inputType: "tel",
-        label: "Mobile",
-        placeholder: "+44 7700 900000",
-        labelClassName: "!font-medium !text-secondary-color",
-        inputClassName: "!py-2 !w-full",
-        prefix: <LuPhone className="mr-1 text-secondary-color" />,
-        rules: [{ required: true, message: "Mobile is required" }],
-        disabled: false,
-    },
-];
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { updateProfile } from "@/service/ProfileService/ProfileServiceApi";
+import { useGetUserData } from "@/context/useGetUserData";
+import { getServerUrl } from "@/helpers/config/envConfig";
 
 const EditProfileTab = () => {
     const [form] = Form.useForm();
+    const userData = useGetUserData();
     const [imageUrl, setImageUrl] = useState<string>(AllImages.dummyProfile?.src);
     const [isCustomImage, setIsCustomImage] = useState(false);
 
+    useEffect(() => {
+        if (userData) {
+            form.setFieldsValue({
+                fullName: userData.fullName,
+                email: userData.email,
+                mobile: userData.phone,
+            });
+            if (userData.profileImage) {
+                setImageUrl(getServerUrl() + userData.profileImage);
+            }
+        }
+    }, [userData, form]);
+
     const handleImageUpload = (info: any) => {
         if (info.file.status === "removed") {
-            setImageUrl(AllImages.dummyProfile?.src);
+            setImageUrl(userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile?.src);
             setIsCustomImage(false);
         } else {
             const file = info.file.originFileObj || info.file;
@@ -79,18 +48,33 @@ const EditProfileTab = () => {
     };
 
     const handleRemoveImage = () => {
-        setImageUrl(AllImages.dummyProfile?.src);
+        setImageUrl(userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile?.src);
         setIsCustomImage(false);
         form.setFieldValue("image", null);
     };
 
-    const handleFinish = (values: any) => {
+    const handleFinish = async (values: any) => {
+        const submissionData = {
+            fullName: values.fullName,
+            phone: values.mobile,
+        };
+
         const formData = new FormData();
-        formData.append("data", JSON.stringify(values));
+        formData.append("data", JSON.stringify(submissionData));
+
         if (values?.image?.file?.originFileObj) {
-            formData.append("image", values.image.file.originFileObj);
+            formData.append("profileImage", values.image.file.originFileObj);
         }
-        console.log("Edit Profile:", values);
+
+        await tryCatchWrapper(
+            updateProfile,
+            { body: formData },
+            {
+                toastLoadingMessage: "Updating profile...",
+                toastSuccessMessage: "Profile updated successfully!",
+                toastErrorMessage: "Something went wrong! Please try again.",
+            }
+        );
     };
 
     return (
@@ -108,7 +92,7 @@ const EditProfileTab = () => {
                             src={imageUrl}
                             alt="Profile"
                         />
-                        <Form.Item name="image" className="!mb-0">
+                        <Form.Item name="image" className="mb-0!">
                             <Upload
                                 customRequest={(options) => {
                                     setTimeout(() => {
@@ -122,7 +106,7 @@ const EditProfileTab = () => {
                             >
                                 <button
                                     type="button"
-                                    className="bg-secondary-color p-2 !border-none absolute bottom-8 right-1 rounded-full cursor-pointer shadow-lg"
+                                    className="bg-secondary-color p-2 border-none! absolute bottom-8 right-1 rounded-full cursor-pointer shadow-lg"
                                 >
                                     <IoCameraOutline className="w-5 h-5 text-primary-color" />
                                 </button>
@@ -140,22 +124,36 @@ const EditProfileTab = () => {
                     </div>
                 </div>
 
-                {/* Inputs */}
-                {inputStructure.map((input) => (
-                    <ReuseInput
-                        key={input.name}
-                        name={input.name}
-                        type={input.type}
-                        inputType={input.inputType}
-                        label={input.label}
-                        placeholder={input.placeholder}
-                        labelClassName={input.labelClassName}
-                        inputClassName={input.inputClassName}
-                        prefix={input.prefix}
-                        disabled={input.disabled}
-                        rules={input.rules as any}
-                    />
-                ))}
+                <ReuseInput
+                    name="fullName"
+                    label="Full Name"
+                    placeholder="Enter your full name"
+                    labelClassName="!font-medium !text-secondary-color"
+                    inputClassName="!py-2 !w-full"
+                    prefix={<LuUser className="mr-1 text-secondary-color" />}
+                    rules={[{ required: true, message: "Full name is required" }]}
+                />
+                <ReuseInput
+                    name="email"
+                    type="email"
+                    label="Email"
+                    placeholder="Enter your email"
+                    labelClassName="!font-medium !text-secondary-color"
+                    inputClassName="!py-2 !w-full disabled:!text-base-color disabled:!border-input-color/60 disabled:!bg-input-color/10"
+                    prefix={<MdOutlineEmail className="mr-1 text-secondary-color" />}
+                    rules={[{ required: true, type: "email", message: "Valid email is required" }]}
+                    disabled={true}
+                />
+                <ReuseInput
+                    name="mobile"
+                    inputType="tel"
+                    label="Mobile"
+                    placeholder="+44 7700 900000"
+                    labelClassName="!font-medium !text-secondary-color"
+                    inputClassName="!py-2 !w-full"
+                    prefix={<LuPhone className="mr-1 text-secondary-color" />}
+                    rules={[{ required: true, message: "Mobile is required" }]}
+                />
 
                 <Button
                     htmlType="submit"

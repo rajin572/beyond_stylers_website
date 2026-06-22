@@ -1,16 +1,16 @@
 interface ISignInUser {
   userId: string;
-  name: string;
-  sureName: string;
-  companyName: string;
-  profileImage: string;
-  email: string;
   role: string;
-  switchRole: string;
-  hasActiveSubscription: boolean;
-  subscriptionDays: number;
-  iat: number; // issued at (UNIX timestamp)
-  exp: number; // expiration time (UNIX timestamp)
+  fullName: string;
+  profileImage: string | null;
+  coverPhoto: string | null;
+  email: string;
+  phone: string;
+  googleId: string | null;
+  isVerifiedByAdmin: boolean;
+  isProfileCompleted: boolean;
+  iat: number;
+  exp: number;
 }
 
 export type { ISignInUser };

@@ -4,6 +4,8 @@
 import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReusableForm from "@/components/ui/Form/ReuseForm";
 import { Button, Form, FormInstance } from "antd";
+import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { changeUserPassword } from "@/service/AuthService/AuthServiceAPi";
 
 const inputStructure = [
     {
@@ -33,7 +35,6 @@ const inputStructure = [
             { pattern: /[0-9]/, message: "Password must contain at least one number" },
             { pattern: /[^A-Za-z0-9]/, message: "Password must contain at least one special character" },
         ],
-
         showPasswordToggle: true,
     },
     {
@@ -66,8 +67,25 @@ const inputStructure = [
 const ChangePasswordTab = () => {
     const [form] = Form.useForm();
 
-    const handleFinish = (values: any) => {
-        console.log("Change Password:", values);
+    const handleFinish = async (values: any) => {
+        const res = await tryCatchWrapper(
+            changeUserPassword,
+            {
+                body: {
+                    oldPassword: values.currentPassword,
+                    newPassword: values.newPassword,
+                },
+            },
+            {
+                toastLoadingMessage: "Changing password...",
+                toastSuccessMessage: "Password changed successfully!",
+                toastErrorMessage: "Something went wrong! Please try again.",
+            }
+        );
+
+        if (res?.success) {
+            form.resetFields();
+        }
     };
 
     return (

@@ -35,7 +35,7 @@ const JoinClient = () => {
         const data = {
             fullName: values.firstName + " " + values.lastName,
             email: values.email,
-            mobile: values.mobile,
+            phone: values.mobile,
             password: values.repeatPassword,
             role: path === "client" && "user",
         };

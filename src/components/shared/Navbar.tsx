@@ -19,6 +19,7 @@ import { MdNotificationsActive } from "react-icons/md";
 import { useGetUserData } from "@/context/useGetUserData";
 import { logout } from "@/service/AuthService/AuthServiceAPi";
 import { ISignInUser } from "@/types";
+import { getServerUrl } from "@/helpers/config/envConfig";
 
 
 const allNotifications = [
@@ -146,7 +147,7 @@ const Navbar = () => {
       label: (
         <div className="flex items-center gap-3 px-1 py-2 border-b border-gray-100 mb-1">
           <Image
-            src={AllImages.dummyProfile}
+            src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
             alt="profile_img"
             width={1000}
             height={1000}
@@ -156,7 +157,7 @@ const Navbar = () => {
           />
           <div className="flex flex-col">
             <span className="font-semibold text-[#2B4257] text-sm leading-tight">
-              {userData?.name}
+              {userData?.fullName}
             </span>
             <span className="text-gray-400 text-xs leading-tight">
               {userData?.email}
@@ -352,8 +353,7 @@ const Navbar = () => {
                   className="cursor-pointer"
                 >
                   <Image
-                    // src={userData?.profileImage ? serverUrl + userData?.profileImage : AllImages.dummyProfile}
-                    src={AllImages.dummyProfile}
+                    src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
                     alt="profile_img"
                     width={1000}
                     height={1000}
@@ -418,8 +418,7 @@ const Navbar = () => {
                   className="cursor-pointer"
                 >
                   <Image
-                    // src={userData?.profileImage ? serverUrl + userData?.profileImage : AllImages.dummyProfile}
-                    src={AllImages.dummyProfile}
+                    src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
                     alt="profile_img"
                     width={1000}
                     height={1000}

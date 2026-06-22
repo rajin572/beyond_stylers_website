@@ -307,6 +307,8 @@ export const changeUserPassword = async (
     });
     const result = await res.json();
 
+    console.log(result)
+
     if (result.success) {
       (await cookies()).delete("bsw_access_token");
       (await cookies()).delete("bsw_refresh_token");

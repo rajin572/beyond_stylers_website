@@ -23,17 +23,8 @@ export const updateProfile = async (
       const threeMonths = 1000 * 60 * 60 * 24 * 30 * 3; // 3 months in milliseconds
 
       (await cookies()).set(
-        "frafolMainAccessToken",
+        "bsw_access_token",
         result?.data?.accessToken,
-        {
-          path: "/",
-          expires: new Date(Date.now() + threeMonths),
-        },
-      );
-
-      (await cookies()).set(
-        "frafolMainRefreshToken",
-        result?.data?.refreshToken,
         {
           path: "/",
           expires: new Date(Date.now() + threeMonths),
