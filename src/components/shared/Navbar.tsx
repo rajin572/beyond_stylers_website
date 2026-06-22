@@ -17,7 +17,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
 import { useGetUserData } from "@/context/useGetUserData";
-import { logout } from "@/service/AuthService";
+import { logout } from "@/service/AuthService/AuthServiceAPi";
 import { ISignInUser } from "@/types";
 
 

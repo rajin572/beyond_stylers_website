@@ -11,7 +11,7 @@ import ReuseButton from "@/components/ui/Button/ReuseButton";
 import AuthSectionTemplate from "@/components/shared/AuthSectionTemplet";
 import { AllImages } from "../../../public/assets/AllImages";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
-import { registerUser } from "@/service/AuthService";
+import { registerUser } from "@/service/AuthService/AuthServiceAPi";
 import Cookies from "js-cookie";
 
 interface FormValues {

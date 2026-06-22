@@ -9,7 +9,7 @@ import ReusableForm from "@/components/ui/Form/ReuseForm";
 import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
-import { changePassword } from "@/service/AuthService";
+import { changePassword } from "@/service/AuthService/AuthServiceAPi";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import Cookies from "js-cookie";
 

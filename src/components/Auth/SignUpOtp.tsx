@@ -8,7 +8,7 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
-import { registerUserOtp, resendOtp } from "@/service/AuthService";
+import { registerUserOtp, resendOtp } from "@/service/AuthService/AuthServiceAPi";
 
 const SignUpOtp = () => {
     const router = useRouter();

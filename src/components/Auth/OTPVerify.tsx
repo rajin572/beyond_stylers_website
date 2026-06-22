@@ -9,7 +9,7 @@ import GradientCard from "@/components/shared/GradientCard";
 import OTPInput from "react-otp-input";
 import { useState } from "react";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
-import { forgetPasswordOtp, resendOtp } from "@/service/AuthService";
+import { forgetPasswordOtp, resendOtp } from "@/service/AuthService/AuthServiceAPi";
 
 const OTPVerify = () => {
     const router = useRouter();

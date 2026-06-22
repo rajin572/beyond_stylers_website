@@ -11,7 +11,7 @@ import ReuseInput from "@/components/ui/Form/ReuseInput";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
-import { forgetPassword } from "@/service/AuthService";
+import { forgetPassword } from "@/service/AuthService/AuthServiceAPi";
 
 interface ForgotPasswordValues {
     email: string;

@@ -10,7 +10,7 @@ import ReuseButton from "@/components/ui/Button/ReuseButton";
 import GradientCard from "@/components/shared/GradientCard";
 import { AllImages } from "../../../public/assets/AllImages";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
-import { loginUser } from "@/service/AuthService";
+import { loginUser } from "@/service/AuthService/AuthServiceAPi";
 import Cookies from "js-cookie";
 
 interface SignInValues {
