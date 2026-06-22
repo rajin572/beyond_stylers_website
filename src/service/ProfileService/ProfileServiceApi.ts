@@ -20,16 +20,12 @@ export const updateProfile = async (
     updateTag(TagTypes.profile);
 
     if (result?.success) {
-      const threeMonths = 1000 * 60 * 60 * 24 * 30 * 3; // 3 months in milliseconds
+      const threeMonths = 1000 * 60 * 60 * 24 * 30 * 3;
 
-      (await cookies()).set(
-        "bsw_access_token",
-        result?.data?.accessToken,
-        {
-          path: "/",
-          expires: new Date(Date.now() + threeMonths),
-        },
-      );
+      (await cookies()).set("bsw_access_token", result?.data?.accessToken, {
+        path: "/",
+        expires: new Date(Date.now() + threeMonths),
+      });
     }
 
     return result;
@@ -38,3 +34,66 @@ export const updateProfile = async (
   }
 };
 
+export const addAddress = async (
+  req = { body: {} as any, params: {} }
+) => {
+  try {
+    const res = await fetchWithAuth(`/user-addresses`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    const result = await res.json();
+    if (result?.success) updateTag(TagTypes.address);
+    return result;
+  } catch (error: any) {
+    return Error(error);
+  }
+};
+
+export const updateAddress = async (
+  req = { body: {} as any, params: { id: "" } }
+) => {
+  try {
+    const res = await fetchWithAuth(`/user-addresses/${req.params.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    const result = await res.json();
+    if (result?.success) updateTag(TagTypes.address);
+    return result;
+  } catch (error: any) {
+    return Error(error);
+  }
+};
+
+export const deleteAddress = async (
+  req = { params: { id: "" } }
+) => {
+  try {
+    const res = await fetchWithAuth(`/user-addresses/${req.params.id}`, {
+      method: "DELETE",
+    });
+    const result = await res.json();
+    if (result?.success) updateTag(TagTypes.address);
+    return result;
+  } catch (error: any) {
+    return Error(error);
+  }
+};
+
+export const setDefaultAddress = async (
+  req = { params: { id: "" } }
+) => {
+  try {
+    const res = await fetchWithAuth(`/user-addresses/set-default/${req.params.id}`, {
+      method: "PATCH",
+    });
+    const result = await res.json();
+    if (result?.success) updateTag(TagTypes.address);
+    return result;
+  } catch (error: any) {
+    return Error(error);
+  }
+};

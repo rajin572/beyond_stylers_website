@@ -2,8 +2,9 @@ import { Suspense } from 'react';
 import SectionBanner from '../ui/SectionBanner';
 import Container from '../ui/Container';
 import SettingsTabsSection from './SettingsTabsSection';
+import { IAddress } from '@/types';
 
-const SettingsPage = () => {
+const SettingsPage = ({ addresses }: { addresses: IAddress[] }) => {
     return (
         <div>
             <SectionBanner
@@ -14,7 +15,7 @@ const SettingsPage = () => {
             />
             <Container className="relative min-h-[80vh] pb-20 z-10 -mt-20">
                 <Suspense fallback={null}>
-                    <SettingsTabsSection />
+                    <SettingsTabsSection addresses={addresses} />
                 </Suspense>
             </Container>
         </div>
