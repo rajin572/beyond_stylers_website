@@ -116,7 +116,7 @@ const ExploreOurSpecialists = () => {
                 wrapTitles={true}
                 description="Browse through our curated selection of verified beauty experts"
             />
-            <Container className='relative min-h-[80vh] pb-10 z-10 -mt-20'>
+            <Container className='relative min-h-[80vh] pb-10 z-10 '>
                 <ReuseSearchWithFiltre isFilter={true} />
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                     {specialists?.map((specialist) => (
