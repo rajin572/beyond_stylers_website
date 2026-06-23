@@ -1,3 +1,4 @@
+"use client";
 import Image from 'next/image';
 import React from 'react';
 import Container from '../ui/Container';
@@ -7,14 +8,29 @@ import { AllImages } from '../../../public/assets/AllImages';
 import { BsStarFill } from "react-icons/bs";
 import { TbMapPin } from 'react-icons/tb';
 import CreateMessageButton from '../shared/CreateMessageButton';
+import { useAppSelector } from '@/redux/hooks';
+import { selectSelectedStylist } from '@/redux/features/stylist/stylistSlice';
+import { getServerUrl } from '@/helpers/config/envConfig';
 
 const SpecialistsDetailsHeader = () => {
+    const stylist = useAppSelector(selectSelectedStylist);
+
+    const coverImage = stylist?.coverPhoto
+        ? `${getServerUrl()}${stylist.coverPhoto}`
+        : AllImages.partners1;
+    const profileImage = stylist?.profileImage
+        ? `${getServerUrl()}${stylist.profileImage}`
+        : AllImages.model9;
+
+    // The API returns "unknown" when the user hasn't shared their location.
+    const hasDistance = stylist?.distance && stylist.distance !== "unknown";
+
     return (
         <div>
             <div className="relative h-[60vh]">
                 <Image
-                    src={AllImages?.partners1}
-                    alt={"specialist"}
+                    src={coverImage}
+                    alt={stylist?.businessName || "specialist"}
                     width={1000}
                     height={1000}
                     fetchPriority='high'
@@ -32,33 +48,41 @@ const SpecialistsDetailsHeader = () => {
                     </div>
                     <div className="absolute bottom-5 right-0 flex items-center gap-2">
                         <span className="bg-success text-white text-sm lg:text-base px-2 py-0.5 rounded">
-                            {/* {specialist.isOpen ? 'Open' : 'Closed'} */} Open
+                            {stylist?.isOpenShop ? 'Open' : 'Closed'}
                         </span>
-                        <span className="bg-white text-black text-sm lg:text-base px-2 py-0.5 rounded">
-                            {/* {specialist.distance} */} 0.9 km
-                        </span>
+                        {hasDistance && (
+                            <span className="bg-white text-black text-sm lg:text-base px-2 py-0.5 rounded">
+                                {stylist?.distance} KM
+                            </span>
+                        )}
                     </div>
                 </Container>
 
             </div>
             <div className='relative flex flex-col items-center gap-2'>
                 <Image
-                    src={AllImages?.model9}
-                    alt={"specialist"}
+                    src={profileImage}
+                    alt={stylist?.businessName || "specialist"}
                     width={1000}
                     height={1000}
                     fetchPriority='high'
                     priority={true}
-                    className="object-cover h-40 w-40 rounded-full -translate-y-1/2 -mb-20"
+                    className="object-cover h-40 w-40 rounded-full -translate-y-1/2 -mb-20 border border-secondary-color"
                 />
-                <h3 className='text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold mt-3'>Braids by Kayla</h3>
+                <h3 className='text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold mt-3'>
+                    {stylist?.businessName || "Stylist"}
+                </h3>
                 <div className='flex items-center gap-1'>
                     <TbMapPin className='text-base-color' size={20} />
-                    <p className='text-sm sm:text-base lg:text-lg xl:text-xl font-medium'>Hair Stylist</p>
+                    <p className='text-sm sm:text-base lg:text-lg xl:text-xl font-medium'>
+                        {stylist?.location?.address || "—"}
+                    </p>
                 </div>
                 <div className='flex items-center gap-1 mb-4'>
                     <BsStarFill className='text-warning' size={20} />
-                    <p className='text-sm sm:text-base lg:text-lg xl:text-xl font-medium'>4.6 (134 reviews)</p>
+                    <p className='text-sm sm:text-base lg:text-lg xl:text-xl font-medium'>
+                        {stylist?.averageRating?.toFixed(1) ?? "0.0"} ({stylist?.totalReview ?? 0} reviews)
+                    </p>
                 </div>
                 <CreateMessageButton />
             </div>

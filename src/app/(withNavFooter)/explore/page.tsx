@@ -1,5 +1,6 @@
 import ExploreOurSpecialists from '@/components/Explore/ExploreOurSpecialists';
 import { getAllStylists } from '@/service/StylistService/StylistServiceApi';
+import { IStylist } from '@/types';
 
 const page = async ({
     searchParams,
@@ -9,11 +10,13 @@ const page = async ({
     const params = await searchParams;
 
     const data = await getAllStylists(params);
-    console.log("Stylist services /stylist-services/all =>", data);
+    const stylists: IStylist[] = data?.data || [];
+
+    console.log(stylists)
 
     return (
         <div>
-            <ExploreOurSpecialists />
+            <ExploreOurSpecialists stylists={stylists} />
         </div>
     );
 };
