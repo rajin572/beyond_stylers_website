@@ -1,6 +1,5 @@
 import SettingsPage from "@/components/Settings/SettingsPage";
-import TagTypes from "@/helpers/TagTypes";
-import { fetchWithAuth } from "@/lib/fetchWraper";
+import { getMyAddresses } from "@/service/ProfileService/ProfileServiceApi";
 import { IAddress } from "@/types";
 
 const page = async ({
@@ -13,17 +12,8 @@ const page = async ({
     let addresses: IAddress[] = [];
 
     if (tab === "address") {
-        const res = await fetchWithAuth(`/user-addresses/my-address`, {
-            next: { tags: [TagTypes.address] },
-        });
-        const data = await res.json();
+        const data = await getMyAddresses();
         addresses = data?.data || [];
-
-        const response = await fetchWithAuth(`/categories`, {
-            next: { tags: [TagTypes.profile] },
-        });
-        const datares = await response.json();
-        console.log(datares)
     }
 
     return <SettingsPage addresses={addresses} />;
