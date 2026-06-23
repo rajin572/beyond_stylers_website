@@ -167,34 +167,34 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
     return (
         <div className="flex justify-end">
             <div className="relative w-full sm:w-[420px]">
-                <ReuseInput
-                    suffix={
-                        <div className="flex items-center gap-2">
-                            <FiSearch className="text-base-color size-5" />
-                            {isFilter && (
-                                <IoFilter
-                                    onClick={() => setFilter((prev) => !prev)}
-                                    className="text-secondary-color size-5 cursor-pointer"
-                                />
-                            )}
-                        </div>
-                    }
-                    onChange={handleSearch}
-                    name="search"
-                    inputClassName="!bg-primary-color !rounded-full !text-base-color !border-none !shadow-sm text-lg font-semibold !w-full !py-2.5 !px-4"
-                    placeholder="Search here"
-                    type="text"
-                />
+                <ReusableForm form={form} handleFinish={handleFinish}>
+                    <ReuseInput
+                        suffix={
+                            <div className="flex items-center gap-2">
+                                <FiSearch className="text-base-color size-5" />
+                                {isFilter && (
+                                    <IoFilter
+                                        onClick={() => setFilter((prev) => !prev)}
+                                        className="text-secondary-color size-5 cursor-pointer"
+                                    />
+                                )}
+                            </div>
+                        }
+                        onChange={handleSearch}
+                        name="search"
+                        inputClassName="!bg-primary-color !rounded-full !text-base-color !border-none !shadow-sm text-lg font-semibold !w-full !py-2.5 !px-4"
+                        placeholder="Search here"
+                        type="text"
+                    />
 
-                {isFilter && (
-                    <div
-                        style={{
-                            maxHeight: filter ? "500px" : "0px",
-                            transition: "max-height 0.5s ease",
-                        }}
-                        className="absolute top-full left-0 right-0 z-50 bg-white rounded-xl shadow-lg mt-2 overflow-y-auto overflow-x-hidden"
-                    >
-                        <ReusableForm form={form} handleFinish={handleFinish}>
+                    {isFilter && (
+                        <div
+                            style={{
+                                maxHeight: filter ? "500px" : "0px",
+                                transition: "max-height 0.5s ease",
+                            }}
+                            className="absolute top-full left-0 right-0 z-50 bg-white rounded-xl shadow-lg mt-2 overflow-y-auto overflow-x-hidden"
+                        >
                             <div className="w-full p-4">
 
                                 {/* Use device location to unlock distance/range */}
@@ -272,9 +272,9 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
                                     Apply Filters
                                 </ReuseButton>
                             </div>
-                        </ReusableForm>
-                    </div>
-                )}
+                        </div>
+                    )}
+                </ReusableForm>
             </div>
         </div>
     );

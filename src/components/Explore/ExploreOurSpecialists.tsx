@@ -1,4 +1,4 @@
-import React from 'react';
+import { Suspense } from 'react';
 import SectionBanner from '../ui/SectionBanner';
 import Container from '../ui/Container';
 import ReuseSearchWithFiltre from '../ui/Form/ReuseSearchWithFiltre';
@@ -117,7 +117,9 @@ const ExploreOurSpecialists = () => {
                 description="Browse through our curated selection of verified beauty experts"
             />
             <Container className='relative min-h-[80vh] pb-10 z-10 '>
-                <ReuseSearchWithFiltre isFilter={true} />
+                <Suspense>
+                    <ReuseSearchWithFiltre isFilter={true} />
+                </Suspense>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                     {specialists?.map((specialist) => (
                         <SpecialistCard key={specialist.id} specialist={specialist} />

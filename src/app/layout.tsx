@@ -78,10 +78,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className={`${graphik.variable} ${cagliari.variable} antialiased`}
-        cz-shortcut-listen="true"
+        suppressHydrationWarning
       >
         <Toaster position="top-center" richColors />
         <AntdRegistry>
