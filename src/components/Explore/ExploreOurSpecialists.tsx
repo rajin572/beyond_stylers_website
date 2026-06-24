@@ -3,9 +3,10 @@ import SectionBanner from '../ui/SectionBanner';
 import Container from '../ui/Container';
 import ReuseSearchWithFiltre from '../ui/Form/ReuseSearchWithFiltre';
 import SpecialistCard from '../ui/Cards/SpecialistCard';
+import ReusePagination, { IMeta } from '../ui/ReusePagination';
 import { IStylist } from '@/types';
 
-const ExploreOurSpecialists = ({ stylists }: { stylists: IStylist[] }) => {
+const ExploreOurSpecialists = ({ stylists, meta }: { stylists: IStylist[]; meta: IMeta }) => {
     return (
         <div>
             <SectionBanner
@@ -27,6 +28,9 @@ const ExploreOurSpecialists = ({ stylists }: { stylists: IStylist[] }) => {
                 ) : (
                     <p className="text-center text-gray-500 mt-16">No stylists found.</p>
                 )}
+                <Suspense>
+                    <ReusePagination meta={meta} />
+                </Suspense>
             </Container>
         </div>
     );

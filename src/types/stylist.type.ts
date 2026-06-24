@@ -1,6 +1,6 @@
 interface IStylistGeoLocation {
   type: string;
-  coordinates: [number, number];
+  coordinates: [number, number]; // [longitude, latitude]
 }
 
 interface IStylistLocation {
@@ -20,4 +20,178 @@ interface IStylist {
   isOpenShop: boolean;
 }
 
-export type { IStylist, IStylistLocation, IStylistGeoLocation };
+// ── Services ──────────────────────────────────────────────────────────────────
+
+interface IServiceCategory {
+  _id: string;
+  categoryName: string;
+  categoryImage: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface IService {
+  _id: string;
+  stylistId: string;
+  serviceName: string;
+  price: number;
+  duration: string;
+  description: string;
+  categoryId: IServiceCategory;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ── Portfolio ─────────────────────────────────────────────────────────────────
+
+interface IPortfolioCategory {
+  _id?: string;
+  categoryName: string;
+  categoryImage: string;
+}
+
+// Shape returned by GET /categories listing
+interface ICategory {
+  _id: string;
+  categoryName: string;
+  categoryImage: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Shape returned by GET /profile/get-portfolio-list-by-category/:id
+interface IPortfolioCategoryItem {
+  _id: string;
+  userId: {
+    _id: string;
+    fullName: string;
+    profileImage: string;
+  };
+  categoryId: IPortfolioCategory;
+  image: string;
+  isVerifiedByAdmin: boolean;
+  likesCount: number;
+  commentsCount: number;
+  isLiked: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface IPortfolioImage {
+  _id: string;
+  userId: string;
+  categoryId: string | IPortfolioCategory;
+  image: string;
+  isVerifiedByAdmin: boolean;
+  likesCount: number;
+  commentsCount: number;
+  isLiked: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ── Business Info ─────────────────────────────────────────────────────────────
+
+interface IBusinessDetails {
+  _id: string;
+  userId: string;
+  businessName: string;
+  businessAddress: {
+    address: string;
+    location: IStylistGeoLocation;
+  };
+  businessDescription: string;
+  workType: string;
+  treatments: string[];
+  needFullPayment: boolean;
+  facebookLink?: string;
+  instagramLink?: string;
+  tiktokLink?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface IScheduleBreak {
+  startTime: string;
+  endTime: string;
+}
+
+interface IScheduleDay {
+  day: string;
+  isActive: boolean;
+  startTime: string;
+  endTime: string;
+  breaks: IScheduleBreak[];
+}
+
+interface ITimeOff {
+  _id: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface IStylistAvailability {
+  _id: string;
+  userId: string;
+  schedule: IScheduleDay[];
+  timeOff: ITimeOff[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ── Reviews ───────────────────────────────────────────────────────────────────
+
+interface IRatingOverview {
+  totalReview: number;
+  rating: {
+    "1": number;
+    "2": number;
+    "3": number;
+    "4": number;
+    "5": number;
+  };
+}
+
+interface IReviewRater {
+  _id: string;
+  email: string;
+  fullName: string;
+  profileImage: string;
+}
+
+interface IReview {
+  _id: string;
+  serviceBookingId: string;
+  rater: IReviewRater;
+  ratee: string;
+  RaterRole: string;
+  RateeRole: string;
+  rating: number;
+  comment: string;
+  reply: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type {
+  IStylist,
+  IStylistLocation,
+  IStylistGeoLocation,
+  IService,
+  IServiceCategory,
+  IPortfolioCategory,
+  ICategory,
+  IPortfolioImage,
+  IPortfolioCategoryItem,
+  IBusinessDetails,
+  IScheduleBreak,
+  IScheduleDay,
+  ITimeOff,
+  IStylistAvailability,
+  IRatingOverview,
+  IReviewRater,
+  IReview,
+};

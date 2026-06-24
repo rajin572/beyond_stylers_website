@@ -1,244 +1,398 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import Image from "next/image";
-import { useState } from "react";
-import { Modal, Input, Button } from "antd";
-import { HiOutlineLocationMarker } from "react-icons/hi";
-import { AiOutlineHeart, AiOutlineComment } from "react-icons/ai";
-import { FaStar, FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { IoCopyOutline } from "react-icons/io5";
-import { AllImages } from "../../../../public/assets/AllImages";
-import Link from "next/link";
 
-const mockComments = [
-    {
-        id: 1,
-        user: "KaiB",
-        date: "22 Jul,2026",
-        text: "KaiB was amazing with our cats! 🐱🐱🐱 This was our first time using a pet-sitting service, so we were naturally quite anxious. We took a chance on Kai and completely lucked out! We booked Kai to come twice a day for three days. Kai spent a considerable amount of time playing and engaging with our cats. She also sent...",
-        avatar: AllImages.model9,
-    },
-    {
-        id: 2,
-        user: "KaiB",
-        date: "22 Jul,2026",
-        text: "KaiB was amazing with our cats! 🐱🐱🐱 This was our first time using a pet-sitting service, so we were naturally quite anxious. We took a chance on Kai and completely lucked out! We booked Kai to come twice a day for three days. Kai spent a considerable amount of time playing and engaging with our cats. She als...",
-        avatar: AllImages.model9,
-    },
-    {
-        id: 3,
-        user: "KaiB",
-        date: "22 Jul,2026",
-        text: "KaiB was amazing with our cats! 🐱🐱🐱 This was our first time using a pet-sitting service, so we were naturally quite anxious. We took a chance on Kai and completely lucked out! We booked Kai to come twice a day for three days. Kai spent a considerable amount of time playing and engaging with our cats. She als...",
-        avatar: AllImages.model9,
-    },
-    {
-        id: 4,
-        user: "KaiB",
-        date: "22 Jul,2026",
-        text: "KaiB was amazing with our cats! 🐱🐱🐱 This was our first time using a pet-sitting service, so we were naturally quite anxious. We took a chance on Kai and completely lucked out! We booked Kai to come twice a day for three days. Kai spent a considerable amount of time playing and engaging with our cats. She als...",
-        avatar: AllImages.model9,
-    },
-    {
-        id: 5,
-        user: "KaiB",
-        date: "22 Jul,2026",
-        text: "KaiB was amazing with our cats! 🐱🐱🐱 This was our first time using a pet-sitting service, so we were naturally quite anxious. We took a chance on Kai and completely lucked out! We booked Kai to come twice a day for three days. Kai spent a considerable amount of time playing and engaging with our cats. She als...",
-        avatar: AllImages.model9,
-    },
-];
+import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Modal, Input, Button, Spin, Pagination } from "antd";
+import { IMeta } from "@/components/ui/ReusePagination";
+import { AiOutlineHeart, AiFillHeart, AiOutlineComment } from "react-icons/ai";
+import { HiOutlineLocationMarker } from "react-icons/hi";
+import { IoCloseOutline, IoTrashOutline } from "react-icons/io5";
+import { MdOutlineEdit } from "react-icons/md";
+import Cookies from "js-cookie";
+import { decodedToken } from "@/utils/jwt";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import { AllImages } from "../../../../public/assets/AllImages";
+import {
+    toggleLike,
+    getComments,
+    postComment,
+    deleteComment,
+    updateComment,
+} from "@/service/PortfolioService/PortfolioApi";
+
+interface IPortfolioComment {
+    _id: string;
+    comment: string;
+    userId: {
+        _id: string;
+        fullName: string;
+        profileImage: string;
+    };
+    portfolioId: string;
+    createdAt: string;
+    updatedAt: string;
+}
 
 interface LooksDetailsModalProps {
     open: boolean;
     onClose: () => void;
     record: any;
+    onLikeChange?: (portfolioId: string, isLiked: boolean, likesCount: number) => void;
 }
 
-const LooksDetailsModal = ({
-    open,
-    onClose,
-    record,
-}: LooksDetailsModalProps) => {
-    const [comment, setComment] = useState("");
-    const [copied, setCopied] = useState(false);
+const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetailsModalProps) => {
+    const [comments, setComments] = useState<IPortfolioComment[]>([]);
+    const [likesCount, setLikesCount] = useState(0);
+    const [isLiked, setIsLiked] = useState(false);
+    const [loadingComments, setLoadingComments] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [liking, setLiking] = useState(false);
+    const [commentText, setCommentText] = useState("");
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [editText, setEditText] = useState("");
+    const [previewOpen, setPreviewOpen] = useState(false);
+    const [commentPage, setCommentPage] = useState(1);
+    const [commentMeta, setCommentMeta] = useState<IMeta | null>(null);
 
-    const getShareUrl = () =>
-        typeof window !== "undefined" ? window.location.href : "";
+    const token = Cookies.get("bsw_access_token");
+    const currentUser = token ? (decodedToken(token) as any) : null;
+    const currentUserId: string | undefined = currentUser?._id ?? currentUser?.id;
+    const isLoggedIn = !!currentUser;
 
-    const handleCopyLink = () => {
-        navigator.clipboard.writeText(getShareUrl());
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    const fetchComments = useCallback(async (page: number) => {
+        if (!record?.portfolioId) return;
+        setLoadingComments(true);
+        try {
+            const res = await getComments(record.portfolioId, page);
+            setComments(res?.data?.comments ?? []);
+            setCommentMeta(res?.data?.meta ?? null);
+        } finally {
+            setLoadingComments(false);
+        }
+    }, [record?.portfolioId]);
+
+    useEffect(() => {
+        if (!open || !record) return;
+        setLikesCount(record.likesCount ?? 0);
+        setIsLiked(record.isLiked ?? false);
+        setCommentPage(1);
+        fetchComments(1);
+    }, [open, fetchComments, record]);
+
+    useEffect(() => {
+        if (!open) {
+            setComments([]);
+            setCommentText("");
+            setEditingId(null);
+            setEditText("");
+            setPreviewOpen(false);
+            setCommentPage(1);
+            setCommentMeta(null);
+        }
+    }, [open]);
+
+    const handleLike = async () => {
+        if (!isLoggedIn || liking) return;
+        setLiking(true);
+        const wasLiked = isLiked;
+        const newIsLiked = !wasLiked;
+        const newCount = wasLiked ? likesCount - 1 : likesCount + 1;
+        setIsLiked(newIsLiked);
+        setLikesCount(newCount);
+        try {
+            await toggleLike(record.portfolioId);
+            onLikeChange?.(record.portfolioId, newIsLiked, newCount);
+        } catch {
+            setIsLiked(wasLiked);
+            setLikesCount(likesCount);
+        } finally {
+            setLiking(false);
+        }
     };
 
-    const shareLinks = [
-        {
-            label: "Facebook",
-            icon: <FaFacebook size={40} className="text-[#1877F2]" />,
-            href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}`,
-        },
-        {
-            label: "Instagram",
-            icon: <FaInstagram size={40} className="text-[#E1306C]" />,
-            href: `https://www.instagram.com/`,
-        },
-        {
-            label: "X",
-            icon: (
-                <span className="flex items-center justify-center w-10 h-10 rounded-full bg-black">
-                    <FaXTwitter size={22} className="text-white" />
-                </span>
-            ),
-            href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(getShareUrl())}`,
-        },
-        {
-            label: "WhatsApp",
-            icon: <FaWhatsapp size={40} className="text-[#25D366]" />,
-            href: `https://wa.me/?text=${encodeURIComponent(getShareUrl())}`,
-        },
-    ];
+    const handleCommentPageChange = (page: number) => {
+        setCommentPage(page);
+        fetchComments(page);
+    };
+
+    const handleSubmitComment = async () => {
+        if (!commentText.trim() || !isLoggedIn || submitting) return;
+        setSubmitting(true);
+        try {
+            await postComment(record.portfolioId, commentText.trim());
+            setCommentText("");
+            setCommentPage(1);
+            await fetchComments(1);
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleDelete = async (commentId: string) => {
+        try {
+            await deleteComment(commentId);
+            setComments((prev) => prev.filter((c) => c._id !== commentId));
+        } catch {
+            // silent — comment stays in list if delete fails
+        }
+    };
+
+    const handleUpdate = async (commentId: string) => {
+        if (!editText.trim()) return;
+        try {
+            await updateComment(commentId, editText.trim());
+            setComments((prev) =>
+                prev.map((c) => c._id === commentId ? { ...c, comment: editText.trim() } : c)
+            );
+            setEditingId(null);
+            setEditText("");
+        } catch {
+            // silent
+        }
+    };
 
     if (!record) return null;
 
     return (
-        <Modal
-            open={open}
-            onCancel={onClose}
-            footer={null}
-            centered
-            className="w-[90%]! lg:w-[900px]!"
-        >
-            <div className="mt-6  p-1 overflow-y-auto max-h-[90vh]">
-                <Image
-                    src={record.image}
-                    alt={record.name}
-                    width={1000}
-                    height={1000}
-                    fetchPriority="high"
-                    priority={true}
-                    className="object-cover  aspect-video rounded-lg "
-                />
-
-                <div className="px-2 py-4 flex flex-col gap-4">
-                    {/* Like / Comment actions */}
-                    <div className="flex items-center gap-4 text-gray-600 text-sm lg:text-base">
-                        <button className="flex items-center gap-1 hover:text-secondary-color transition-colors">
-                            <AiOutlineHeart size={20} /> Like
-                        </button>
-                        <button className="flex items-center gap-1 hover:text-secondary-color transition-colors">
-                            <AiOutlineComment size={20} /> Comment
-                        </button>
-                    </div>
-
-                    {/* Profile info */}
-                    <Link href={`/explore/${record.id}`} className="flex items-center gap-3">
+        <>
+            <Modal
+                open={open}
+                onCancel={onClose}
+                footer={null}
+                centered
+                className="w-[90%]! lg:w-250!"
+            >
+                <div className="mt-6 p-1 overflow-y-auto max-h-[90vh]">
+                    {/* Portfolio Image — click to fullscreen preview */}
+                    <div className="cursor-zoom-in" onClick={() => setPreviewOpen(true)}>
                         <Image
-                            src={record.profile}
+                            src={record.image}
                             alt={record.name}
-                            width={1000} height={1000} fetchPriority='high' priority={true}
-                            className="object-cover w-12 h-12 rounded-full shrink-0"
+                            width={1000}
+                            height={1000}
+                            fetchPriority="high"
+                            priority={true}
+                            className="object-cover aspect-video rounded-lg"
                         />
-                        <div>
-                            <p className="text-sm sm:text-base lg:text-lg font-semibold">
-                                {record.name}
-                            </p>
-                            <p className="text-xs lg:text-sm text-base-color/70 flex items-center gap-1">
-                                <HiOutlineLocationMarker className="shrink-0 size-4" />
-                                {record.location}
-                            </p>
-                            <p className="text-xs lg:text-sm text-base-color/70 flex items-center  gap-1 mt-1">
-                                <FaStar className="text-yellow-400" />
-                                4.9 (206 reviews)
-                            </p>
-                        </div>
-                    </Link>
-
-                    {/* Comments */}
-                    <div>
-                        <p className="font-semibold text-sm text-gray-900 mb-3">Comments</p>
-                        <div className="flex flex-col gap-4 max-h-52 overflow-y-auto pr-1">
-                            {mockComments.map((c) => (
-                                <div
-                                    key={c.id}
-                                    className="flex gap-3 bg-black/5 rounded-lg p-3"
-                                >
-                                    <Image
-                                        src={c.avatar}
-                                        alt={c.user}
-                                        width={1000} height={1000} fetchPriority='high' priority={true}
-                                        className="object-cover  w-8 h-8 rounded-full shrink-0 mt-0.5"
-                                    />
-                                    <div>
-                                        <p className="text-xs text-gray-400">
-                                            <span className="font-semibold text-gray-800">
-                                                {c.user}
-                                            </span>{" "}
-                                            · {c.date}
-                                        </p>
-                                        <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                                            {c.text}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
                     </div>
 
-                    {/* Comment input */}
-                    <div className="flex items-center gap-2 border-t pt-3">
-                        <Input.TextArea
-                            value={comment}
-                            onChange={(e) => setComment(e.target.value)}
-                            placeholder="Type your comment here..."
-                            className="flex-1 rounded-lg text-sm"
-                            variant="borderless"
-                        />
-                        <Button
-                            type="primary"
-                            size="small"
-                            className="!bg-secondary-color !border-secondary-color rounded-lg px-4"
-                            onClick={() => setComment("")}
-                        >
-                            Comment
-                        </Button>
-                    </div>
-
-                    {/* Share section */}
-                    <div className="border-t pt-4">
-                        <p className="text-center font-semibold text-gray-900 mb-4">Share</p>
-                        <div className="flex items-center justify-center gap-6">
-                            {/* Copy Link */}
+                    <div className="px-2 py-4 flex flex-col gap-4">
+                        {/* Like / Comment counts */}
+                        <div className="flex items-center gap-5 text-gray-600 text-sm lg:text-base">
                             <button
-                                onClick={handleCopyLink}
-                                className="flex flex-col items-center gap-1 group"
+                                onClick={handleLike}
+                                disabled={!isLoggedIn || liking}
+                                title={!isLoggedIn ? "Log in to like" : undefined}
+                                className={`flex items-center gap-1.5 transition-colors cursor-pointer ${isLiked ? "text-red-500" : "hover:text-red-400"
+                                    } disabled:opacity-50 disabled:cursor-not-allowed`}
                             >
-                                <span className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 group-hover:bg-gray-200 transition-colors">
-                                    <IoCopyOutline size={22} className="text-gray-600" />
-                                </span>
-                                <span className="text-xs text-gray-500">
-                                    {copied ? "Copied!" : "Copy Link"}
-                                </span>
+                                {isLiked
+                                    ? <AiFillHeart size={20} className="text-red-500" />
+                                    : <AiOutlineHeart size={20} />
+                                }
+                                <span>{likesCount}</span>
                             </button>
-
-                            {/* Social share links */}
-                            {shareLinks.map((item) => (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex flex-col items-center gap-1"
-                                >
-                                    {item.icon}
-                                    <span className="text-xs text-gray-500">{item.label}</span>
-                                </a>
-                            ))}
+                            <span className="flex items-center gap-1.5">
+                                <AiOutlineComment size={20} />
+                                <span>{comments.length}</span>
+                            </span>
                         </div>
+
+                        {/* Stylist profile link */}
+                        <Link href={`/explore/${record.id}`} className="flex items-center gap-3">
+                            <Image
+                                src={record.profile}
+                                alt={record.name}
+                                width={1000}
+                                height={1000}
+                                fetchPriority="high"
+                                priority={true}
+                                className="object-cover w-12 h-12 rounded-full shrink-0"
+                            />
+                            <div>
+                                <p className="text-sm sm:text-base lg:text-lg font-semibold">{record.name}</p>
+                                {record.location && (
+                                    <p className="text-xs lg:text-sm text-base-color/70 flex items-center gap-1">
+                                        <HiOutlineLocationMarker className="shrink-0 size-4" />
+                                        {record.location}
+                                    </p>
+                                )}
+                            </div>
+                        </Link>
+
+                        {/* Comments */}
+                        <div>
+                            <p className="font-semibold text-sm text-gray-900 mb-3">
+                                Comments ({commentMeta?.total ?? comments.length})
+                            </p>
+
+                            {loadingComments ? (
+                                <div className="flex justify-center py-6">
+                                    <Spin />
+                                </div>
+                            ) : comments.length === 0 ? (
+                                <p className="text-center text-gray-400 text-sm py-4">
+                                    No comments yet. Be the first!
+                                </p>
+                            ) : (
+                                <div className="flex flex-col gap-3 max-h-52 overflow-y-auto pr-1">
+                                    {comments.map((c) => {
+                                        const isOwner = !!(currentUserId && c.userId?._id === currentUserId);
+                                        const avatarSrc = c.userId?.profileImage
+                                            ? `${getServerUrl()}${c.userId.profileImage}`
+                                            : AllImages.dummyProfile;
+                                        const date = new Date(c.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric", month: "short", year: "numeric",
+                                        });
+
+                                        return (
+                                            <div key={c._id} className="flex gap-3 bg-black/5 rounded-lg p-3">
+                                                <Image
+                                                    src={avatarSrc}
+                                                    alt={c.userId?.fullName ?? "user"}
+                                                    width={100}
+                                                    height={100}
+                                                    className="object-cover w-8 h-8 rounded-full shrink-0 mt-0.5"
+                                                />
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <p className="text-xs text-gray-400">
+                                                            <span className="font-semibold text-gray-800">
+                                                                {c.userId?.fullName ?? "User"}
+                                                            </span>
+                                                            {" · "}{date}
+                                                        </p>
+                                                        {isOwner && editingId !== c._id && (
+                                                            <div className="flex items-center gap-1 shrink-0">
+                                                                <button
+                                                                    onClick={() => { setEditingId(c._id); setEditText(c.comment); }}
+                                                                    className="text-gray-400 hover:text-secondary-color transition-colors p-0.5 cursor-pointer"
+                                                                >
+                                                                    <MdOutlineEdit size={14} />
+                                                                </button>
+                                                                <button
+                                                                    onClick={() => handleDelete(c._id)}
+                                                                    className="text-gray-400 hover:text-red-500 transition-colors p-0.5 cursor-pointer"
+                                                                >
+                                                                    <IoTrashOutline size={14} />
+                                                                </button>
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                    {editingId === c._id ? (
+                                                        <div className="mt-1.5 flex items-center gap-2">
+                                                            <Input
+                                                                value={editText}
+                                                                onChange={(e) => setEditText(e.target.value)}
+                                                                size="small"
+                                                                className="flex-1 text-xs"
+                                                                onPressEnter={() => handleUpdate(c._id)}
+                                                                autoFocus
+                                                            />
+                                                            <Button
+                                                                size="small"
+                                                                type="primary"
+                                                                className="bg-secondary-color! border-secondary-color! text-xs"
+                                                                onClick={() => handleUpdate(c._id)}
+                                                            >
+                                                                Save
+                                                            </Button>
+                                                            <Button
+                                                                size="small"
+                                                                className="text-xs"
+                                                                onClick={() => { setEditingId(null); setEditText(""); }}
+                                                            >
+                                                                Cancel
+                                                            </Button>
+                                                        </div>
+                                                    ) : (
+                                                        <p className="text-xs text-gray-600 mt-1 leading-relaxed wrap-break-word">
+                                                            {c.comment}
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+
+                        {commentMeta && commentMeta.totalPage > 1 && (
+                            <div className="flex justify-center mt-2">
+                                <Pagination
+                                    current={commentPage}
+                                    total={commentMeta.total}
+                                    pageSize={commentMeta.limit}
+                                    onChange={handleCommentPageChange}
+                                    showSizeChanger={false}
+                                    size="small"
+                                />
+                            </div>
+                        )}
+
+                        {/* Comment input or login prompt */}
+                        {isLoggedIn ? (
+                            <div className="flex items-end gap-2 border-t pt-3">
+                                <Input.TextArea
+                                    value={commentText}
+                                    onChange={(e) => setCommentText(e.target.value)}
+                                    placeholder="Write a comment..."
+                                    className="flex-1 rounded-lg text-sm"
+                                    variant="borderless"
+                                    autoSize={{ minRows: 1, maxRows: 3 }}
+                                    onPressEnter={(e) => { e.preventDefault(); handleSubmitComment(); }}
+                                />
+                                <Button
+                                    type="primary"
+                                    size="small"
+                                    loading={submitting}
+                                    disabled={!commentText.trim()}
+                                    className="bg-secondary-color! border-secondary-color! rounded-lg px-4"
+                                    onClick={handleSubmitComment}
+                                >
+                                    Post
+                                </Button>
+                            </div>
+                        ) : (
+                            <p className="text-center text-xs text-gray-400 border-t pt-3">
+                                <Link href="/sign-in" className="text-secondary-color font-medium">Log in</Link>
+                                {" "}to like and comment
+                            </p>
+                        )}
                     </div>
                 </div>
-            </div>
-        </Modal>
+            </Modal>
+
+            {/* Fullscreen image preview */}
+            {previewOpen && (
+                <div
+                    className="fixed inset-0 z-1001 bg-black/90 flex items-center justify-center p-4"
+                    onClick={() => setPreviewOpen(false)}
+                >
+                    <button
+                        onClick={(e) => { e.stopPropagation(); setPreviewOpen(false); }}
+                        className="absolute top-4 right-4 bg-primary-color rounded-2xl p-1 text-2xl text-secondary-color cursor-pointer"
+                    >
+                        <IoCloseOutline />
+                    </button>
+                    <div className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
+                        <Image
+                            src={record.image}
+                            alt={record.name}
+                            width={1200}
+                            height={1200}
+                            fetchPriority="high"
+                            priority={true}
+                            className="w-full h-auto max-h-[90vh] object-contain rounded-xl"
+                        />
+                    </div>
+                </div>
+            )}
+        </>
     );
 };
 

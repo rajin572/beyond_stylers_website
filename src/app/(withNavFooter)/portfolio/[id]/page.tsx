@@ -1,12 +1,26 @@
-import LooksDetails from '@/components/Looks/LooksDetails';
-import React from 'react';
+import LooksDetails from "@/components/Looks/LooksDetails";
+import { getPortfolioByCategory } from "@/service/StylistService/StylistServiceApi";
+import { IMeta } from "@/components/ui/ReusePagination";
+import { IPortfolioCategoryItem } from "@/types";
 
-const page = () => {
+const PortfolioCategoryPage = async ({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ page?: string }>;
+}) => {
+    const { id } = await params;
+    const { page } = await searchParams;
+    const res = await getPortfolioByCategory(id, Number(page) || 1);
+    const portfolios: IPortfolioCategoryItem[] = res?.data?.portfolios ?? [];
+    const meta: IMeta | null = res?.data?.meta ?? null;
+
     return (
-        <div>
-            <LooksDetails />
+        <div className="min-h-screen">
+            <LooksDetails portfolios={portfolios} meta={meta} />
         </div>
     );
 };
 
-export default page;
+export default PortfolioCategoryPage;

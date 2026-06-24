@@ -1,13 +1,11 @@
 "use client";
-import React from 'react';
-import SectionBanner from '../ui/SectionBanner';
-import Container from '../ui/Container';
-import SpecialistCard from '../ui/Cards/SpecialistCard';
-import { useAppSelector } from '@/redux/hooks';
-import { selectFavorites } from '@/redux/features/stylist/stylistSlice';
+import SectionBanner from "../ui/SectionBanner";
+import Container from "../ui/Container";
+import SpecialistCard from "../ui/Cards/SpecialistCard";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const SavedStylistsSection = () => {
-    const favorites = useAppSelector(selectFavorites);
+    const { favorites } = useFavorites();
 
     return (
         <div>
@@ -18,7 +16,7 @@ const SavedStylistsSection = () => {
                 description="Find your favorite stylists and book appointments with ease."
             />
             <Container className="relative min-h-[80vh] pb-10 z-10 -mt-20">
-                {favorites?.length ? (
+                {favorites.length ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                         {favorites.map((specialist) => (
                             <SpecialistCard key={specialist._id} specialist={specialist} />

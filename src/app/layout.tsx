@@ -7,7 +7,6 @@ import { ConfigProvider } from "antd";
 import { mainTheme } from "@/theme";
 import Navbar from "@/components/shared/Navbar";
 import CustomCursor from "@/components/ui/Animation/CustomCursor";
-import Providers from "@/providers/Providers";
 
 const graphik = localFont({
   src: "../../public/font/graphik.otf",
@@ -95,7 +94,7 @@ export default function RootLayout({
             <div className="fixed top-0 w-full z-[100]!">
               <Navbar />
             </div>
-            <Providers>{children}</Providers>
+            {children}
           </ConfigProvider>
 
           {/* </SmoothScroll> */}

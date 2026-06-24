@@ -1,52 +1,95 @@
-'use client';
-import { useState } from 'react';
-import { AllImages } from '../../../public/assets/AllImages';
-import Container from '../ui/Container';
-import LooksDetailsCard from '../ui/Cards/LooksDetailsCard';
-import LooksDetailsModal from '../ui/modal/LooksDetailsModal';
-import BackToPreviousPage from '../ui/BackToPreviousPage';
+"use client";
 
-const posts = [
-    { id: 1, image: AllImages.model1, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 2, image: AllImages.model2, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 3, image: AllImages.model3, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 4, image: AllImages.model4, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 5, image: AllImages.model5, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 6, image: AllImages.model6, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 7, image: AllImages.model7, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 8, image: AllImages.model8, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 9, image: AllImages.model1, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 10, image: AllImages.model2, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 11, image: AllImages.model3, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 12, image: AllImages.model4, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 13, image: AllImages.model4, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-    { id: 14, image: AllImages.model4, name: 'Hair Haven', location: 'Liverpool, UK', profile: AllImages.model9 },
-];
+import { useState, Suspense } from "react";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import Container from "../ui/Container";
+import LooksDetailsCard from "../ui/Cards/LooksDetailsCard";
+import LooksDetailsModal from "../ui/modal/LooksDetailsModal";
+import BackToPreviousPage from "../ui/BackToPreviousPage";
+import ReusePagination, { IMeta } from "../ui/ReusePagination";
+import { AllImages } from "../../../public/assets/AllImages";
+import { IPortfolioCategoryItem } from "@/types";
 
-const LooksDetails = () => {
-    const [open, setOpen] = useState(false);
-    const [currentRecord, setCurrentRecord] = useState<typeof posts[0] | null>(null);
+interface PortfolioRecord {
+    image: string;
+    name: string;
+    id: string;
+    profile: string;
+    location: string;
+    portfolioId: string;
+    likesCount: number;
+    commentsCount: number;
+    isLiked: boolean;
+}
 
-    const handleOpen = (post: typeof posts[0]) => {
-        setCurrentRecord(post);
-        setOpen(true);
+interface Props {
+    portfolios: IPortfolioCategoryItem[];
+    meta: IMeta | null;
+}
+
+const LooksDetails = ({ portfolios, meta }: Props) => {
+    const [modalRecord, setModalRecord] = useState<PortfolioRecord | null>(null);
+    const [localPortfolios, setLocalPortfolios] = useState<IPortfolioCategoryItem[]>(portfolios);
+
+    const handleOpen = (item: IPortfolioCategoryItem) => {
+        setModalRecord({
+            image: `${getServerUrl()}${item?.image}`,
+            name: item?.userId?.fullName ?? "",
+            id: item?.userId?._id ?? "",
+            profile: item?.userId?.profileImage
+                ? `${getServerUrl()}${item.userId.profileImage}`
+                : String(AllImages.model9),
+            location: "",
+            portfolioId: item?._id ?? "",
+            likesCount: item?.likesCount ?? 0,
+            commentsCount: item?.commentsCount ?? 0,
+            isLiked: item?.isLiked ?? false,
+        });
     };
 
-    const handleClose = () => {
-        setOpen(false);
-        setCurrentRecord(null);
+    const handleLikeChange = (portfolioId: string, isLiked: boolean, likesCount: number) => {
+        setLocalPortfolios((prev) =>
+            prev.map((item) => item?._id === portfolioId ? { ...item, isLiked, likesCount } : item)
+        );
     };
 
     return (
-        <Container className="py-16 lg:py-20 mt-10 lg:mt-14 ">
+        <Container className="py-16 lg:py-20 mt-10 lg:mt-14">
             <BackToPreviousPage />
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
-                {posts.map((post) => (
-                    <LooksDetailsCard key={post.id} post={post} onClick={() => handleOpen(post)} />
-                ))}
-            </div>
 
-            <LooksDetailsModal open={open} onClose={handleClose} record={currentRecord} />
+            {!localPortfolios?.length ? (
+                <p className="text-center text-gray-500 py-16">No portfolio items in this category yet.</p>
+            ) : (
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
+                    {localPortfolios.map((item) => (
+                        <LooksDetailsCard
+                            key={item?._id}
+                            post={{
+                                image: `${getServerUrl()}${item?.image}`,
+                                name: item?.userId?.fullName ?? "",
+                                location: "",
+                                profile: item?.userId?.profileImage
+                                    ? `${getServerUrl()}${item.userId.profileImage}`
+                                    : String(AllImages.model9),
+                            }}
+                            onClick={() => handleOpen(item)}
+                        />
+                    ))}
+                </div>
+            )}
+
+            {meta && (
+                <Suspense>
+                    <ReusePagination meta={meta} />
+                </Suspense>
+            )}
+
+            <LooksDetailsModal
+                open={!!modalRecord}
+                onClose={() => setModalRecord(null)}
+                record={modalRecord}
+                onLikeChange={handleLikeChange}
+            />
         </Container>
     );
 };

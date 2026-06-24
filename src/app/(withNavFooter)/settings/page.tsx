@@ -14,7 +14,9 @@ const page = async ({
     if (tab === "address") {
         const data = await getMyAddresses();
         addresses = data?.data || [];
+        console.log(data)
     }
+
 
     return <SettingsPage addresses={addresses} />;
 };

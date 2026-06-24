@@ -118,7 +118,7 @@ export const loginUser = async (
   }
 ) => {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/auth/login`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/authsign-in`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

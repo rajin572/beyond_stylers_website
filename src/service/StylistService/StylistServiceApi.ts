@@ -1,40 +1,116 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { fetchWithAuth } from "@/lib/fetchWraper";
 
 type SearchParams = { [key: string]: string | string[] | undefined };
 
-// Plain server-side read (no "use server"): used from Server Components for SSR.
+// ── Explore listing ───────────────────────────────────────────────────────────
+
 export const getAllStylists = async (searchParams: SearchParams = {}) => {
   const params = new URLSearchParams();
 
-  // pagination defaults
   params.set("page", String(searchParams.page ?? 1));
-  params.set("limit", String(searchParams.limit ?? 10));
+  params.set("limit", String(searchParams.limit ?? 12));
 
-  // forward filter params only when present
-  const keys = [
-    "lat",
-    "long",
-    "range",
-    "workType",
-    "treatments",
-    "minimumRating",
-    "specificDate",
-    "search",
-  ];
+  const keys = ["lat", "long", "range", "workType", "treatments", "minimumRating", "specificDate", "search"];
   keys.forEach((key) => {
     const value = searchParams[key];
-    if (value !== undefined && value !== "") {
-      params.set(key, String(value));
-    }
+    if (value !== undefined && value !== "") params.set(key, String(value));
   });
 
   try {
-    const res = await fetchWithAuth(`/stylist-services/all?${params.toString()}`, {
-      cache: "no-store",
-    });
+    const res = await fetchWithAuth(`/stylist-services/all?${params.toString()}`, { cache: "no-store" });
     return await res.json();
-  } catch (error: any) {
-    return Error(error);
+  } catch {
+    return null;
+  }
+};
+
+// ── Details: header ───────────────────────────────────────────────────────────
+
+export const getStylistDetails = async (userId: string) => {
+  try {
+    const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Details: services tab ─────────────────────────────────────────────────────
+
+export const getStylistServices = async (stylistId: string, page = 1) => {
+  try {
+    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Details: portfolio tab ────────────────────────────────────────────────────
+
+export const getStylistPortfolio = async (stylistId: string) => {
+  try {
+    const res = await fetchWithAuth(`/profile/style-gallery-images/${stylistId}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Details: business-info tab ────────────────────────────────────────────────
+
+export const getStylistBusinessInfo = async (stylistId: string) => {
+  try {
+    const res = await fetchWithAuth(`/profile/get-business-details-with-availability/${stylistId}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Details: reviews tab ──────────────────────────────────────────────────────
+
+export const getRatingOverview = async (stylistId: string) => {
+  try {
+    const res = await fetchWithAuth(`/ratings/rating-overview-rating-wise/${stylistId}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// sort: undefined = newest (API default), "createdAt" = oldest first
+export const getStylistReviews = async (stylistId: string, sort?: string) => {
+  const query = sort ? `?sort=${sort}` : "";
+  try {
+    const res = await fetchWithAuth(`/ratings/user-rating/${stylistId}${query}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Portfolio categories ───────────────────────────────────────────────────────
+
+export const getCategories = async (page = 1, searchTerm?: string) => {
+  try {
+    const params = new URLSearchParams();
+    params.set("page", String(page));
+    if (searchTerm) params.set("searchTerm", searchTerm);
+    const res = await fetchWithAuth(`/categories?${params.toString()}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Portfolio items by category ───────────────────────────────────────────────
+
+export const getPortfolioByCategory = async (categoryId: string, page = 1) => {
+  try {
+    const res = await fetchWithAuth(`/profile/get-portfolio-list-by-category/${categoryId}?page=${page}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
   }
 };

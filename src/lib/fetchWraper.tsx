@@ -45,7 +45,7 @@ export const fetchWithAuth = async (url: string, options: RequestInit = {}) => {
         //     });
         //   } else {
         //     // Handle refresh failure (e.g., redirect to login page)
-        //     window.location.href = "/login"; // Redirect to login
+        //     window.location.href = "sign-in"; // Redirect to login
         //   }
         // }
 

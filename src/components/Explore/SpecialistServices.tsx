@@ -1,122 +1,101 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense } from "react";
+import ReusePagination, { IMeta } from "@/components/ui/ReusePagination";
 import { LuCalendarDays, LuClock } from "react-icons/lu";
-import BookServiceModal from "../ui/modal/BookServiceModal";
 import FAQGenerate from "../shared/FAQGenerate";
-import Cookies from "js-cookie";
-import { decodedToken } from "@/utils/jwt";
+import { useGetUserData } from "@/context/useGetUserData";
 import { useRouter } from "next/navigation";
+import { IService, IStylist } from "@/types";
+import { type Service } from "../shared/ExtraServicePicker";
 
-type Service = {
-    id: string;
-    name: string;
-    duration: string;
-    price: string;
-};
+interface Props {
+    services: IService[];
+    stylist: IStylist | null;
+    meta: IMeta | null;
+}
 
-type ServiceCategory = {
-    id: string;
-    category: string;
-    services: Service[];
-};
+// Map API service shape → the shape stored in localStorage for the booking flow
+const toBookingService = (s: IService): Service => ({
+    id: s._id,
+    name: s.serviceName,
+    duration: s.duration,
+    price: `£${s.price.toFixed(2)}`,
+});
 
-const serviceData: ServiceCategory[] = [
-    {
-        id: "1",
-        category: "Braids",
-        services: [
-            { id: "1-1", name: "Single Braids with extensions", duration: "4h 0m", price: "£180.00" },
-            { id: "1-2", name: "Box Braids (Medium)", duration: "3h 30m", price: "£150.00" },
-            { id: "1-3", name: "Knotless Braids", duration: "5h 0m", price: "£200.00" },
-            { id: "1-4", name: "Cornrow Braids", duration: "2h 0m", price: "£90.00" },
-        ],
-    },
-    {
-        id: "2",
-        category: "Twists",
-        services: [
-            { id: "2-1", name: "Senegalese Twists", duration: "4h 0m", price: "£170.00" },
-            { id: "2-2", name: "Marley Twists", duration: "3h 0m", price: "£140.00" },
-            { id: "2-3", name: "Passion Twists", duration: "3h 30m", price: "£155.00" },
-            { id: "2-4", name: "Spring Twists", duration: "2h 30m", price: "£120.00" },
-        ],
-    },
-    {
-        id: "3",
-        category: "Locs",
-        services: [
-            { id: "3-1", name: "Starter Locs", duration: "3h 0m", price: "£130.00" },
-            { id: "3-2", name: "Loc Retwist", duration: "2h 0m", price: "£85.00" },
-            { id: "3-3", name: "Interlocking", duration: "2h 30m", price: "£100.00" },
-        ],
-    },
-];
-
-const ServiceRows = ({
-    services,
+const ServiceRow = ({
+    service,
     onBook,
 }: {
-    services: Service[];
-    onBook: (service: Service) => void;
+    service: IService;
+    onBook: (s: IService) => void;
 }) => (
-    <div className="flex flex-col divide-y divide-gray-100 gap-2 p-2">
-        {services.map((service) => (
-            <div
-                key={service.id}
-                className="flex items-center justify-between px-5 py-4 bg-[#F5F5F5] rounded-lg"
-            >
-                <div className="flex flex-col gap-1">
-                    <p className="font-semibold text-base-color text-sm sm:text-base">{service.name}</p>
-                    <div className="flex items-center gap-1 text-gray-500">
-                        <LuClock size={14} />
-                        <span className="text-xs sm:text-sm">{service.duration}</span>
-                    </div>
-                </div>
-                <div className="flex items-center gap-3">
-                    <span className="font-semibold text-base-color text-sm sm:text-base">{service.price}</span>
-                    <button
-                        onClick={() => onBook(service)}
-                        className="flex items-center gap-1.5 bg-secondary-color text-white text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
-                    >
-                        <LuCalendarDays size={15} />
-                        Book
-                    </button>
-                </div>
+    <div className="flex items-center justify-between px-5 py-4 bg-[#F5F5F5] rounded-lg">
+        <div className="flex flex-col gap-1">
+            <p className="font-semibold text-base-color text-sm sm:text-base">{service.serviceName}</p>
+            <div className="flex items-center gap-1 text-gray-500">
+                <LuClock size={14} />
+                <span className="text-xs sm:text-sm">{service.duration}</span>
             </div>
-        ))}
+        </div>
+        <div className="flex items-center gap-3">
+            <span className="font-semibold text-base-color text-sm sm:text-base">
+                £{service.price.toFixed(2)}
+            </span>
+            <button
+                onClick={() => onBook(service)}
+                className="flex items-center gap-1.5 bg-secondary-color text-white text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
+            >
+                <LuCalendarDays size={15} />
+                Book
+            </button>
+        </div>
     </div>
 );
 
-const SpecialistServices = () => {
+const SpecialistServices = ({ services, stylist, meta }: Props) => {
     const router = useRouter();
-    const [selectedService, setSelectedService] = useState<Service | null>(null);
+    const user = useGetUserData();
 
-    const handleBook = (service: Service) => {
-        const token =
-            Cookies.get("bsw_access_token") || Cookies.get("bsw_access_token");
-        const user = token ? decodedToken(token) : null;
-
-        if (user) {
-            localStorage.setItem(
-                "beyondBookingData",
-                JSON.stringify({
-                    service,
-                    extraServices: [],
-                    specialistName: "Braids by Kayla",
-                    specialistRating: "4.6",
-                })
-            );
-            router.push("/bookings/purchase");
-        } else {
-            setSelectedService(service);
+    const handleBook = (service: IService) => {
+        if (!user) {
+            router.push("/sign-in");
+            return;
         }
+        localStorage.setItem(
+            "beyondBookingData",
+            JSON.stringify({
+                service: toBookingService(service),
+                extraServices: [],
+                specialistName: stylist?.businessName ?? "",
+                specialistRating: stylist?.averageRating?.toFixed(1) ?? "0.0",
+            })
+        );
+        router.push("/bookings/purchase");
     };
 
-    const accordionsData = serviceData.map((category) => ({
-        title: category.category,
-        content: <ServiceRows services={category.services} onBook={handleBook} />,
+    // Group services by category name
+    const grouped = services.reduce<Record<string, IService[]>>((acc, s) => {
+        const cat = s.categoryId?.categoryName ?? "Other";
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(s);
+        return acc;
+    }, {});
+
+    const accordionsData = Object.entries(grouped).map(([category, items]) => ({
+        title: category,
+        content: (
+            <div className="flex flex-col divide-y divide-gray-100 gap-2 p-2">
+                {items.map((s) => (
+                    <ServiceRow key={s._id} service={s} onBook={handleBook} />
+                ))}
+            </div>
+        ),
     }));
+
+    if (!services.length) {
+        return <p className="text-center text-gray-500 py-16">No services listed yet.</p>;
+    }
 
     return (
         <div className="py-10">
@@ -126,12 +105,11 @@ const SpecialistServices = () => {
                 multipleOpen
                 className="flex flex-col gap-4"
             />
-
-            <BookServiceModal
-                open={!!selectedService}
-                onClose={() => setSelectedService(null)}
-                service={selectedService}
-            />
+            {meta && (
+                <Suspense>
+                    <ReusePagination meta={meta} />
+                </Suspense>
+            )}
         </div>
     );
 };
