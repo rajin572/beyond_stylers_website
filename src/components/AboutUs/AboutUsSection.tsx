@@ -3,8 +3,13 @@ import SectionBanner from '../ui/SectionBanner';
 import AboutUsMissionSection from './AboutUsMissionSection';
 import OurStory from './OurStory';
 import WhatWeOffer from './WhatWeOffer';
+import { ICategory } from '@/types';
 
-const AboutUsSection = () => {
+interface Props {
+    categories: ICategory[];
+}
+
+const AboutUsSection = ({ categories }: Props) => {
     return (
         <section>
             <SectionBanner
@@ -13,9 +18,9 @@ const AboutUsSection = () => {
                 description="The premier destination for hair styling, connecting clients with verified specialists."
             />
 
-            <Container className='relative min-h-[80vh] pb-10 z-10 -mt-10'>
+            <Container className="relative min-h-[80vh] pb-10 z-10 -mt-10">
                 <OurStory />
-                <WhatWeOffer />
+                <WhatWeOffer categories={categories} />
                 <AboutUsMissionSection />
             </Container>
         </section>

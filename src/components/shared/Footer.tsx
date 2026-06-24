@@ -77,23 +77,23 @@ export default function Footer() {
             Copyright © Beyond Styles {currentYear}
           </p>
 
-          <ul className="flex items-center gap-4 text-sm lg:text-base">
-            <li>
-              <Link href="/terms-of-service">Terms & Condition</Link>
-            </li>
-            <li>
-              <Link href="/privacy-policy">Privacy Policy</Link>
-            </li>
+          <div className="flex items-center gap-4 text-sm lg:text-base">
+
+            <Link href="/terms-of-service">Terms & Condition</Link>
+
+
+            <Link href="/privacy-policy">Privacy Policy</Link>
+
             {/* <li>
                         <Link href="/data-protection">Cookie Policy</Link>
                       </li> */}
-          </ul>
+          </div>
         </div>
         {/* Rings — centered at bottom, responsive */}
 
       </Container>
       <div
-        className="flex items-center justify-center absolute w-full"
+        className="flex items-center justify-center absolute w-full pointer-events-none"
         style={{ bottom: "calc(-25vw)" }}
       >
         <motion.div

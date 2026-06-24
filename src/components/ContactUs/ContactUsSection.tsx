@@ -1,11 +1,13 @@
 'use client';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Form, Button } from 'antd';
+import { toast } from 'sonner';
 import { AllImages } from '../../../public/assets/AllImages';
 import Container from '../ui/Container';
 import ReusableForm from '../ui/Form/ReuseForm';
 import ReuseInput from '../ui/Form/ReuseInput';
-
+import { submitContactForm } from '@/service/PortfolioService/PortfolioApi';
 
 const formFields = [
     {
@@ -38,16 +40,43 @@ const formFields = [
 
 const ContactUsSection = () => {
     const [form] = Form.useForm();
+    const [loading, setLoading] = useState(false);
 
-    const handleFinish = (values: Record<string, unknown>) => {
-        console.log('Contact form values:', values);
+    const handleFinish = async (values: Record<string, string>) => {
+        setLoading(true);
+        try {
+            const res = await submitContactForm({
+                name: values?.name,
+                email: values?.email,
+                phoneNumber: values?.phone,
+                message: values?.message,
+            });
+            if (res?.success) {
+                toast.success('Message sent successfully!');
+                form.resetFields();
+            } else {
+                toast.error(res?.message ?? 'Failed to send message. Please try again.');
+            }
+        } catch {
+            toast.error('Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <Container className="py-16 lg:py-20 mt-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
                 {/* Left — image */}
-                <Image src={AllImages.contactUs} alt="Contact" width={1000} height={1000} fetchPriority='high' priority={true} className="object-cover aspect-square rounded-xl" />
+                <Image
+                    src={AllImages.contactUs}
+                    alt="Contact"
+                    width={1000}
+                    height={1000}
+                    fetchPriority="high"
+                    priority={true}
+                    className="object-cover aspect-square rounded-xl"
+                />
 
                 {/* Right — form */}
                 <div className="flex flex-col gap-2">
@@ -85,8 +114,6 @@ const ContactUsSection = () => {
                             )
                         )}
 
-                        {/* Phone — country code select + number input */}
-
                         <ReuseInput
                             name="phone"
                             label="Phone number"
@@ -97,6 +124,7 @@ const ContactUsSection = () => {
                         <Button
                             htmlType="submit"
                             type="primary"
+                            loading={loading}
                             className="w-full !h-11 !bg-secondary-color !border-secondary-color !rounded-xl !text-white font-semibold mt-2"
                         >
                             Send Message

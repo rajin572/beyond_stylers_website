@@ -13,10 +13,10 @@ import { IStylist } from "@/types";
 const SpecialistsDetailsHeader = ({ stylist }: { stylist: IStylist | null }) => {
     const coverImage = stylist?.coverPhoto
         ? `${getServerUrl()}${stylist.coverPhoto}`
-        : AllImages.partners1;
+        : AllImages.dummyCover;
     const profileImage = stylist?.profileImage
         ? `${getServerUrl()}${stylist.profileImage}`
-        : AllImages.model9;
+        : AllImages.dummyProfile;
 
     return (
         <div>

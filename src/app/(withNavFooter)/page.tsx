@@ -6,18 +6,27 @@ import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import FAQ from "@/components/Home/FAQ";
 import StyleGallery from "@/components/Home/StyleGallery";
 import DownloadAppSection from "@/components/shared/DownloadAppSection";
-
+import { getTopRatedStylists, getTopLikedPortfolio } from "@/service/StylistService/StylistServiceApi";
+import { ITopRatedStylist, ITopLikedPortfolioItem } from "@/types";
 
 const HomePage = async () => {
+  const [topRatedRes, galleryRes] = await Promise.all([
+    getTopRatedStylists(),
+    getTopLikedPortfolio(),
+  ]);
+
+  const topRatedStylists: ITopRatedStylist[] = topRatedRes?.data ?? [];
+  const galleryItems: ITopLikedPortfolioItem[] = galleryRes?.data ?? [];
+
   return (
-    <main className="">
+    <main>
       <Banner />
       <HomeMissionSection />
       <WhyChooseUs />
-      <TrustedPartners />
+      <TrustedPartners stylists={topRatedStylists} />
       <TestimonialCarousel />
       <FAQ />
-      <StyleGallery />
+      <StyleGallery items={galleryItems} />
       <DownloadAppSection />
     </main>
   );

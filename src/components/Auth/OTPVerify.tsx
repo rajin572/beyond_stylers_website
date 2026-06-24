@@ -15,9 +15,8 @@ const OTPVerify = () => {
     const router = useRouter();
     const [otp, setOtp] = useState("");
 
-    const forgottenEmail = JSON.parse(
-        Cookies.get("bsw_forgetEmail") || ''
-    );
+    const rawEmail = Cookies.get("bsw_forgetEmail");
+    const forgottenEmail: string = rawEmail ? JSON.parse(rawEmail) : "";
 
     const handleForgetOtpVerify = async () => {
         const res = await tryCatchWrapper(

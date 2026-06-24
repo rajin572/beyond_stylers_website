@@ -1,5 +1,18 @@
 import { clientFetch } from "@/lib/clientFetch";
 
+export const submitContactForm = async (data: {
+    name: string;
+    email: string;
+    phoneNumber?: string;
+    message: string;
+}) => {
+    const res = await clientFetch("/setting/contact-us", {
+        method: "POST",
+        body: JSON.stringify(data),
+    });
+    return res.json();
+};
+
 export const toggleLike = async (portfolioId: string) => {
     const res = await clientFetch(`/portfolio-likes/toggle-like/${portfolioId}`, { method: "POST" });
     return res.json();

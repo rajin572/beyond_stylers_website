@@ -90,12 +90,46 @@ export const getStylistReviews = async (stylistId: string, sort?: string) => {
   }
 };
 
+// ── Legal content ─────────────────────────────────────────────────────────────
+
+export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") => {
+  try {
+    const res = await fetchWithAuth(`/legal?type=${type}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Home: top-rated stylists ──────────────────────────────────────────────────
+
+export const getTopRatedStylists = async () => {
+  try {
+    const res = await fetchWithAuth(`/ratings/top-rated-stylist`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+// ── Home: top-liked portfolio ─────────────────────────────────────────────────
+
+export const getTopLikedPortfolio = async () => {
+  try {
+    const res = await fetchWithAuth(`/profile/get-top-liked-verified-portfolio`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
 // ── Portfolio categories ───────────────────────────────────────────────────────
 
-export const getCategories = async (page = 1, searchTerm?: string) => {
+export const getCategories = async (page = 1, searchTerm?: string, limit?: number) => {
   try {
     const params = new URLSearchParams();
     params.set("page", String(page));
+    if (limit) params.set("limit", String(limit));
     if (searchTerm) params.set("searchTerm", searchTerm);
     const res = await fetchWithAuth(`/categories?${params.toString()}`, { cache: "no-store" });
     return await res.json();

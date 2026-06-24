@@ -1,44 +1,20 @@
-import React from 'react';
-import GradientCard from '../shared/GradientCard';
-import SectionHeader from '../ui/SectionHeader';
-import { AllImages } from '../../../public/assets/AllImages';
-import PartnersCard from '../ui/Cards/PartnersCard';
-import Container from '../ui/Container';
+import React from "react";
+import GradientCard from "../shared/GradientCard";
+import SectionHeader from "../ui/SectionHeader";
+import PartnersCard from "../ui/Cards/PartnersCard";
+import Container from "../ui/Container";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import { AllImages } from "../../../public/assets/AllImages";
+import { ITopRatedStylist } from "@/types";
 
-const partners = [
-    {
-        id: 1,
-        image: AllImages.partners1,
-        name: 'Crown & Glory Studio',
-        location: 'Brixton, London',
-    },
-    {
-        id: 2,
-        image: AllImages.partners2,
-        name: 'Crown & Glory Studio',
-        location: 'Brixton, London',
-    },
-    {
-        id: 3,
-        image: AllImages.partners3,
-        name: 'Crown & Glory Studio',
-        location: 'Brixton, London',
-    },
-    {
-        id: 4,
-        image: AllImages.partners4,
-        name: 'Crown & Glory Studio',
-        location: 'Brixton, London',
-    },
-];
+interface Props {
+    stylists: ITopRatedStylist[];
+}
 
-const TrustedPartners = async () => {
-
-    // const res = await fetchWithAuth('/data/trustedPartner.json');
-    // const partners = await res.json();
+const TrustedPartners = ({ stylists }: Props) => {
     return (
         <section className="relative py-16 lg:py-20">
-            <Container className='relative z-10'>
+            <Container className="relative z-10">
                 <SectionHeader
                     subTitle="TRUSTED PARTNERS"
                     title="Discover top stylists and"
@@ -47,8 +23,18 @@ const TrustedPartners = async () => {
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-10 justify-items-center">
-                    {partners.map((partner) => (
-                        <PartnersCard key={partner.id} partner={partner} />
+                    {stylists?.map((stylist) => (
+                        <PartnersCard
+                            key={stylist?._id}
+                            partner={{
+                                id: stylist?._id,
+                                image: stylist?.user?.coverPhoto
+                                    ? `${getServerUrl()}${stylist.user.coverPhoto}`
+                                    : String(AllImages.partners1),
+                                name: stylist?.businessDetails?.businessName ?? "",
+                                location: stylist?.businessDetails?.businessAddress?.address ?? "",
+                            }}
+                        />
                     ))}
                 </div>
             </Container>

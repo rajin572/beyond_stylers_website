@@ -176,6 +176,33 @@ interface IReview {
   updatedAt: string;
 }
 
+// ── Home page ─────────────────────────────────────────────────────────────────
+
+interface ITopRatedStylist {
+  _id: string;
+  totalReviews: number;
+  averageRating: number;
+  user: {
+    fullName: string;
+    profileImage: string;
+    coverPhoto: string;
+  };
+  businessDetails: {
+    businessName: string;
+    workType: string;
+    treatments: string[];
+    businessAddress: {
+      address: string;
+      location: IStylistGeoLocation;
+    };
+  };
+}
+
+interface ITopLikedPortfolioItem {
+  _id: string;
+  image: string;
+}
+
 export type {
   IStylist,
   IStylistLocation,
@@ -186,6 +213,8 @@ export type {
   ICategory,
   IPortfolioImage,
   IPortfolioCategoryItem,
+  ITopRatedStylist,
+  ITopLikedPortfolioItem,
   IBusinessDetails,
   IScheduleBreak,
   IScheduleDay,

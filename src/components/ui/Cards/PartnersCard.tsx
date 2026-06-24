@@ -1,11 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 import { HiOutlineLocationMarker } from 'react-icons/hi';
 
 const PartnersCard = ({ partner }: { partner: any }) => {
     return (
-        <div
+        <Link
+            href={`/explore/${partner?.id}`}
             className="relative rounded-2xl overflow-hidden aspect-[3/4] w-full max-w-[320px] sm:max-w-[400px] cursor-pointer group"
         >
             <Image
@@ -17,7 +19,7 @@ const PartnersCard = ({ partner }: { partner: any }) => {
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             {/* Bottom gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
             {/* Text */}
             <div className="absolute bottom-0 left-0 right-0 p-4">
                 <p className="text-white font-bold font-cagliari text-base sm:text-lg leading-tight">
@@ -28,7 +30,7 @@ const PartnersCard = ({ partner }: { partner: any }) => {
                     {partner.location}
                 </p>
             </div>
-        </div>
+        </Link>
     );
 };
 

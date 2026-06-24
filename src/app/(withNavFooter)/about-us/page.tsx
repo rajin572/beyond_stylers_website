@@ -1,12 +1,16 @@
 import AboutUsSection from '@/components/AboutUs/AboutUsSection';
-import React from 'react';
+import { getCategories } from '@/service/StylistService/StylistServiceApi';
+import { ICategory } from '@/types';
 
-const page = () => {
+const AboutUsPage = async () => {
+    const res = await getCategories(1, undefined, 3);
+    const categories: ICategory[] = res?.data?.categories ?? [];
+
     return (
         <div>
-            <AboutUsSection />
+            <AboutUsSection categories={categories} />
         </div>
     );
 };
 
-export default page;
+export default AboutUsPage;
