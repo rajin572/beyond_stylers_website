@@ -45,7 +45,7 @@ const page = async ({
 
     switch (activeTab) {
         case "services": {
-            const [dr, tabRes] = await Promise.all([detailsFetch, getStylistServices(id, servicePage)]);
+            const [dr, tabRes] = await Promise.all([detailsFetch, getStylistServices(id, servicePage, 50)]);
             stylist = dr?.data ?? null;
             services = tabRes?.data?.services ?? [];
             serviceMeta = tabRes?.data?.meta ?? null;

@@ -37,9 +37,9 @@ export const getStylistDetails = async (userId: string) => {
 
 // ── Details: services tab ─────────────────────────────────────────────────────
 
-export const getStylistServices = async (stylistId: string, page = 1) => {
+export const getStylistServices = async (stylistId: string, page = 1, limit = 10) => {
   try {
-    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=100`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { cache: "no-store" });
     return await res.json();
   } catch {
     return null;

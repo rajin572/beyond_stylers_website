@@ -94,7 +94,9 @@ interface IPortfolioImage {
 
 interface IBusinessDetails {
   _id: string;
-  userId: string;
+  userId: {
+    profileImage: string;
+  };
   businessName: string;
   businessAddress: {
     address: string;

@@ -7,21 +7,12 @@ import FAQGenerate from "../shared/FAQGenerate";
 import { useGetUserData } from "@/context/useGetUserData";
 import { useRouter } from "next/navigation";
 import { IService, IStylist } from "@/types";
-import { type Service } from "../shared/ExtraServicePicker";
 
 interface Props {
     services: IService[];
     stylist: IStylist | null;
     meta: IMeta | null;
 }
-
-// Map API service shape → the shape stored in localStorage for the booking flow
-const toBookingService = (s: IService): Service => ({
-    id: s._id,
-    name: s.serviceName,
-    duration: s.duration,
-    price: `£${s.price.toFixed(2)}`,
-});
 
 const ServiceRow = ({
     service,
@@ -62,16 +53,9 @@ const SpecialistServices = ({ services, stylist, meta }: Props) => {
             router.push("/sign-in");
             return;
         }
-        localStorage.setItem(
-            "beyondBookingData",
-            JSON.stringify({
-                service: toBookingService(service),
-                extraServices: [],
-                specialistName: stylist?.businessName ?? "",
-                specialistRating: stylist?.averageRating?.toFixed(1) ?? "0.0",
-            })
-        );
-        router.push("/bookings/purchase");
+        const stylistId = service.stylistId ?? stylist?._id;
+        if (!stylistId) return;
+        router.push(`/bookings/purchase/${stylistId}/${service._id}`);
     };
 
     // Group services by category name
