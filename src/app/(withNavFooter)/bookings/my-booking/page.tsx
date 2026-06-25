@@ -1,5 +1,5 @@
-import BookingsSection from '@/components/Bookings/BookingsSection';
-import React from 'react';
+import BookingsSection from "@/components/Bookings/BookingsSection";
+
 
 const page = () => {
     return (

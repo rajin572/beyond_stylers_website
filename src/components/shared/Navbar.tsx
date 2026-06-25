@@ -40,7 +40,11 @@ const allNotifications = [
 const Navbar = () => {
   const path = usePathname();
   const router = useRouter();
-  const userData: ISignInUser | null = useGetUserData();
+  const rawUserData: ISignInUser | null = useGetUserData();
+  const [mounted, setMounted] = useState(false);
+  // Cookie-based auth is only known on the client. Gate it behind `mounted` so the
+  // server render and the first client render match — avoids a hydration mismatch.
+  const userData = mounted ? rawUserData : null;
 
   const isHomeLike = path === "/";
 
@@ -69,6 +73,10 @@ const Navbar = () => {
       setScrolled(true);
     } else setScrolled(false);
   });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -169,7 +177,7 @@ const Navbar = () => {
     },
     {
       key: "bookings",
-      label: <Link href="/bookings">My Bookings</Link>,
+      label: <Link href="/bookings/my-booking">My Bookings</Link>,
       icon: <LuCalendarDays className="!text-base text-gray-500" />,
     },
     {

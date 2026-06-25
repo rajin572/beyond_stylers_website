@@ -205,7 +205,7 @@ const BookingBuilder = ({
 
             if (res?.success) {
                 toast.success("Booking created successfully!");
-                router.push("/booking/my-booking");
+                router.push("/bookings/my-booking");
             } else {
                 toast.error(res?.message ?? "Could not create booking. Please try again.");
             }
