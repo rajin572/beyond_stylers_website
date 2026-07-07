@@ -1,89 +1,85 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-// interface BookingCardProps {
-//     booking: Booking;
-// }
-
 import Image from "next/image";
+import dayjs from "dayjs";
 import { IoCalendarNumberOutline } from "react-icons/io5";
 import { LuChevronRight, LuSquareScissors } from "react-icons/lu";
 import { GrLocation } from "react-icons/gr";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import { AllImages } from "../../../../public/assets/AllImages";
+import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingStatus";
+import { getBookingAddress } from "@/utils/bookingLocation";
+import { IBooking } from "@/types";
 
-const BookingCard = ({ booking, onViewDetails }: { booking: any; onViewDetails: () => void }) => {
+const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDetails: () => void }) => {
+    const label = BOOKING_STATUS_LABELS[booking?.bookingStatus] ?? booking?.bookingStatus;
+    const color = BOOKING_STATUS_COLORS[booking?.bookingStatus] ?? "text-gray-500";
 
+    const stylist = booking?.stylistId;
+    const profileImage = stylist?.profileImage
+        ? `${getServerUrl()}${stylist.profileImage}`
+        : AllImages.dummyProfile;
 
+    const serviceNames = booking?.serviceIds?.map((s) => s?.serviceName).filter(Boolean).join(", ");
+    const address = getBookingAddress(booking);
 
-    const statusConfig = {
-        "Booking Pending": {
-            label: "Booking Pending",
-            color: "text-amber-500",
-        },
-        "Booking Accepted": {
-            label: "Booking Accepted",
-            color: "text-emerald-500",
-        },
-        "Booking Declined": {
-            label: "Booking Declined",
-            color: "text-red-500",
-        },
-    };
-
-    const { label, color } = statusConfig[booking.status as keyof typeof statusConfig];
+    const dateLabel = booking?.bookingDate
+        ? `${dayjs(booking.bookingDate).format("ddd, D MMMM YYYY")} at ${booking?.startTime ?? ""}`
+        : "—";
 
     return (
-        <div className="bg-white rounded-2xl shadow-[0px_1px_2px_-0.5px_rgba(0,0,0,0.1)] p-5 outline-1 outline-offset-[-1px] outline-slate-200 ">
+        <div className="bg-white rounded-2xl shadow-[0px_1px_2px_-0.5px_rgba(0,0,0,0.1)] p-5 outline-1 -outline-offset-1 outline-slate-200">
             {/* Header */}
             <div className="flex items-center gap-3">
                 <Image
-                    src={booking.providerImage}
-                    alt={booking.providerName}
+                    src={profileImage}
+                    alt={stylist?.email ?? "stylist"}
                     width={1000}
                     height={1000}
-                    fetchPriority='high'
+                    fetchPriority="high"
                     priority={true}
-                    className="flex-shrink-0 ring-2 ring-violet-100 object-cover w-14 h-14 rounded-full"
+                    className="shrink-0 ring-2 ring-violet-100 object-cover w-14 h-14 rounded-full"
                 />
-                <div className="flex flex-col gap-1">
-                    <span className={`text-xs lg:text-sm tracking-wide ${color}`}>
-                        {label}
-                    </span>
-                    <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight">
-                        {booking.providerName}
+                <div className="flex flex-col gap-1 min-w-0">
+                    <span className={`text-xs lg:text-sm tracking-wide ${color}`}>{label}</span>
+                    <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate">
+                        {stylist?.email ?? "Stylist"}
                     </span>
                 </div>
             </div>
 
             {/* Divider */}
-            <div className="self-stretch h-[2px] bg-neutral-100 my-5" />
+            <div className="self-stretch h-0.5 bg-neutral-100 my-5" />
 
             {/* Details */}
             <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2.5">
-                    <IoCalendarNumberOutline className="size-4 lg:size-5 text-secondary-color" />
-                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed">
-                        {booking.date}
+                    <IoCalendarNumberOutline className="size-4 lg:size-5 text-secondary-color shrink-0" />
+                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed">{dateLabel}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                    <LuSquareScissors className="size-4 lg:size-5 text-secondary-color shrink-0" />
+                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed truncate">
+                        {serviceNames || "—"}
                     </span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                    <LuSquareScissors className="size-4 lg:size-5 text-secondary-color" />
-                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed">
-                        {booking.service}
-                    </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                    <GrLocation className="size-4 lg:size-5 text-secondary-color" />
-                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed">
-                        {booking.address}
-                    </span>
+                    <GrLocation className="size-4 lg:size-5 text-secondary-color shrink-0" />
+                    <span className="text-xs lg:text-sm text-gray-600 leading-relaxed truncate">{address}</span>
                 </div>
             </div>
 
             {/* Divider */}
-            <div className="self-stretch h-[2px] bg-neutral-100 my-5" />
+            <div className="self-stretch h-0.5 bg-neutral-100 my-5" />
 
             {/* Footer */}
-            <div className="flex justify-end">
-                <button onClick={onViewDetails} className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-secondary-color/80 hover:secondary-color transition-colors duration-150 group cursor-pointer">
-                    <span> View Booking Details</span>
+            <div className="flex items-center justify-between">
+                <span className="text-sm lg:text-base font-bold text-base-color">
+                    £{booking?.totalAmount?.toFixed(2)}
+                </span>
+                <button
+                    onClick={onViewDetails}
+                    className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-secondary-color/80 hover:text-secondary-color transition-colors duration-150 group cursor-pointer"
+                >
+                    <span>View Booking Details</span>
                     <LuChevronRight className="group-hover:translate-x-0.5 size-4 transition-transform duration-150" />
                 </button>
             </div>

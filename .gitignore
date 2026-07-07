@@ -43,3 +43,6 @@ next-env.d.ts
 .vercel
 .vscode
 .claude
+PROJECT_GUIDE.md
+CLAUDE.md
+AGENTS.md
