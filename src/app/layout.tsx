@@ -91,7 +91,7 @@ export default function RootLayout({
           {/* <SmoothScroll> */}
 
           <ConfigProvider theme={mainTheme}>
-            <div className="fixed top-0 w-full z-[100]!">
+            <div className="fixed top-0 w-full z-100!">
               <Navbar />
             </div>
             {children}

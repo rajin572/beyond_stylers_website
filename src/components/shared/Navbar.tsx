@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AllImages } from "../../../public/assets/AllImages";
 import { usePathname, useRouter } from "next/navigation";
-import { Button, Dropdown, MenuProps } from "antd";
+import { Dropdown, MenuProps } from "antd";
 import * as motion from "motion/react-client";
 import { useScroll, useMotionValueEvent } from "motion/react";
 import { TbLogout2, TbMessageFilled } from "react-icons/tb";
@@ -120,7 +120,7 @@ const Navbar = () => {
       style={{ boxShadow: "0px 0px 5px rgba(0, 0, 0, 0.25)" }}
     >
       {allNotifications?.map((notification: any) => (
-        <div className="test-start max-w-[300px]" key={notification?._id}>
+        <div className="test-start max-w-75" key={notification?._id}>
           <div className="flex items-start gap-2">
             <div className="p-1 bg-secondary-color rounded-full w-fit h-fit mt-1">
               <MdNotificationsActive className="text-white cursor-pointer" />
@@ -135,7 +135,7 @@ const Navbar = () => {
       ))}
       <Link
         href={`/notifications`}
-        className="w-2/3 mx-auto text-center !bg-secondary-color !text-primary-color rounded-xl h-8 py-1"
+        className="w-2/3 mx-auto text-center bg-secondary-color! text-primary-color! rounded-xl h-8 py-1"
       >
         See More
       </Link>
@@ -178,17 +178,17 @@ const Navbar = () => {
     {
       key: "bookings",
       label: <Link href="/bookings/my-booking">My Bookings</Link>,
-      icon: <LuCalendarDays className="!text-base text-gray-500" />,
+      icon: <LuCalendarDays className="text-base! text-gray-500" />,
     },
     {
       key: "saved-stylists",
       label: <Link href="/saved-stylists">Saved Stylists</Link>,
-      icon: <FaRegHeart className="!text-base text-gray-500" />,
+      icon: <FaRegHeart className="text-base! text-gray-500" />,
     },
     {
       key: "settings",
       label: <Link href="/settings">Settings</Link>,
-      icon: <IoSettingsOutline className="!text-base text-gray-500" />,
+      icon: <IoSettingsOutline className="text-base! text-gray-500" />,
     },
     {
       type: "divider",
@@ -196,11 +196,11 @@ const Navbar = () => {
     {
       key: "logout",
       label: (
-        <span onClick={handleLogOut} className="!text-red-500 font-medium">
+        <span onClick={handleLogOut} className="text-red-500! font-medium">
           Log Out
         </span>
       ),
-      icon: <TbLogout2 className="!text-base !text-red-500" />,
+      icon: <TbLogout2 className="text-base! text-red-500!" />,
     },
   ];
 
@@ -212,9 +212,9 @@ const Navbar = () => {
       }}
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className={`z-[99999999]  ${isHomeLike && !scrolled ? "!text-primary-color" : " !text-base-color"
+      className={`z-99999999  ${isHomeLike && !scrolled ? "text-primary-color!" : " text-base-color!"
         } ${scrolled && isHomeLike
-          ? " !shadow duration-300  py-2"
+          ? " shadow! duration-300  py-2"
           : " duration-300 py-2"
         } ${mobileMenuOpen || scrolled || /^\/explore\/[^/]+/.test(path)
           ? "bg-primary-color"
@@ -222,7 +222,7 @@ const Navbar = () => {
         }`}
     >
       <Container>
-        <header className="text-base mx-auto  flex justify-between items-center z-[99999] ">
+        <header className="text-base mx-auto  flex justify-between items-center z-99999 ">
           {/* //*Company name */}
           <div>
             <Link
@@ -264,7 +264,7 @@ const Navbar = () => {
                     key={i}
                     className={`lg:mb-0 mb-5 cursor-pointer group relative hover:text-secondary-color transition-all font-bold duration-300 
                       ${path?.includes(navItem.key)
-                        ? "!text-secondary-color border-b-2 border-secondary-color"
+                        ? "text-secondary-color! border-b-2 border-secondary-color"
                         : "border-b-2 border-transparent"
                       }
                       `}
@@ -287,7 +287,7 @@ const Navbar = () => {
                 transition: "height 0.3s ease", // Smooth transition effect for height
               }}
               ref={navbarRef}
-              className="block lg:hidden bg-primary-color w-full lg:static absolute top-[48px] left-0 lg:bg-none transition-all duration-500 lg:z-0 -z-[9999] lg:border-none shadow-md"
+              className="block lg:hidden bg-primary-color w-full lg:static absolute top-12 left-0 lg:bg-none transition-all duration-500 lg:z-0 -z-9999 lg:border-none shadow-md"
             >
               <ul className="flex justify-end items-center gap-5 lg:flex-row flex-col lg:py-0 py-5">
                 {NavItems.map((navItem, i) => (
@@ -295,7 +295,7 @@ const Navbar = () => {
                     key={i}
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     className={`lg:mb-0 mb-0 cursor-pointer  group relative  transition-all duration-300 ${path?.includes(navItem.key)
-                      ? "!text-secondary-color border-b-2 border-secondary-color"
+                      ? "text-secondary-color! border-b-2 border-secondary-color"
                       : "text-[#707070] border-b-2 border-transparent"
                       }`}
                   >
@@ -368,7 +368,7 @@ const Navbar = () => {
                     fetchPriority='high'
                     priority={true}
                     sizes="100vw"
-                    className="xl:h-[35px] h-[30px] w-[30px] xl:w-[35px] rounded-full cursor-pointer border-2 border-[#2B4257]"
+                    className="xl:h-8.75 h-7.5 w-7.5 xl:w-8.75 rounded-full cursor-pointer border-2 border-[#2B4257]"
                   />
                 </Dropdown>
               </div>
@@ -383,13 +383,11 @@ const Navbar = () => {
                 >
                   Sign In
                 </Link>
-                <Link href="/join">
-                  <Button className="group flex items-center !py-4 !px-2 gap-1 border-2 !border-secondary-color !bg-secondary-color !text-primary-color rounded-full">
-                    <p className="font-semibold">Sign Up</p>
-                    <div className="bg-primary-color p-0.5 rounded-full">
-                      <HiOutlineLogin className=" text-xl text-secondary-color" />
-                    </div>
-                  </Button>
+                <Link href="/join" className="group py-1! px-2! flex items-center gap-1 border-2 border-secondary-color! bg-secondary-color! text-primary-color! rounded-full">
+                  <p className="font-semibold">Sign Up</p>
+                  <div className="bg-primary-color p-0.5 rounded-full">
+                    <HiOutlineLogin className=" text-xl text-secondary-color" />
+                  </div>
                 </Link>
               </div>
             )}
@@ -433,7 +431,7 @@ const Navbar = () => {
                     fetchPriority='high'
                     priority={true}
                     sizes="100vw"
-                    className="xl:h-[35px] h-[30px] w-[30px] xl:w-[35px] rounded-full cursor-pointer border-2 border-[#2B4257]"
+                    className="xl:h-8.75 h-7.5 w-7.5 xl:w-8.75 rounded-full cursor-pointer border-2 border-[#2B4257]"
                   />
                 </Dropdown>
               </div>

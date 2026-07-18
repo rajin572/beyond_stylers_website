@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["http://localhost:3000", "http://10.10.10.38"],
+  allowedDevOrigins: ["http://localhost:3000", "10.10.28.44:3000"],
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
