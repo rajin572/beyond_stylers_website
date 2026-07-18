@@ -13,6 +13,7 @@ import { MdOutlineEdit } from "react-icons/md";
 import Cookies from "js-cookie";
 import { decodedToken } from "@/utils/jwt";
 import { getServerUrl } from "@/helpers/config/envConfig";
+import ShareButton from "@/components/shared/ShareButton";
 import { AllImages } from "../../../../public/assets/AllImages";
 import {
     toggleLike,
@@ -198,6 +199,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                                 <AiOutlineComment size={20} />
                                 <span>{comments.length}</span>
                             </span>
+                            {record.shareUrl && <ShareButton url={record.shareUrl} />}
                         </div>
 
                         {/* Stylist profile link */}
@@ -237,7 +239,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                                     No comments yet. Be the first!
                                 </p>
                             ) : (
-                                <div className="flex flex-col gap-3 max-h-52 overflow-y-auto pr-1">
+                                <div className="flex flex-col gap-3">
                                     {comments.map((c) => {
                                         const isOwner = !!(currentUserId && c.userId?._id === currentUserId);
                                         const avatarSrc = c.userId?.profileImage

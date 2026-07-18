@@ -18,7 +18,7 @@ const PortfolioCategoryPage = async ({
 
     return (
         <div className="min-h-screen">
-            <LooksDetails portfolios={portfolios} meta={meta} />
+            <LooksDetails categoryId={id} portfolios={portfolios} meta={meta} />
         </div>
     );
 };

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import Container from "../ui/Container";
 import LooksDetailsCard from "../ui/Cards/LooksDetailsCard";
@@ -20,16 +21,20 @@ interface PortfolioRecord {
     likesCount: number;
     commentsCount: number;
     isLiked: boolean;
+    shareUrl: string;
 }
 
 interface Props {
+    categoryId: string;
     portfolios: IPortfolioCategoryItem[];
     meta: IMeta | null;
 }
 
-const LooksDetails = ({ portfolios, meta }: Props) => {
+const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
     const [modalRecord, setModalRecord] = useState<PortfolioRecord | null>(null);
     const [localPortfolios, setLocalPortfolios] = useState<IPortfolioCategoryItem[]>(portfolios);
+    const searchParams = useSearchParams();
+    const hasAutoOpenedRef = useRef(false);
 
     const handleOpen = (item: IPortfolioCategoryItem) => {
         setModalRecord({
@@ -44,6 +49,7 @@ const LooksDetails = ({ portfolios, meta }: Props) => {
             likesCount: item?.likesCount ?? 0,
             commentsCount: item?.commentsCount ?? 0,
             isLiked: item?.isLiked ?? false,
+            shareUrl: `${window.location.origin}/portfolio/${categoryId}?portfolioId=${item?._id}`,
         });
     };
 
@@ -52,6 +58,19 @@ const LooksDetails = ({ portfolios, meta }: Props) => {
             prev.map((item) => item?._id === portfolioId ? { ...item, isLiked, likesCount } : item)
         );
     };
+
+    // Deep-link support: /portfolio/:categoryId?portfolioId=:id auto-opens that image's modal.
+    useEffect(() => {
+        const targetId = searchParams.get("portfolioId");
+        if (hasAutoOpenedRef.current || !targetId) return;
+
+        const match = localPortfolios.find((item) => item?._id === targetId);
+        if (match) {
+            handleOpen(match);
+            hasAutoOpenedRef.current = true;
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams, localPortfolios]);
 
     return (
         <Container className="py-16 lg:py-20 mt-10 lg:mt-14">
@@ -93,5 +112,11 @@ const LooksDetails = ({ portfolios, meta }: Props) => {
         </Container>
     );
 };
+
+const LooksDetails = (props: Props) => (
+    <Suspense>
+        <LooksDetailsInner {...props} />
+    </Suspense>
+);
 
 export default LooksDetails;
