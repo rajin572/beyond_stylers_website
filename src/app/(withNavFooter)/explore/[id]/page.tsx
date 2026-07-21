@@ -1,22 +1,13 @@
+import { Suspense } from "react";
 import SpecialistsDetailsPage from "@/components/Explore/SpecialistsDetailsPage";
 import {
-    getStylistDetails,
-    getStylistServices,
-    getStylistPortfolio,
-    getStylistBusinessInfo,
-    getRatingOverview,
-    getStylistReviews,
-} from "@/service/StylistService/StylistServiceApi";
-import {
-    IStylist,
-    IService,
-    IPortfolioImage,
-    IBusinessDetails,
-    IStylistAvailability,
-    IRatingOverview,
-    IReview,
-} from "@/types";
-import { IMeta } from "@/components/ui/ReusePagination";
+    StylistHeaderAsync,
+    ServicesTabContent,
+    PortfolioTabContent,
+    BusinessInfoTabContent,
+    ReviewsTabContent,
+} from "@/components/Explore/ExploreTabContents";
+import TabContentLoader from "@/components/shared/TabContentLoader";
 
 type TabValue = "services" | "portfolio" | "business-info" | "reviews";
 
@@ -27,70 +18,63 @@ const page = async ({
     params: Promise<{ id: string }>;
     searchParams: Promise<{ tab?: string; sort?: string; page?: string }>;
 }) => {
+    // Only reads params/searchParams — no I/O — so this resolves instantly and
+    // the tab bar never waits on any of the (much slower) data fetches below.
     const { id } = await params;
     const { tab, sort, page: pageParam } = await searchParams;
     const activeTab: TabValue = (tab as TabValue) || "services";
     const servicePage = Number(pageParam) || 1;
 
-    let stylist: IStylist | null = null;
-    let services: IService[] = [];
-    let serviceMeta: IMeta | null = null;
-    let portfolio: IPortfolioImage[] = [];
-    let businessInfo: { businessDetails: IBusinessDetails; availability: IStylistAvailability[] } | null = null;
-    let ratingOverview: IRatingOverview | null = null;
-    let reviews: IReview[] = [];
-
-    // Start header fetch immediately — awaited in parallel inside each case
-    const detailsFetch = getStylistDetails(id);
-
-    switch (activeTab) {
-        case "services": {
-            const [dr, tabRes] = await Promise.all([detailsFetch, getStylistServices(id, servicePage, 50)]);
-            stylist = dr?.data ?? null;
-            services = tabRes?.data?.services ?? [];
-            serviceMeta = tabRes?.data?.meta ?? null;
-            break;
-        }
-        case "portfolio": {
-            const [dr, tabRes] = await Promise.all([detailsFetch, getStylistPortfolio(id)]);
-            stylist = dr?.data ?? null;
-            portfolio = tabRes?.data ?? [];
-            break;
-        }
-        case "business-info": {
-            const [dr, tabRes] = await Promise.all([detailsFetch, getStylistBusinessInfo(id)]);
-            stylist = dr?.data ?? null;
-            businessInfo = tabRes?.data ?? null;
-            break;
-        }
-        case "reviews": {
-            const [dr, overviewRes, reviewsRes] = await Promise.all([
-                detailsFetch,
-                getRatingOverview(id),
-                getStylistReviews(id, sort === "oldest" ? "createdAt" : undefined),
-            ]);
-            stylist = dr?.data ?? null;
-            ratingOverview = overviewRes?.data ?? null;
-            reviews = reviewsRes?.data?.data ?? [];
-            break;
-        }
-        default: {
-            const dr = await detailsFetch;
-            stylist = dr?.data ?? null;
-        }
-    }
+    // Each tab's content is its own Suspense-wrapped async Server Component —
+    // it streams in independently once its own fetch resolves.
+    const tabs = [
+        {
+            label: "Services",
+            value: "services" as TabValue,
+            content: (
+                <Suspense fallback={<TabContentLoader />}>
+                    <ServicesTabContent id={id} page={servicePage} />
+                </Suspense>
+            ),
+        },
+        {
+            label: "Portfolio",
+            value: "portfolio" as TabValue,
+            content: (
+                <Suspense fallback={<TabContentLoader />}>
+                    <PortfolioTabContent id={id} />
+                </Suspense>
+            ),
+        },
+        {
+            label: "Business info",
+            value: "business-info" as TabValue,
+            content: (
+                <Suspense fallback={<TabContentLoader />}>
+                    <BusinessInfoTabContent id={id} />
+                </Suspense>
+            ),
+        },
+        {
+            label: "Reviews",
+            value: "reviews" as TabValue,
+            content: (
+                <Suspense fallback={<TabContentLoader />}>
+                    <ReviewsTabContent id={id} sort={sort} />
+                </Suspense>
+            ),
+        },
+    ];
 
     return (
         <SpecialistsDetailsPage
-            stylist={stylist}
             activeTab={activeTab}
-            services={services}
-            serviceMeta={serviceMeta}
-            portfolio={portfolio}
-            businessInfo={businessInfo}
-            ratingOverview={ratingOverview}
-            reviews={reviews}
-            sort={sort}
+            header={
+                <Suspense fallback={<TabContentLoader />}>
+                    <StylistHeaderAsync id={id} />
+                </Suspense>
+            }
+            tabs={tabs}
         />
     );
 };

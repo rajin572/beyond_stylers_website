@@ -48,7 +48,7 @@ const BookingExtraServicesModal = ({ open, onClose, services, selectedIds, onTog
                                 </div>
                             </div>
                             <div className="flex items-center gap-3">
-                                <span className="font-semibold text-base-color text-sm">£{s.price.toFixed(2)}</span>
+                                <span className="font-semibold text-base-color text-sm">£{s?.price?.toFixed(2) ?? "0.00"}</span>
                                 <button
                                     type="button"
                                     onClick={() => onToggle(s._id)}

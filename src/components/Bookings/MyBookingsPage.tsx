@@ -1,29 +1,17 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, ReactNode } from "react";
 import Container from "../ui/Container";
 import SectionBanner from "../ui/SectionBanner";
 import ReusableTabs from "../ui/ReusableTabs";
-import BookingsList from "./BookingsList";
-import { BOOKING_STATUS_OPTIONS } from "@/utils/bookingStatus";
-import { IMeta } from "../ui/ReusePagination";
-import { IBooking, BookingStatus } from "@/types";
+import { BookingStatus } from "@/types";
 
 interface Props {
     activeStatus: BookingStatus;
-    bookings: IBooking[];
-    meta: IMeta | null;
+    tabs: { label: string; value: BookingStatus; content: ReactNode }[];
 }
 
-const MyBookingsPage = ({ activeStatus, bookings, meta }: Props) => {
-    // Only the active tab carries real (server-fetched) data — switching tabs
-    // navigates the URL, which re-runs the server page for the new status.
-    const tabs = BOOKING_STATUS_OPTIONS.map((tab) => ({
-        label: tab.label,
-        value: tab.value,
-        content: <BookingsList bookings={bookings} meta={meta} />,
-    }));
-
+const MyBookingsPage = ({ activeStatus, tabs }: Props) => {
     return (
         <div>
             <SectionBanner

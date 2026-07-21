@@ -17,7 +17,7 @@ export const createBooking = async (body: ICreateBookingBody) => {
 
 export const getMyBookings = async (bookingStatus: BookingStatus, page = 1) => {
   try {
-    const params = new URLSearchParams({ bookingStatus, page: String(page) });
+    const params = new URLSearchParams({ bookingStatus, page: String(page), limit: "10" });
     const res = await fetchWithAuth(`/booking/my-bookings?${params.toString()}`, { cache: "no-store" });
     return await res.json();
   } catch {

@@ -19,12 +19,12 @@ interface IAppliedPromo {
 
 type BookingStatus =
   | "pending"
-  | "paymentPending"
+  | "payment_pending"
   | "active"
-  | "rescheduleRequest"
-  | "completeRequest"
+  | "reschedule_request"
+  | "complete_request"
   | "completed"
-  | "cancelRequest"
+  | "cancel_request"
   | "cancelled";
 
 interface IBookingStylistBusinessDetails {

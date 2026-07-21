@@ -21,20 +21,20 @@ const BookingServiceList = ({
 }: Props) => (
     <div className="space-y-3">
         <div className="space-y-2">
-            {services.map((s) => (
+            {services?.map((s) => (
                 <div
-                    key={s._id}
+                    key={s?._id}
                     className="flex items-start justify-between p-3 bg-secondary-color/10 border border-secondary-color rounded-md"
                 >
                     <div className="space-y-1">
-                        <h3 className="text-sm lg:text-base font-medium">{s.serviceName}</h3>
-                        <p className="text-xs text-gray-500">{s.duration}</p>
-                        <p className="text-sm font-bold">£{s.price.toFixed(2)}</p>
+                        <h3 className="text-sm lg:text-base font-medium">{s?.serviceName}</h3>
+                        <p className="text-xs text-gray-500">{s?.duration}</p>
+                        <p className="text-sm font-bold">£{s?.price?.toFixed(2) ?? "0.00"}</p>
                     </div>
-                    {s._id !== primaryServiceId && (
+                    {s?._id !== primaryServiceId && (
                         <button
                             type="button"
-                            onClick={() => onRemove(s._id)}
+                            onClick={() => onRemove(s?._id)}
                             className="text-gray-400 hover:text-red-500 transition-colors mt-0.5 cursor-pointer"
                         >
                             <LuX size={16} />
