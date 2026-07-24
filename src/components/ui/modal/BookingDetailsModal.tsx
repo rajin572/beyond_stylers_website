@@ -13,6 +13,7 @@ import {
     requestCancel,
     acceptCancelRequest,
     rejectCancelRequest,
+    acceptOrCancelCompleteRequest,
 } from "@/service/BookingService/BookingApi";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import RescheduleRequestModal from "./RescheduleRequestModal";
@@ -36,6 +37,8 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     const [cancelOpen, setCancelOpen] = useState(false);
     const [acceptCancelOpen, setAcceptCancelOpen] = useState(false);
     const [rejectCancelOpen, setRejectCancelOpen] = useState(false);
+    const [acceptCompleteOpen, setAcceptCompleteOpen] = useState(false);
+    const [declineCompleteOpen, setDeclineCompleteOpen] = useState(false);
 
     // Cookie-based auth is only known on the client — gate behind `mounted` so
     // the server render and the first client render match (no hydration mismatch).
@@ -333,6 +336,25 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                             </button>
                         </div>
                     )}
+
+                {booking.bookingStatus === "complete_request" && (
+                    <div className="flex gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setDeclineCompleteOpen(true)}
+                            className="flex-1 bg-white text-red-500 border border-red-200 text-sm font-semibold py-3.5 rounded-xl hover:bg-red-50 transition-colors cursor-pointer"
+                        >
+                            Decline
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setAcceptCompleteOpen(true)}
+                            className="flex-1 bg-emerald-600 text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-emerald-700 transition-colors cursor-pointer"
+                        >
+                            Accept
+                        </button>
+                    </div>
+                )}
             </div>
 
             <RescheduleRequestModal
@@ -382,6 +404,36 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 toastSuccessMessage="Cancellation request rejected!"
                 onSuccess={onClose}
                 extraBody={{ cancelId: latestCancelReason?._id }}
+                requireReason={false}
+            />
+            <BookingReasonModal
+                open={acceptCompleteOpen}
+                onClose={() => setAcceptCompleteOpen(false)}
+                bookingId={booking._id}
+                action={acceptOrCancelCompleteRequest}
+                title="Accept Complete Request"
+                confirmMessage="Are you sure you want to accept this complete request? The booking will be marked as completed."
+                submitLabel="Accept"
+                submitClassName="bg-emerald-600"
+                toastLoadingMessage="Accepting complete request..."
+                toastSuccessMessage="Complete request accepted!"
+                onSuccess={onClose}
+                extraBody={{ type: "accept" }}
+                requireReason={false}
+            />
+            <BookingReasonModal
+                open={declineCompleteOpen}
+                onClose={() => setDeclineCompleteOpen(false)}
+                bookingId={booking._id}
+                action={acceptOrCancelCompleteRequest}
+                title="Decline Complete Request"
+                confirmMessage="Are you sure you want to decline this complete request?"
+                submitLabel="Decline"
+                submitClassName="bg-red-500"
+                toastLoadingMessage="Declining complete request..."
+                toastSuccessMessage="Complete request declined!"
+                onSuccess={onClose}
+                extraBody={{ type: "cancel" }}
                 requireReason={false}
             />
         </Modal>

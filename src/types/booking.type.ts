@@ -99,6 +99,11 @@ interface IBookingAddress {
   postalCode: string;
 }
 
+interface IAcceptCancelCompleteBody {
+  type?: "accept" | "cancel";
+  reason?: string;
+}
+
 interface IRescheduleDate {
   bookingDate: string;
   startTime: string;
@@ -140,6 +145,7 @@ export type {
   IRescheduleRequestBody,
   ICancelRequestBody,
   IAcceptRejectCancelBody,
+  IAcceptCancelCompleteBody,
   ICanceledReason,
   BookingStatus,
   IBookingStylist,
