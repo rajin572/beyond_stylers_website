@@ -37,7 +37,7 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
             <div className="flex items-center gap-3">
                 <Image
                     src={profileImage}
-                    alt={stylist?.email ?? "stylist"}
+                    alt={stylist?.businessDetailsId?.businessName ?? "stylist"}
                     width={1000}
                     height={1000}
                     fetchPriority="high"
@@ -47,7 +47,7 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                 <div className="flex flex-col gap-1 min-w-0">
                     <span className={`text-xs lg:text-sm tracking-wide ${color}`}>{label}</span>
                     <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate">
-                        {stylist?.email ?? "Stylist"}
+                        {stylist?.businessDetailsId?.businessName ?? "Stylist"}
                     </span>
                 </div>
             </div>
@@ -82,16 +82,16 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                     £{booking?.totalAmount?.toFixed(2)}
                 </span>
                 <div className="flex items-center gap-2">
-                    {["completed", "cancelled"].includes(booking?.bookingStatus) && !booking?.reviewId ? (
+                    {["completed"].includes(booking?.bookingStatus) && booking?.reviewId === null ? (
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
                             Review Pending
                         </span>
-                    ) :
-                        (
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
-                                Reviewed
-                            </span>
-                        )
+                    ) : ["completed"].includes(booking?.bookingStatus) &&
+                    (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                            Reviewed
+                        </span>
+                    )
                     }
                     <button
                         onClick={onViewDetails}

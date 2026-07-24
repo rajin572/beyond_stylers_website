@@ -72,7 +72,7 @@ export const getStylistBusinessInfo = async (stylistId: string) => {
 
 export const getRatingOverview = async (stylistId: string) => {
   try {
-    const res = await fetchWithAuth(`/ratings/rating-overview-rating-wise/${stylistId}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { cache: "no-store" });
     return await res.json();
   } catch {
     return null;
@@ -83,7 +83,7 @@ export const getRatingOverview = async (stylistId: string) => {
 export const getStylistReviews = async (stylistId: string, sort?: string) => {
   const query = sort ? `?sort=${sort}` : "";
   try {
-    const res = await fetchWithAuth(`/ratings/user-rating/${stylistId}${query}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { cache: "no-store" });
     return await res.json();
   } catch {
     return null;

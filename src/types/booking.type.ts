@@ -58,6 +58,7 @@ type BookingStatus =
 
 interface IBookingStylistBusinessDetails {
   _id: string;
+  businessName: string;
   businessAddress: {
     address: string;
     location: IStylistGeoLocation;

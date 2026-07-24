@@ -55,7 +55,7 @@ export const ReviewsTabContent = async ({ id, sort }: { id: string; sort?: strin
     return (
         <SpecialistReviews
             overview={overviewRes?.data ?? null}
-            reviews={reviewsRes?.data?.data ?? []}
+            reviews={reviewsRes?.data?.review ?? []}
             sort={sort}
         />
     );

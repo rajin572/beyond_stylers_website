@@ -147,30 +147,32 @@ interface IStylistAvailability {
 // ── Reviews ───────────────────────────────────────────────────────────────────
 
 interface IRatingOverview {
-  totalReview: number;
-  rating: {
-    "1": number;
-    "2": number;
-    "3": number;
-    "4": number;
-    "5": number;
-  };
+  "1": number;
+  "2": number;
+  "3": number;
+  "4": number;
+  "5": number;
+  totalReviews: number;
+  averageRating: number;
 }
 
-interface IReviewRater {
+interface IReviewUser {
   _id: string;
-  email: string;
   fullName: string;
   profileImage: string;
 }
 
+interface IReviewService {
+  _id: string;
+  serviceName: string;
+}
+
 interface IReview {
   _id: string;
-  serviceBookingId: string;
-  rater: IReviewRater;
-  ratee: string;
-  RaterRole: string;
-  RateeRole: string;
+  bookingId: string;
+  userId: IReviewUser;
+  stylistId: string;
+  serviceIds: IReviewService[];
   rating: number;
   comment: string;
   reply: string;
@@ -223,6 +225,7 @@ export type {
   ITimeOff,
   IStylistAvailability,
   IRatingOverview,
-  IReviewRater,
+  IReviewUser,
+  IReviewService,
   IReview,
 };

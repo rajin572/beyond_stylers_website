@@ -21,14 +21,9 @@ const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
     const router = useRouter();
     const pathname = usePathname();
 
-    const totalReview = overview?.totalReview ?? 0;
-    const rating = overview?.rating ?? { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
-
-    const weightedSum = STAR_KEYS.reduce(
-        (acc, k) => acc + Number(k) * (rating[k] ?? 0),
-        0
-    );
-    const averageRating = totalReview > 0 ? (weightedSum / totalReview).toFixed(1) : "0.0";
+    const totalReview = overview?.totalReviews ?? 0;
+    const rating = overview ?? { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+    const averageRating = (overview?.averageRating ?? 0).toFixed(1);
 
     const handleSortChange = (val: string) => {
         const url =
@@ -104,8 +99,8 @@ const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
                 )}
 
                 {reviews.map((review) => {
-                    const profileSrc = review.rater.profileImage
-                        ? `${getServerUrl()}${review.rater.profileImage}`
+                    const profileSrc = review.userId?.profileImage
+                        ? `${getServerUrl()}${review.userId.profileImage}`
                         : AllImages.dummyProfile;
                     const date = new Date(review.createdAt).toLocaleDateString("en-GB", {
                         day: "numeric",
@@ -117,13 +112,13 @@ const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
                             <div className="flex items-center gap-3 mb-3">
                                 <Image
                                     src={profileSrc}
-                                    alt={review.rater.fullName}
+                                    alt={review.userId?.fullName ?? "Reviewer"}
                                     width={44}
                                     height={44}
                                     className="rounded-full w-11 h-11 object-cover border border-gray-200"
                                 />
                                 <div>
-                                    <p className="font-semibold text-base-color text-sm">{review.rater.fullName}</p>
+                                    <p className="font-semibold text-base-color text-sm">{review.userId?.fullName ?? "Anonymous"}</p>
                                     <p className="text-gray-400 text-xs">{date}</p>
                                 </div>
                                 <div className="ml-auto flex gap-0.5">
