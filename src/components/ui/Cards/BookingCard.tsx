@@ -81,13 +81,26 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                 <span className="text-sm lg:text-base font-bold text-base-color">
                     £{booking?.totalAmount?.toFixed(2)}
                 </span>
-                <button
-                    onClick={onViewDetails}
-                    className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-secondary-color/80 hover:text-secondary-color transition-colors duration-150 group cursor-pointer"
-                >
-                    <span>View Booking Details</span>
-                    <LuChevronRight className="group-hover:translate-x-0.5 size-4 transition-transform duration-150" />
-                </button>
+                <div className="flex items-center gap-2">
+                    {["completed", "cancelled"].includes(booking?.bookingStatus) && !booking?.reviewId ? (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
+                            Review Pending
+                        </span>
+                    ) :
+                        (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                Reviewed
+                            </span>
+                        )
+                    }
+                    <button
+                        onClick={onViewDetails}
+                        className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-secondary-color/80 hover:text-secondary-color transition-colors duration-150 group cursor-pointer"
+                    >
+                        <span>View Booking Details</span>
+                        <LuChevronRight className="group-hover:translate-x-0.5 size-4 transition-transform duration-150" />
+                    </button>
+                </div>
             </div>
         </div>
     );

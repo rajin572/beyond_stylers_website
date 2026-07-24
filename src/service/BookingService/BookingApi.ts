@@ -112,3 +112,18 @@ export const acceptOrCancelCompleteRequest = async (
     return null;
   }
 };
+
+export const createReview = async (
+  req = { body: { bookingId: "", rating: 0, comment: "" } }
+) => {
+  try {
+    const res = await fetchWithAuth(`/service-reviews/create`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};

@@ -111,6 +111,19 @@ interface IRescheduleDate {
   _id: string;
 }
 
+interface IBookingReview {
+  _id: string;
+  bookingId: string;
+  userId: string;
+  stylistId: string;
+  serviceIds: string[];
+  rating: number;
+  comment: string;
+  reply: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 interface IBooking {
   _id: string;
   customOrderId: string; // human-readable, e.g. "ORDER-ID-20260722-0001"
@@ -125,7 +138,7 @@ interface IBooking {
   rescheduleDate: IRescheduleDate | null;
   promoCodeId: IBookingPromoCode | null;
   bookingStatus: BookingStatus;
-  reviewId: string | null;
+  reviewId: IBookingReview | null;
   userAddressId: IBookingAddress;
   needPayment: boolean;
   transactionId: string | null;
@@ -152,5 +165,6 @@ export type {
   IBookingServiceItem,
   IBookingPromoCode,
   IBookingAddress,
+  IBookingReview,
   IBooking,
 };

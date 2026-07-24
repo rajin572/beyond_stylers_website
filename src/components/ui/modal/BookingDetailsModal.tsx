@@ -5,6 +5,7 @@ import { Modal } from "antd";
 import dayjs from "dayjs";
 import { toast } from "sonner";
 import { LuCopy } from "react-icons/lu";
+import { FaStar } from "react-icons/fa";
 import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingStatus";
 import { getBookingAddress } from "@/utils/bookingLocation";
 import { useGetUserData } from "@/context/useGetUserData";
@@ -18,6 +19,7 @@ import {
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import RescheduleRequestModal from "./RescheduleRequestModal";
 import BookingReasonModal from "./BookingReasonModal";
+import ReviewModal from "./ReviewModal";
 import FAQGenerate from "@/components/shared/FAQGenerate";
 import { IBooking } from "@/types";
 
@@ -39,6 +41,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     const [rejectCancelOpen, setRejectCancelOpen] = useState(false);
     const [acceptCompleteOpen, setAcceptCompleteOpen] = useState(false);
     const [declineCompleteOpen, setDeclineCompleteOpen] = useState(false);
+    const [reviewOpen, setReviewOpen] = useState(false);
 
     // Cookie-based auth is only known on the client — gate behind `mounted` so
     // the server render and the first client render match (no hydration mismatch).
@@ -246,6 +249,40 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 ),
             }]
             : []),
+        ...(["completed", "cancelled"].includes(booking.bookingStatus) && booking.reviewId
+            ? [{
+                key: "review",
+                title: "Your Review",
+                content: (
+                    <div className="space-y-3">
+                        <div className="flex items-center gap-1">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                                <FaStar
+                                    key={star}
+                                    size={18}
+                                    className={
+                                        star <= booking.reviewId!.rating
+                                            ? "text-secondary-color"
+                                            : "text-gray-300"
+                                    }
+                                />
+                            ))}
+                        </div>
+                        <p className={sectionText}>{booking.reviewId.comment}</p>
+                        {booking.reviewId.reply?.trim() && (
+                            <div className="bg-secondary-color/5 border border-secondary-color p-3 rounded-[5px]">
+                                <p className="text-xs sm:text-sm font-bold text-base-color mb-1">
+                                    Stylist&apos;s Reply
+                                </p>
+                                <p className="text-xs sm:text-sm text-[#323134]/70">
+                                    {booking.reviewId.reply}
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                ),
+            }]
+            : []),
     ];
 
     return (
@@ -355,6 +392,16 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                         </button>
                     </div>
                 )}
+
+                {["completed", "cancelled"].includes(booking.bookingStatus) && !booking.reviewId && (
+                    <button
+                        type="button"
+                        onClick={() => setReviewOpen(true)}
+                        className="w-full bg-secondary-color text-white text-sm font-semibold py-3.5 rounded-xl hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                        Leave a Review
+                    </button>
+                )}
             </div>
 
             <RescheduleRequestModal
@@ -435,6 +482,12 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 onSuccess={onClose}
                 extraBody={{ type: "cancel" }}
                 requireReason={false}
+            />
+            <ReviewModal
+                open={reviewOpen}
+                onClose={() => setReviewOpen(false)}
+                bookingId={booking._id}
+                onSuccess={onClose}
             />
         </Modal>
     );
