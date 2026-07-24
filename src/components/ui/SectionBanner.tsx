@@ -17,8 +17,8 @@ const SectionBanner: React.FC<SectionBannerProps> = ({
   wrapTitles = false
 }) => {
   return (
-    <section>
-      <motion.div className="relative min-h-[50vh] flex items-center justify-center select-none">
+    <section className="relative">
+      <motion.div className=" min-h-[50vh] flex items-center justify-center select-none">
         <GradientCard
           from="#99FDFF80"
           to="#D1B3FF80"

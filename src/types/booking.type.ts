@@ -15,13 +15,42 @@ interface IAppliedPromo {
   discountPercentage: number;
 }
 
+interface IRescheduleRequestBody {
+  bookingDate: string; // full ISO, e.g. "2026-07-28T00:00:00.000Z"
+  startTime: string; // e.g. "10:30 AM"
+  rescheduleReason: string;
+}
+
+interface ICancelRequestBody {
+  // Optional only to satisfy BookingReasonModal's generic action signature —
+  // this flow always runs with requireReason (the default), so reason is
+  // always a real string at runtime.
+  reason?: string;
+}
+
+interface IAcceptRejectCancelBody {
+  // Both optional only so this satisfies the generic BookingReasonModal's action
+  // signature. cancelId is always passed via extraBody={{ cancelId }}; reason is
+  // only sent for Accept (Reject uses requireReason={false} — no reason field).
+  cancelId?: string;
+  reason?: string;
+}
+
+interface ICanceledReason {
+  _id: string;
+  canceledBy: string; // e.g. "stylist" | "user"
+  reason: string;
+  cancelTime: string;
+  status: "pending" | "accepted" | "rejected";
+}
+
 // ── My Bookings ──────────────────────────────────────────────────────────────
 
 type BookingStatus =
   | "pending"
-  | "payment_pending"
+  | "pending_payment"
   | "active"
-  | "reschedule_request"
+  | "rescheduled"
   | "complete_request"
   | "completed"
   | "cancel_request"
@@ -70,8 +99,16 @@ interface IBookingAddress {
   postalCode: string;
 }
 
+interface IRescheduleDate {
+  bookingDate: string;
+  startTime: string;
+  rescheduleReason: string;
+  _id: string;
+}
+
 interface IBooking {
   _id: string;
+  customOrderId: string; // human-readable, e.g. "ORDER-ID-20260722-0001"
   userId: string;
   stylistId: IBookingStylist;
   serviceIds: IBookingServiceItem[];
@@ -80,6 +117,7 @@ interface IBooking {
   serviceAmount: number;
   discountAmount: number;
   totalAmount: number;
+  rescheduleDate: IRescheduleDate | null;
   promoCodeId: IBookingPromoCode | null;
   bookingStatus: BookingStatus;
   reviewId: string | null;
@@ -91,6 +129,7 @@ interface IBooking {
   refundedAmount: number;
   remainingAmount: number; // balance due in cash at the appointment
   notes: string;
+  canceledReason: ICanceledReason[]; // history of cancel attempts, each with its own status
   createdAt: string;
   updatedAt: string;
 }
@@ -98,6 +137,10 @@ interface IBooking {
 export type {
   ICreateBookingBody,
   IAppliedPromo,
+  IRescheduleRequestBody,
+  ICancelRequestBody,
+  IAcceptRejectCancelBody,
+  ICanceledReason,
   BookingStatus,
   IBookingStylist,
   IBookingServiceItem,

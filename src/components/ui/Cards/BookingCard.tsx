@@ -27,6 +27,12 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
 
     return (
         <div className="bg-white rounded-2xl shadow-[0px_1px_2px_-0.5px_rgba(0,0,0,0.1)] p-5 outline-1 -outline-offset-1 outline-slate-200">
+            {booking?.customOrderId && (
+                <p className="text-[11px] text-gray-400 font-medium tracking-wide mb-3 truncate">
+                    Order #{booking.customOrderId}
+                </p>
+            )}
+
             {/* Header */}
             <div className="flex items-center gap-3">
                 <Image

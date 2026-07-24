@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Accordion from "../ui/Accordion";
 
 interface FAQItem {
-  title: string;
+  title: React.ReactNode;
   content: React.ReactNode;
 }
 

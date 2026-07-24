@@ -8,7 +8,7 @@ import { HiMinus } from "react-icons/hi";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 interface AccordionProps {
-  title: string;
+  title: React.ReactNode;
   index: number;
   content: React.ReactNode;
   className?: string;

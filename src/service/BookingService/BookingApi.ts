@@ -1,6 +1,6 @@
 "use server";
 import { fetchWithAuth } from "@/lib/fetchWraper";
-import { ICreateBookingBody, BookingStatus } from "@/types";
+import { ICreateBookingBody, BookingStatus, IRescheduleRequestBody, ICancelRequestBody, IAcceptRejectCancelBody } from "@/types";
 
 export const createBooking = async (body: ICreateBookingBody) => {
   try {
@@ -19,6 +19,79 @@ export const getMyBookings = async (bookingStatus: BookingStatus, page = 1) => {
   try {
     const params = new URLSearchParams({ bookingStatus, page: String(page), limit: "10" });
     const res = await fetchWithAuth(`/booking/my-bookings?${params.toString()}`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+export const createPaymentLink = async (
+  req = { params: { bookingId: "" } }
+) => {
+  try {
+    const res = await fetchWithAuth(`/booking/create-payment-link/${req.params.bookingId}`, {
+      method: "POST",
+    });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+export const requestReschedule = async (
+  req = { params: { bookingId: "" }, body: {} as IRescheduleRequestBody }
+) => {
+  try {
+    const res = await fetchWithAuth(`/booking/reschedule-request/${req.params.bookingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+export const requestCancel = async (
+  req = { params: { bookingId: "" }, body: {} as ICancelRequestBody }
+) => {
+  try {
+    const res = await fetchWithAuth(`/booking/cancel-request/${req.params.bookingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+export const acceptCancelRequest = async (
+  req = { params: { bookingId: "" }, body: {} as IAcceptRejectCancelBody }
+) => {
+  try {
+    const res = await fetchWithAuth(`/booking/accept-cancel-request/${req.params.bookingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
+export const rejectCancelRequest = async (
+  req = { params: { bookingId: "" }, body: {} as IAcceptRejectCancelBody }
+) => {
+  try {
+    const res = await fetchWithAuth(`/booking/reject-cancel-request/${req.params.bookingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
     return await res.json();
   } catch {
     return null;
