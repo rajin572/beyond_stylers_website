@@ -159,10 +159,13 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             title: "Payment",
             content: (
                 <>
-                    <div className="flex justify-between">
-                        <p className={sectionText}>Status</p>
-                        <p className={`${sectionText} capitalize`}>{booking.paymentStatus}</p>
-                    </div>
+                    {booking?.needPayment && (
+                        <div className="flex justify-between">
+                            <p className={sectionText}>Status</p>
+                            <p className={`${sectionText} capitalize`}>{booking.paymentStatus}</p>
+                        </div>
+                    )
+                    }
                     <div className="flex justify-between">
                         <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">
                             {booking.paymentStatus === "unpaid" ? "Due Online Payment" : "Paid Online"}

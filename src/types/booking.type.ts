@@ -146,6 +146,9 @@ interface IBooking {
   paymentStatus: string; // e.g. "unpaid" | "paid"
   paidAmount: number; // the online deposit — already paid if paymentStatus is "paid", still due if "unpaid"
   refundedAmount: number;
+  refundOrReleasedStatus: "pending" | "released" | "refunded" | "partially_distributed";
+  userGetAmount?: number; // present only once the admin settles a cancelled booking
+  stylistGetAmount?: number; // present only once the admin settles a cancelled booking
   remainingAmount: number; // balance due in cash at the appointment
   notes: string;
   canceledReason: ICanceledReason[]; // history of cancel attempts, each with its own status
