@@ -178,14 +178,28 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                             <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{booking.remainingAmount?.toFixed(2)}</p>
                         </div>
                     )}
-                    {
-                        booking.bookingStatus === "cancelled" && booking.refundedAmount > 0 && (
-                            <div className="flex justify-between mt-2">
-                                <p className="text-xs sm:text-sm text-secondary-color font-medium">Refunded Amount</p>
-                                <p className="text-xs sm:text-sm text-secondary-color font-medium">£{booking.refundedAmount?.toFixed(2)}</p>
-                            </div>
-                        )
-                    }
+                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "pending" && (
+                        <div className="flex justify-between mt-2">
+                            <p className="text-xs sm:text-sm text-amber-600 font-medium">Refund Pending</p>
+                        </div>
+                    )}
+                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "refunded" && (
+                        <div className="flex justify-between mt-2">
+                            <p className="text-xs sm:text-sm text-secondary-color font-medium">Fully Refunded</p>
+                            <p className="text-xs sm:text-sm text-secondary-color font-medium">£{(booking.userGetAmount ?? 0).toFixed(2)}</p>
+                        </div>
+                    )}
+                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "partially_distributed" && (
+                        <div className="flex justify-between mt-2">
+                            <p className="text-xs sm:text-sm text-secondary-color font-medium">Partial Refund</p>
+                            <p className="text-xs sm:text-sm text-secondary-color font-medium">£{(booking.userGetAmount ?? 0).toFixed(2)}</p>
+                        </div>
+                    )}
+                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "released" && (
+                        <div className="flex justify-between mt-2">
+                            <p className="text-xs sm:text-sm text-red-500 font-medium">Refund not possible</p>
+                        </div>
+                    )}
                 </>
             ),
         },
@@ -396,7 +410,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                     </div>
                 )}
 
-                {["completed", "cancelled"].includes(booking.bookingStatus) && !booking.reviewId && (
+                {booking.bookingStatus === "completed" && !booking.reviewId && (
                     <button
                         type="button"
                         onClick={() => setReviewOpen(true)}

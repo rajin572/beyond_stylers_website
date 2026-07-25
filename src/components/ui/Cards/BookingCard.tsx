@@ -9,9 +9,21 @@ import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingSta
 import { getBookingAddress } from "@/utils/bookingLocation";
 import { IBooking } from "@/types";
 
+const REFUND_BADGES: Record<string, { label: string; className: string }> = {
+    pending: { label: "Refund Pending", className: "bg-amber-50 text-amber-600 border-amber-200" },
+    refunded: { label: "Fully Refunded", className: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+    partially_distributed: { label: "Partial Refund", className: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+    released: { label: "Refund Not Possible", className: "bg-red-50 text-red-600 border-red-200" },
+};
+
 const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDetails: () => void }) => {
     const label = BOOKING_STATUS_LABELS[booking?.bookingStatus] ?? booking?.bookingStatus;
     const color = BOOKING_STATUS_COLORS[booking?.bookingStatus] ?? "text-gray-500";
+
+    const refundBadge =
+        booking?.bookingStatus === "cancelled"
+            ? REFUND_BADGES[booking?.refundOrReleasedStatus]
+            : undefined;
 
     const stylist = booking?.stylistId;
     const profileImage = stylist?.profileImage
@@ -82,6 +94,11 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                     £{booking?.totalAmount?.toFixed(2)}
                 </span>
                 <div className="flex items-center gap-2">
+                    {refundBadge && (
+                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${refundBadge.className}`}>
+                            {refundBadge.label}
+                        </span>
+                    )}
                     {["completed"].includes(booking?.bookingStatus) && booking?.reviewId === null ? (
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
                             Review Pending
