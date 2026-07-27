@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useEffect } from "react";
 import { Form, Input, Tooltip, Upload } from "antd";
-import { BsImage } from "react-icons/bs";
+import { LuPaperclip } from "react-icons/lu";
 import { FaFileAlt, FaTelegramPlane, FaTimes } from "react-icons/fa";
 import { toast } from "sonner";
 import { selectSelectedChatUser } from "../../redux/features/conversation/conversationSlice";
@@ -16,9 +16,12 @@ import { sendFiles } from "@/service/ConversationService/ConversationServiceApi"
 const ConversationSendMessage = ({
   socket,
   room,
+  onOptimistic,
 }: {
   socket: any;
   room: string;
+  // Append an optimistic (pending) bubble in the parent right when we emit.
+  onOptimistic?: (m: { text?: string; file?: string[] }) => void;
 }) => {
   const serverUrl = getServerUrl();
   const selectedConversation = useAppSelector(selectSelectedChatUser);
@@ -53,7 +56,6 @@ const ConversationSendMessage = ({
         toastErrorMessage: "Something went wrong! Please try again.",
       }
     );
-    console.log(res)
     // Upload response: data.documents is an array of stored file paths.
     const docs: string[] = res?.data?.documents ?? [];
     if (res?.success && docs.length > 0) {
@@ -83,9 +85,10 @@ const ConversationSendMessage = ({
     };
 
     try {
-      // The server echoes a `receiveMessage` back to the sender, so the bubble
-      // is appended there — we just clear the composer optimistically.
       socket.emit("sendMessage", data);
+      // Show the bubble immediately (dimmed); the server's `receiveMessage`
+      // echo will swap it for the confirmed message and drop the dim.
+      onOptimistic?.({ text: text || "", file: uploadedImages });
       setUploadedImages([]);
       form.resetFields();
       setTextValue(null);
@@ -100,51 +103,45 @@ const ConversationSendMessage = ({
   return (
     <div>
       <div className="w-full">
-        {/* Show uploaded images instead of file list */}
+        {/* Uploaded-file preview chips */}
         {uploadedImages.length > 0 && (
-          <div className="absolute bottom-16 left-4 flex items-center gap-2 shadow">
+          <div className="absolute bottom-16 left-4 flex items-center gap-2">
             {uploadedImages.map((fileUrl, index) => {
-              // Function to check if the file is an image based on its URL
-              const isImage = /\.(jpg|jpeg|png|gif|svg)$/i.test(fileUrl);
+              const isImage = /\.(jpg|jpeg|png|gif|svg|webp)$/i.test(fileUrl);
               const fileName = fileUrl?.split("/").pop() || "file";
 
               return (
                 <div
                   key={index}
-                  className="flex items-center gap-2 bg-white border border-gray-300 rounded relative"
+                  className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg py-1 pl-1 pr-2 shadow-sm relative"
                 >
                   {isImage ? (
-                    // Render image thumbnail if it's an image
                     <Image
-                      width={1000}
-                      height={1000}
+                      width={100}
+                      height={100}
                       src={
                         serverUrl + fileUrl
                           ? serverUrl + fileUrl
                           : AllImages?.dummyCover?.src
                       }
                       alt={fileName}
-                      className="w-16 h-16 object-cover rounded"
+                      className="w-7 h-7 object-cover rounded"
                     />
                   ) : (
-                    // Render icon and text for non-image files (e.g., PDF, ZIP)
-                    <Tooltip title={fileName}>
-                      <div className="w-16 h-16 flex flex-col gap-1 justify-center items-center bg-white rounded">
-                        <FaFileAlt className="text-xl text-red-600" />
-                        <span className="text-sm text-gray-600 truncate">
-                          {fileName?.slice(0, 5) + "..."}
-                        </span>
-                      </div>
-                    </Tooltip>
+                    <div className="w-7 h-7 flex items-center justify-center bg-gray-100 rounded">
+                      <FaFileAlt className="text-red-600" />
+                    </div>
                   )}
-
-                  <div className="bg-white p-1 rounded-full absolute top-0 right-0.5">
-                    <FaTimes
-                      className="cursor-pointer text-red-600"
-                      style={{ fontSize: "12px" }}
-                      onClick={() => handleDeleteImage(fileUrl)}
-                    />
-                  </div>
+                  <Tooltip title={fileName}>
+                    <span className="text-xs text-secondary-color font-medium truncate max-w-[110px]">
+                      {fileName}
+                    </span>
+                  </Tooltip>
+                  <FaTimes
+                    className="cursor-pointer text-gray-400 hover:text-red-600 shrink-0"
+                    style={{ fontSize: "12px" }}
+                    onClick={() => handleDeleteImage(fileUrl)}
+                  />
                 </div>
               );
             })}
@@ -152,8 +149,45 @@ const ConversationSendMessage = ({
         )}
 
         <Form form={form} onFinish={handleMessageSend}>
-          <div className="!bg-white absolute -bottom-0 flex justify-center items-center w-full p-1">
-            <div className="w-full rounded-full bg-white border border-secondary-color px-4 py-2 flex items-center space-x-4">
+          <div className="bg-white! absolute -bottom-0 flex justify-center items-center gap-2 w-full p-1">
+            {/* Pill: attachment on the left, text field filling the rest */}
+            <div className="w-full rounded-full bg-[#EFEFEF] px-4 py-2.5 flex items-center gap-3">
+              <Form.Item className="!p-0 !m-0 flex items-center" name="image">
+                <Upload
+                  fileList={[]}
+                  onChange={handleImageChange}
+                  customRequest={(options) => {
+                    setTimeout(() => {
+                      if (options.onSuccess) {
+                        options.onSuccess("ok");
+                      }
+                    }, 1000);
+                  }}
+                  maxCount={5}
+                  accept="image/*"
+                  beforeUpload={(file) => {
+                    const validTypes = [
+                      "image/png",
+                      "image/jpg",
+                      "image/webp",
+                      "image/jpeg",
+                    ];
+
+                    if (!validTypes.includes(file.type)) {
+                      toast.error(
+                        "Invalid file type. Please upload a valid file."
+                      );
+                      return Upload.LIST_IGNORE;
+                    }
+
+                    return true;
+                  }}
+                  showUploadList={false}
+                >
+                  <LuPaperclip className="cursor-pointer text-xl text-secondary-color -rotate-45" />
+                </Upload>
+              </Form.Item>
+
               <Form.Item className="w-full !p-0 !m-0" name="message">
                 <Input
                   onChange={(e) => setTextValue(e.target.value)}
@@ -161,65 +195,21 @@ const ConversationSendMessage = ({
                   className="!border-none !ring-0 !outline-none !bg-transparent text-black"
                 />
               </Form.Item>
-              {isUploadLoading ? (
-                <SpinLoader />
-              ) : (
-                <Form.Item className="!p-0 !m-0" name="image">
-                  <Upload
-                    fileList={[]}
-                    onChange={handleImageChange}
-                    customRequest={(options) => {
-                      setTimeout(() => {
-                        if (options.onSuccess) {
-                          options.onSuccess("ok");
-                        }
-                      }, 1000);
-                    }}
-                    maxCount={5} // Allow multiple files
-                    accept="image/*" // Accept specific file types
-                    beforeUpload={(file) => {
-                      const validTypes = [
-                        "image/png",
-                        "image/jpg",
-                        "image/webp",
-                        "image/jpeg",
-                      ];
-
-                      // Check if the file is of a valid type
-                      if (!validTypes.includes(file.type)) {
-                        toast.error(
-                          "Invalid file type. Please upload a valid file."
-                        );
-                        return Upload.LIST_IGNORE; // Ignore invalid file type
-                      }
-
-                      // If file type is valid, allow the upload
-                      return true;
-                    }}
-                    showUploadList={false}
-                  >
-                    <BsImage className="cursor-pointer text-xl text-secondary-color mt-1" />
-                  </Upload>
-                </Form.Item>
-              )}
             </div>
 
-            {isUploadLoading ? (
-              <button
-                disabled
-                className="disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <FaTelegramPlane className="text-[#F9DD40] bg-secondary-color rounded-full p-2 text-4xl ms-3" />
-              </button>
-            ) : (
-              <button
-                disabled={!textValue?.length && uploadedImages.length === 0}
-                className="disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                type="submit"
-              >
-                <FaTelegramPlane className="text-[#F9DD40] bg-secondary-color rounded-full p-2 text-4xl ms-3" />
-              </button>
-            )}
+            {/* Upload spinner sits just before the send button */}
+            {isUploadLoading && <SpinLoader />}
+
+            <button
+              disabled={
+                isUploadLoading ||
+                (!textValue?.length && uploadedImages.length === 0)
+              }
+              className="disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              type="submit"
+            >
+              <FaTelegramPlane className="text-white bg-secondary-color rounded-full p-2.5 text-4xl" />
+            </button>
           </div>
         </Form>
       </div>

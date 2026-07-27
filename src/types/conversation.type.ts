@@ -18,6 +18,7 @@ export interface IChatLastMessage {
 export interface IConversation {
   _id: string;
   userId: IChatParticipant; // the OTHER participant, already populated by the API
+  isOnline: boolean; // presence snapshot at fetch time; kept live via socket
   unreadCount: number;
   lastMessage: IChatLastMessage | null;
   updatedAt: string;
@@ -35,6 +36,9 @@ export interface IMessage {
   text: string;
   createdAt: string;
   updatedAt?: string;
+  // Client-only: an optimistic message shown immediately on send, awaiting the
+  // server's `receiveMessage` echo. Rendered dimmed until confirmed.
+  pending?: boolean;
 }
 
 // Payload of the `receiveMessage` socket event.

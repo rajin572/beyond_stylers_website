@@ -15,6 +15,7 @@ import ConversationSendMessage from "./ConversationSendMessage";
 import Image from "next/image";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import {
+  getSenderId,
   IMessage,
   IReceiveMessagePayload,
 } from "@/types/conversation.type";
@@ -44,11 +45,31 @@ const ConversationMessage = ({
   const roomId = selectedConversation?._id;
   const participant = selectedConversation?.userId;
 
-  console.log(messages)
-
   const handleBack = () => {
     dispatch(setSelectedChatUser(null));
   };
+
+  // Optimistic send: show the bubble immediately (dimmed) with a temp id, then
+  // let the server's `receiveMessage` echo swap in the confirmed message.
+  const handleOptimisticSend = useCallback(
+    ({ text, file }: { text?: string; file?: string[] }) => {
+      if (!roomId) return;
+      const optimistic: IMessage = {
+        _id: `temp-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        chatId: roomId,
+        sender: userData?.userId,
+        text: text ?? "",
+        file: file ?? [],
+        createdAt: new Date().toISOString(),
+        pending: true,
+      };
+      setMessages((prev) => [...prev, optimistic]);
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    },
+    [roomId, userData?.userId]
+  );
 
   // Load the thread whenever a chat is opened (client-side — no SSR round-trip).
   useEffect(() => {
@@ -61,11 +82,10 @@ const ConversationMessage = ({
     setIsInitialLoading(true);
     (async () => {
       try {
-        const res = await clientFetch(`/chats/${roomId}/messages`, {
+        const res = await clientFetch(`/chats/${roomId}/messages?limit=50`, {
           cache: "no-store",
         });
         const data = await res.json();
-        console.log(data)
         if (cancelled) return;
         setMessages(data?.data?.messages || []);
         setCursor(data?.data?.nextCursor ?? null);
@@ -136,9 +156,28 @@ const ConversationMessage = ({
   const handleReceive = useCallback(
     (payload: IReceiveMessagePayload) => {
       if (!payload?.message || payload.chatId !== roomId) return;
+      const real = payload.message;
       setMessages((prev) => {
-        if (prev.some((m) => m._id === payload.message._id)) return prev;
-        return [...prev, payload.message];
+        // Already confirmed this one.
+        if (prev.some((m) => m._id === real._id)) return prev;
+
+        // If this is the echo of one of my optimistic sends, swap the pending
+        // bubble in place (keeps position, drops the dim) instead of appending.
+        const realSender = getSenderId(real.sender);
+        const pendingIdx = prev.findIndex(
+          (m) =>
+            m.pending &&
+            getSenderId(m.sender) === realSender &&
+            m.text === real.text &&
+            (m.file?.length || 0) === (real.file?.length || 0)
+        );
+        if (pendingIdx !== -1) {
+          const copy = [...prev];
+          copy[pendingIdx] = real;
+          return copy;
+        }
+
+        return [...prev, real];
       });
       setTimeout(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -163,7 +202,7 @@ const ConversationMessage = ({
 
   return (
     <div
-      className={`w-full ${selectedConversation ? "block lg:block" : "hidden lg:block"
+      className={`flex-1 min-w-0 ${selectedConversation ? "block lg:block" : "hidden lg:block"
         }`}
     >
       {selectedConversation ? (
@@ -235,6 +274,7 @@ const ConversationMessage = ({
                           msg={msg}
                           userData={userData}
                           imageUrl={imageUrl as string}
+                          pending={msg.pending}
                         />
                       ))
                     )}
@@ -244,7 +284,11 @@ const ConversationMessage = ({
               </Card>
             </div>
 
-            <ConversationSendMessage socket={socket} room={roomId as string} />
+            <ConversationSendMessage
+              socket={socket}
+              room={roomId as string}
+              onOptimistic={handleOptimisticSend}
+            />
           </Content>
         </Layout>
       ) : (

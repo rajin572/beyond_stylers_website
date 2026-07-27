@@ -6,6 +6,8 @@ import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import {
   selectSelectedChatUser,
   setOnlineUsers,
+  addOnlineUser,
+  removeOnlineUser,
 } from "../../redux/features/conversation/conversationSlice";
 import { useSocket } from "../../context/socket-context";
 import { IConversation, IReceiveMessagePayload } from "@/types/conversation.type";
@@ -61,19 +63,31 @@ const ConversationChatList = ({
     if (!socket.connected) socket.connect();
 
     socket.on("receiveMessage", handleReceive);
-    socket.on("onlineUser", (online: any) => {
-      dispatch(setOnlineUsers(online));
+    socket.on("userOnline", ({ userId }: { userId: string }) => {
+      dispatch(addOnlineUser(userId));
+    });
+    socket.on("userOffline", ({ userId }: { userId: string }) => {
+      dispatch(removeOnlineUser(userId));
     });
 
     return () => {
       socket.off("receiveMessage", handleReceive);
-      socket.off("onlineUser");
+      socket.off("userOnline");
+      socket.off("userOffline");
     };
   }, [dispatch, handleReceive, socket]);
 
   useEffect(() => {
-    if (conversation) setChatList(conversation);
-  }, [conversation]);
+    if (!conversation) return;
+    setChatList(conversation);
+    // Seed the online set from the list's presence snapshot; socket
+    // userOnline/userOffline events keep it live afterwards.
+    const onlineIds = conversation
+      .filter((c) => c.isOnline)
+      .map((c) => c.userId?._id)
+      .filter(Boolean);
+    dispatch(setOnlineUsers(onlineIds));
+  }, [conversation, dispatch]);
 
   // Zero the unread badge locally once a chat is opened.
   useEffect(() => {
@@ -107,7 +121,7 @@ const ConversationChatList = ({
 
   return (
     <div
-      className={`w-full lg:w-[400px] overflow-y-auto px-3 border-r-2 border-secondary-color/20 ${seletedConversation ? "hidden lg:block" : "block lg:block"
+      className={`w-full lg:w-[400px] shrink-0 overflow-y-auto px-3 border-r-2 border-secondary-color/20 ${seletedConversation ? "hidden lg:block" : "block lg:block"
         }`}
     >
       <div className="sticky top-0 z-20   pt-5 !bg-primary-color">
@@ -128,7 +142,7 @@ const ConversationChatList = ({
         <div className=" text-gray-300 bg-white   ">
           {filteredConversations?.length === 0 && (
             <p className="text-center text-gray-400 py-10 text-sm">
-              No conversations found.
+              {chatList.length === 0 ? "No message yet" : "No conversations found."}
             </p>
           )}
           {filteredConversations?.map((conversation: IConversation) => (

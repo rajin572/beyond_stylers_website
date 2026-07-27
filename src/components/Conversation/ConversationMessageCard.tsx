@@ -17,23 +17,25 @@ const ConversationMessageCard = ({
   msg,
   userData,
   imageUrl,
+  pending,
 }: {
   msg: IMessage;
   userData: ISignInUser;
   imageUrl: string;
+  pending?: boolean;
 }) => {
   const isMine = getSenderId(msg.sender) === userData?.userId;
   const files = msg?.file ?? [];
 
   return (
-    <div>
+    <div className={pending ? "opacity-60" : undefined}>
       <div>
         <div className="flex items-start gap-1 mb-2">
           <div
             className={`flex items-center gap-2 w-full ${isMine ? "justify-end" : "justify-start"
               }`}
           >
-            <div>
+            <div className="max-w-[75%] min-w-0">
               {files.length > 0 && (
                 <div
                   className={`grid grid-cols-1 ${files.length > 2 ? " md:grid-cols-2" : "grid-cols-1"
@@ -55,9 +57,9 @@ const ConversationMessageCard = ({
               )}
               {msg?.text?.length > 0 && (
                 <p
-                  className={`py-1 px-3 mt-0.5 rounded-md ${isMine
-                    ? `w-fit ml-auto text-right  text-white ${isUrl(msg.text) ? "bg-secondary-color/20" : "bg-secondary-color"} `
-                    : "w-fit text-left text-base-color bg-[#F1F1F1]"
+                  className={`py-1 px-3 mt-0.5 rounded-md w-fit max-w-full whitespace-pre-wrap wrap-break-word ${isMine
+                    ? `ml-auto text-right  text-white ${isUrl(msg.text) ? "bg-secondary-color/20" : "bg-secondary-color"} `
+                    : "text-left text-base-color bg-[#F1F1F1]"
                     }`}
                 >
                   {isUrl(msg.text) ? (

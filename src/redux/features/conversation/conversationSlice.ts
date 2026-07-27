@@ -28,6 +28,16 @@ const conversationSlice = createSlice({
     setOnlineUsers: (state, action: PayloadAction<any[]>) => {
       state.onlineUser = action.payload;
     },
+    addOnlineUser: (state, action: PayloadAction<string>) => {
+      if (!state.onlineUser.includes(action.payload)) {
+        state.onlineUser.push(action.payload);
+      }
+    },
+    removeOnlineUser: (state, action: PayloadAction<string>) => {
+      state.onlineUser = state.onlineUser.filter(
+        (id: string) => id !== action.payload
+      );
+    },
     setTypingUser: (state, action: PayloadAction<boolean>) => {
       state.typingUser = action.payload;
     },
@@ -46,6 +56,8 @@ const conversationSlice = createSlice({
 // Action creators
 export const {
   setOnlineUsers,
+  addOnlineUser,
+  removeOnlineUser,
   setTypingUser,
   setSelectedChatUser,
   clearSelectedChatUser,
