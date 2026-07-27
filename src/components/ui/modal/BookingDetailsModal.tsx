@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Modal } from "antd";
 import dayjs from "dayjs";
 import { toast } from "sonner";
@@ -104,6 +105,17 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             title: "Stylist Details",
             content: (
                 <>
+                    {stylist?._id ? (
+                        <Link
+                            href={`/explore/${stylist._id}`}
+                            onClick={onClose}
+                            className={`${sectionText} text-secondary-color! hover:underline w-fit block`}
+                        >
+                            {stylist?.businessDetailsId?.businessName ?? "—"}
+                        </Link>
+                    ) : (
+                        <p className={sectionText}>{stylist?.businessDetailsId?.businessName ?? "—"}</p>
+                    )}
                     <p className={sectionText}>{stylist?.email ?? "—"}</p>
                     <p className={sectionText}>{stylist?.phone ?? "—"}</p>
                 </>

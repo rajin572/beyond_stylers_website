@@ -6,7 +6,7 @@ import AddToFavourite from "../shared/AddToFavourite";
 import { AllImages } from "../../../public/assets/AllImages";
 import { BsStarFill } from "react-icons/bs";
 import { TbMapPin } from "react-icons/tb";
-import CreateMessageButton from "../shared/CreateMessageButton";
+import CreateConversionButton from "../shared/CreateConversionButton";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { IStylist } from "@/types";
 
@@ -66,7 +66,12 @@ const SpecialistsDetailsHeader = ({ stylist }: { stylist: IStylist | null }) => 
                         {stylist?.averageRating?.toFixed(1) ?? "0.0"} ({stylist?.totalReview ?? 0} reviews)
                     </p>
                 </div>
-                <CreateMessageButton />
+                <CreateConversionButton
+                    userId={stylist?._id}
+                    name={stylist?.businessName}
+                    label="Message"
+                    className="text-sm! sm:text-base! lg:text-lg! px-2! py-1! w-fit"
+                />
             </div>
         </div>
     );

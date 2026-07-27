@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import dayjs from "dayjs";
 import { IoCalendarNumberOutline } from "react-icons/io5";
 import { LuChevronRight, LuSquareScissors } from "react-icons/lu";
@@ -58,9 +59,18 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                 />
                 <div className="flex flex-col gap-1 min-w-0">
                     <span className={`text-xs lg:text-sm tracking-wide ${color}`}>{label}</span>
-                    <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate">
-                        {stylist?.businessDetailsId?.businessName ?? "Stylist"}
-                    </span>
+                    {stylist?._id ? (
+                        <Link
+                            href={`/explore/${stylist._id}`}
+                            className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate hover:text-secondary-color transition-colors w-fit"
+                        >
+                            {stylist?.businessDetailsId?.businessName ?? "Stylist"}
+                        </Link>
+                    ) : (
+                        <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate">
+                            {stylist?.businessDetailsId?.businessName ?? "Stylist"}
+                        </span>
+                    )}
                 </div>
             </div>
 

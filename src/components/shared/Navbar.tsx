@@ -216,7 +216,7 @@ const Navbar = () => {
         } ${scrolled && isHomeLike
           ? " shadow! duration-300  py-2"
           : " duration-300 py-2"
-        } ${mobileMenuOpen || scrolled || /^\/explore\/[^/]+/.test(path)
+        } ${mobileMenuOpen || scrolled || /^\/explore\/[^/]+/.test(path) || path.startsWith("/conversation")
           ? "bg-primary-color"
           : "bg-transparent"
         }`}

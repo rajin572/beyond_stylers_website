@@ -1,12 +1,18 @@
 import React from "react";
 import "@ant-design/v5-patch-for-react-19";
+import Providers from "@/providers/Providers";
 // import NavbarWraper from "@/components/shared/NavbarWraper";
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div>
-      <div className="">
-        <div>{children}</div>
+      <div className="mt-16">
+        {/* <div className="sticky top-0 z-50 w-full">
+          <NavbarWraper />
+        </div> */}
+        <Providers>
+          {children}
+        </Providers>
       </div>
     </div>
   );

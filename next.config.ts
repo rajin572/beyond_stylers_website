@@ -19,12 +19,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // experimental: {
-  //   serverActions: {
-  //     bodySizeLimit: 10000000 * 1024 * 1024, //  MB in bytes
-  //   },
-  //   middlewareClientMaxBodySize: "500mb",
-  // },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "200mb",
+    },
+    middlewareClientMaxBodySize: "500mb",
+  },
 };
 
 export default nextConfig;

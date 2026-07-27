@@ -1,0 +1,281 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import { Card, Layout, Tooltip } from "antd";
+import { Content } from "antd/es/layout/layout";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { MdOutlineArrowBackIosNew } from "react-icons/md";
+import { useDispatch, useSelector } from "react-redux";
+import { useSocket } from "../../context/socket-context";
+import {
+  selectSelectedChatUser,
+  setSelectedChatUser,
+} from "../../redux/features/conversation/conversationSlice";
+import ConversationMessageCard from "./ConversationMessageCard";
+import ConversationSendMessage from "./ConversationSendMessage";
+import Image from "next/image";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import {
+  IMessage,
+  IReceiveMessagePayload,
+} from "@/types/conversation.type";
+import { ISignInUser } from "@/types";
+import { AllImages } from "../../../public/assets/AllImages";
+import { clientFetch } from "@/lib/clientFetch";
+import SpinLoader from "../ui/SpinLoader";
+
+const ConversationMessage = ({
+  userData,
+  onlineUsers,
+}: {
+  userData: ISignInUser;
+  onlineUsers: any;
+}) => {
+  const imageUrl = getServerUrl();
+  const socket = useSocket()?.socket;
+  const dispatch = useDispatch();
+  const selectedConversation = useSelector(selectSelectedChatUser);
+  const messagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const [messages, setMessages] = useState<IMessage[]>([]);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [isInitialLoading, setIsInitialLoading] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  const roomId = selectedConversation?._id;
+  const participant = selectedConversation?.userId;
+
+  console.log(messages)
+
+  const handleBack = () => {
+    dispatch(setSelectedChatUser(null));
+  };
+
+  // Load the thread whenever a chat is opened (client-side — no SSR round-trip).
+  useEffect(() => {
+    if (!roomId) {
+      setMessages([]);
+      setCursor(null);
+      return;
+    }
+    let cancelled = false;
+    setIsInitialLoading(true);
+    (async () => {
+      try {
+        const res = await clientFetch(`/chats/${roomId}/messages`, {
+          cache: "no-store",
+        });
+        const data = await res.json();
+        console.log(data)
+        if (cancelled) return;
+        setMessages(data?.data?.messages || []);
+        setCursor(data?.data?.nextCursor ?? null);
+      } catch {
+        if (!cancelled) {
+          setMessages([]);
+          setCursor(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsInitialLoading(false);
+          setTimeout(() => {
+            messagesEndRef.current?.scrollIntoView({ behavior: "auto" });
+          }, 50);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [roomId]);
+
+  // Load older messages (cursor pagination) when scrolled to the top.
+  const loadOlder = useCallback(async () => {
+    if (!roomId || !cursor || isLoadingMore) return;
+    setIsLoadingMore(true);
+
+    const container = messagesContainerRef.current;
+    const prevScrollHeight = container?.scrollHeight || 0;
+
+    try {
+      const res = await clientFetch(
+        `/chats/${roomId}/messages?cursor=${encodeURIComponent(cursor)}`,
+        { cache: "no-store" }
+      );
+      const data = await res.json();
+      const older: IMessage[] = data?.data?.messages || [];
+      const next: string | null = data?.data?.nextCursor ?? null;
+
+      setMessages((prev) => {
+        const seen = new Set(prev.map((m) => m._id));
+        return [...older.filter((m) => !seen.has(m._id)), ...prev];
+      });
+      setCursor(next);
+
+      // Preserve scroll position so the viewport doesn't jump.
+      setTimeout(() => {
+        if (container) {
+          container.scrollTop = container.scrollHeight - prevScrollHeight;
+        }
+      }, 50);
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [roomId, cursor, isLoadingMore]);
+
+  useEffect(() => {
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    const handleScroll = () => {
+      if (container.scrollTop === 0) loadOlder();
+    };
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [loadOlder]);
+
+  // Live incoming messages for the open thread.
+  const handleReceive = useCallback(
+    (payload: IReceiveMessagePayload) => {
+      if (!payload?.message || payload.chatId !== roomId) return;
+      setMessages((prev) => {
+        if (prev.some((m) => m._id === payload.message._id)) return prev;
+        return [...prev, payload.message];
+      });
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    },
+    [roomId]
+  );
+
+  useEffect(() => {
+    if (!socket) return;
+    if (!socket.connected) socket.connect();
+    socket.on("receiveMessage", handleReceive);
+    return () => {
+      socket.off("receiveMessage", handleReceive);
+    };
+  }, [socket, handleReceive]);
+
+  // Ensure chronological order (oldest first, newest at the bottom).
+  const orderedMessages = [...messages].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
+
+  return (
+    <div
+      className={`w-full ${selectedConversation ? "block lg:block" : "hidden lg:block"
+        }`}
+    >
+      {selectedConversation ? (
+        <Layout className={`!bg-[#FFFAF5] lg:col-span-3 xl:col-span-4 h-full`}>
+          {/* Header */}
+          <div className="!bg-[#FFFFFF] p-2 lg:p-3 border-b-2 border-secondary-color/20 flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center mr-2">
+                <MdOutlineArrowBackIosNew
+                  onClick={handleBack}
+                  className="text-2xl cursor-pointer text-secondary-color"
+                />
+              </div>
+              <div className="flex justify-center items-center gap-2">
+                <Image
+                  width={2000}
+                  height={2000}
+                  priority={true}
+                  fetchPriority="high"
+                  className="h-12 w-12 object-cover rounded-full"
+                  src={
+                    participant?.profileImage
+                      ? `${imageUrl}${participant.profileImage}`
+                      : AllImages?.dummyProfile
+                  }
+                  alt="Profile"
+                />
+                <div>
+                  <span className="font-bold text-base sm:text-lg lg:text-xl flex items-center gap-1">
+                    {participant?.fullName}
+                    {onlineUsers?.includes(participant?._id) && (
+                      <Tooltip title="Online">
+                        <div className="size-2 rounded-full bg-green-500"></div>
+                      </Tooltip>
+                    )}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Message List */}
+          <Content className="bg-white flex flex-col gap-5 !relative">
+            <div className="h-full flex flex-col justify-end !relative ">
+              <Card
+                className="!border-0 !pb-5 !relative overflow-y-auto border-none h-full overflow-x-hidden  !mb-5"
+                ref={messagesContainerRef}
+              >
+                {isInitialLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <SpinLoader />
+                  </div>
+                ) : (
+                  <>
+                    {isLoadingMore && (
+                      <div className="flex items-center justify-center py-3">
+                        <SpinLoader />
+                      </div>
+                    )}
+
+                    {orderedMessages.length === 0 ? (
+                      <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+                        No messages yet. Say hello 👋
+                      </div>
+                    ) : (
+                      orderedMessages.map((msg: IMessage) => (
+                        <ConversationMessageCard
+                          key={msg._id}
+                          msg={msg}
+                          userData={userData}
+                          imageUrl={imageUrl as string}
+                        />
+                      ))
+                    )}
+                    <div ref={messagesEndRef} />
+                  </>
+                )}
+              </Card>
+            </div>
+
+            <ConversationSendMessage socket={socket} room={roomId as string} />
+          </Content>
+        </Layout>
+      ) : (
+        <div className="flex-1 flex items-center justify-center bg-gray-50 h-full">
+          <div className="text-center">
+            <div className="w-24 h-24 bg-[#EFEFEF] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                className="w-12 h-12 text-secondary-color"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+            </div>
+            <h3 className="text-xl font-medium text-gray-900 mb-2">
+              Welcome to Messages
+            </h3>
+            <p className="text-gray-600 max-w-md mx-auto leading-relaxed">
+              Select a conversation from the sidebar to start messaging.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ConversationMessage;
