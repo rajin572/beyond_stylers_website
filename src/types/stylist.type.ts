@@ -184,22 +184,11 @@ interface IReview {
 
 interface ITopRatedStylist {
   _id: string;
-  totalReviews: number;
   averageRating: number;
-  user: {
-    fullName: string;
-    profileImage: string;
-    coverPhoto: string;
-  };
-  businessDetails: {
-    businessName: string;
-    workType: string;
-    treatments: string[];
-    businessAddress: {
-      address: string;
-      location: IStylistGeoLocation;
-    };
-  };
+  totalReviews: number;
+  profileImage: string;
+  coverPhoto: string;
+  businessName: string;
 }
 
 interface ITopLikedPortfolioItem {

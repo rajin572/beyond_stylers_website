@@ -25,12 +25,14 @@ export async function proxy(request: NextRequest) {
 
   try {
     const decoded: any = decodedToken(accessToken);
-    // Only the customer role may enter these pages; everyone else is bounced.
+    // Only the customer role may enter these pages.
     if (decoded?.role === "user") {
       return NextResponse.next();
     }
-    return NextResponse.redirect(new URL("/sign-in", href));
+    // Signed in but wrong role (e.g. a stylist) — send home, not to sign-in.
+    return NextResponse.redirect(new URL("/", href));
   } catch {
+    // Malformed/undecodable token — treat as unauthenticated.
     return NextResponse.redirect(new URL("/sign-in", href));
   }
 }

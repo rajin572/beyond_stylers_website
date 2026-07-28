@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
-import { HiOutlineLocationMarker } from 'react-icons/hi';
+import { BsStarFill } from 'react-icons/bs';
 
 const PartnersCard = ({ partner }: { partner: any }) => {
     return (
@@ -26,8 +26,9 @@ const PartnersCard = ({ partner }: { partner: any }) => {
                     {partner.name}
                 </p>
                 <p className="text-white/80 text-xs sm:text-sm flex items-center gap-1 mt-1">
-                    <HiOutlineLocationMarker className="shrink-0" />
-                    {partner.location}
+                    <BsStarFill className="shrink-0 text-warning" />
+                    {Number(partner.rating ?? 0).toFixed(1)}
+                    <span className="text-white/60">({partner.totalReviews ?? 0} reviews)</span>
                 </p>
             </div>
         </Link>

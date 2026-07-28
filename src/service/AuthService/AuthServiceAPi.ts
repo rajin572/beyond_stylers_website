@@ -129,6 +129,20 @@ export const loginUser = async (
     const result = await res.json();
 
     if (result?.success) {
+      // Only customers (role === "user") may sign in on this app. Any other
+      // role is rejected before any token is stored.
+      let role: string | undefined;
+      try {
+        const decoded: any = jwtDecode(result?.data?.accessToken);
+        role = decoded?.role;
+      } catch {
+        role = undefined;
+      }
+
+      if (role !== "user") {
+        return { success: false, message: "Permission denied" };
+      }
+
       const threeMonths = 1000 * 60 * 60 * 24 * 30 * 3; // 3 months in milliseconds
 
       (await cookies()).set(

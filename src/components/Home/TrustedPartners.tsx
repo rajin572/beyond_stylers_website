@@ -28,11 +28,12 @@ const TrustedPartners = ({ stylists }: Props) => {
                             key={stylist?._id}
                             partner={{
                                 id: stylist?._id,
-                                image: stylist?.user?.coverPhoto
-                                    ? `${getServerUrl()}${stylist.user.coverPhoto}`
-                                    : String(AllImages.partners1),
-                                name: stylist?.businessDetails?.businessName ?? "",
-                                location: stylist?.businessDetails?.businessAddress?.address ?? "",
+                                image: stylist?.coverPhoto
+                                    ? `${getServerUrl()}${stylist.coverPhoto}`
+                                    : String(AllImages.dummyCover),
+                                name: stylist?.businessName ?? "",
+                                rating: stylist?.averageRating ?? 0,
+                                totalReviews: stylist?.totalReviews ?? 0,
                             }}
                         />
                     ))}

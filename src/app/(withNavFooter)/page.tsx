@@ -14,7 +14,7 @@ const HomePage = async () => {
     getTopRatedStylists(),
     getTopLikedPortfolio(),
   ]);
-
+  console.log(topRatedRes)
   const topRatedStylists: ITopRatedStylist[] = topRatedRes?.data ?? [];
   const galleryItems: ITopLikedPortfolioItem[] = galleryRes?.data ?? [];
 

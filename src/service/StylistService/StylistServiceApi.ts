@@ -105,7 +105,7 @@ export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") 
 
 export const getTopRatedStylists = async () => {
   try {
-    const res = await fetchWithAuth(`/ratings/top-rated-stylist`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/profile/top-rated-stylist`, { cache: "no-store" });
     return await res.json();
   } catch {
     return null;

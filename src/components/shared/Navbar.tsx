@@ -44,7 +44,10 @@ const Navbar = () => {
   const [mounted, setMounted] = useState(false);
   // Cookie-based auth is only known on the client. Gate it behind `mounted` so the
   // server render and the first client render match — avoids a hydration mismatch.
-  const userData = mounted ? rawUserData : null;
+  // Only the customer role ("user") counts as signed-in here; any other role is
+  // treated as logged-out (Sign In / Sign Up), hiding profile/message/notification.
+  const userData =
+    mounted && rawUserData?.role === "user" ? rawUserData : null;
 
   const isHomeLike = path === "/";
 
