@@ -82,10 +82,11 @@ const ConversationMessage = ({
     setIsInitialLoading(true);
     (async () => {
       try {
-        const res = await clientFetch(`/chats/${roomId}/messages?limit=50`, {
+        const res = await clientFetch(`/chats/${roomId}/messages?limit=75`, {
           cache: "no-store",
         });
         const data = await res.json();
+        console.log(data)
         if (cancelled) return;
         setMessages(data?.data?.messages || []);
         setCursor(data?.data?.nextCursor ?? null);
@@ -118,10 +119,11 @@ const ConversationMessage = ({
 
     try {
       const res = await clientFetch(
-        `/chats/${roomId}/messages?cursor=${encodeURIComponent(cursor)}`,
+        `/chats/${roomId}/messages?limit=75&cursor=${encodeURIComponent(cursor)}`,
         { cache: "no-store" }
       );
       const data = await res.json();
+      console.log("After cursor send => ", data)
       const older: IMessage[] = data?.data?.messages || [];
       const next: string | null = data?.data?.nextCursor ?? null;
 

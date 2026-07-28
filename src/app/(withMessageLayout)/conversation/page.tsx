@@ -1,6 +1,5 @@
 import ConversationPage from "@/components/Conversation/ConversationPage";
-import TagTypes from "@/helpers/TagTypes";
-import { fetchWithAuth } from "@/lib/fetchWraper";
+import { getChatList } from "@/service/ConversationService/ConversationGetApi";
 import { IConversation } from "@/types/conversation.type";
 import React from "react";
 
@@ -13,19 +12,9 @@ const page = async ({
   const search = (sp?.search as string) || "";
 
   // Only the chat list is server-rendered (fast first paint). Messages for the
-  // open thread are fetched client-side off the Redux selection — no SSR
-  // round-trip per chat switch.
-  const res = await fetchWithAuth(`/chats/list`, {
-    next: {
-      tags: [TagTypes.conversation],
-      revalidate: 0,
-    },
-  });
-  const resdata = await res.json();
-
+  // open thread are fetched client-side off the Redux selection.
+  const resdata = await getChatList();
   const conversation: IConversation[] = resdata?.data?.chats || [];
-
-  console.log(conversation)
 
   return (
     <div>
