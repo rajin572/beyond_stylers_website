@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Container from "@/components/ui/Container";
@@ -15,27 +14,12 @@ import { HiOutlineLogin } from "react-icons/hi";
 import { LuCalendarDays } from "react-icons/lu";
 import { FaRegHeart } from "react-icons/fa";
 import { IoSettingsOutline } from "react-icons/io5";
-import { MdNotificationsActive } from "react-icons/md";
 import { useGetUserData } from "@/context/useGetUserData";
+import NotificationBell from "./NotificationBell";
 import { logout } from "@/service/AuthService/AuthServiceAPi";
 import { ISignInUser } from "@/types";
 import { getServerUrl } from "@/helpers/config/envConfig";
 
-
-const allNotifications = [
-  {
-    id: "1",
-    title: "New User Registered",
-    description: "A new user has registered on your platform.",
-    time: "Just now",
-  },
-  {
-    id: "2",
-    title: "New Job Posted",
-    description: "A new job has been posted on your platform.",
-    time: "2 hours ago",
-  },
-]
 
 const Navbar = () => {
   const path = usePathname();
@@ -116,34 +100,6 @@ const Navbar = () => {
     { id: "4", name: "Portfolio", route: "/portfolio", key: "portfolio" },
     { id: "5", name: "Contact Us", route: "/contact", key: "contact" },
   ];
-
-  const notificationMenu = (
-    <div
-      className="flex flex-col gap-4 w-full bg-white p-4 rounded-lg"
-      style={{ boxShadow: "0px 0px 5px rgba(0, 0, 0, 0.25)" }}
-    >
-      {allNotifications?.map((notification: any) => (
-        <div className="test-start max-w-75" key={notification?._id}>
-          <div className="flex items-start gap-2">
-            <div className="p-1 bg-secondary-color rounded-full w-fit h-fit mt-1">
-              <MdNotificationsActive className="text-white cursor-pointer" />
-            </div>
-            <div className="flex flex-col items-start">
-              <p className="text-sm!">{notification?.title}</p>
-              {/* <p className="text-sm! mt-0.5 text-gray-400">{formatDateTime(notification?.createdAt)}</p> */}
-              <p className="text-sm! mt-0.5 text-gray-400">{notification?.time}</p>
-            </div>
-          </div>
-        </div>
-      ))}
-      <Link
-        href={`/notifications`}
-        className="w-2/3 mx-auto text-center bg-secondary-color! text-primary-color! rounded-xl h-8 py-1"
-      >
-        See More
-      </Link>
-    </div>
-  );
 
   const menuRoutes: Record<string, string> = {
     "/bookings": "bookings",
@@ -338,21 +294,7 @@ const Navbar = () => {
                   <TbMessageFilled className="text-2xl cursor-pointer" />
                 </Link>
 
-                <Dropdown
-                  overlay={notificationMenu}
-                  trigger={["hover"]}
-                  onOpenChange={() => {
-                    console.log("hey")
-                    // handleResetNotification();
-                  }}
-                  placement="bottomRight"
-                  className="cursor-pointer "
-                >
-                  <div className="relative">
-                    <MdNotificationsActive className="text-2xl cursor-pointer" />
-                    <div className="absolute -top-2.5 -right-1.5 bg-third-color text-primary-color rounded-full w-4.5 h-4.5 text-sm font-semibold flex justify-center items-center">{5}</div>
-                  </div>
-                </Dropdown>
+                <NotificationBell />
 
                 <Dropdown
                   menu={{ items, selectedKeys: [activeMenuKey] }}
@@ -403,20 +345,7 @@ const Navbar = () => {
                   <TbMessageFilled className="text-2xl cursor-pointer" />
                 </Link>
 
-                <Dropdown
-                  overlay={notificationMenu}
-                  trigger={["hover"]}
-                  onOpenChange={() => {
-                    console.log("hey")
-                  }}
-                  placement="bottomRight"
-                  className="cursor-pointer "
-                >
-                  <div className="relative">
-                    <MdNotificationsActive className="text-2xl cursor-pointer" />
-                    <div className="absolute -top-2.5 -right-1.5 bg-third-color text-primary-color rounded-full w-4.5 h-4.5 text-sm font-semibold flex justify-center items-center">{5}</div>
-                  </div>
-                </Dropdown>
+                <NotificationBell />
                 <Dropdown
                   menu={{ items, selectedKeys: [activeMenuKey] }}
                   trigger={["hover"]}

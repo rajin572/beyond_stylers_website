@@ -10,6 +10,7 @@ const userOnlyRoutes = [
   "/bookings",
   "/saved-stylists",
   "/settings",
+  "/notifications",
 ];
 
 export async function proxy(request: NextRequest) {
@@ -46,5 +47,7 @@ export const config = {
     "/saved-stylists/:path*",
     "/settings",
     "/settings/:path*",
+    "/notifications",
+    "/notifications/:path*",
   ],
 };
