@@ -38,34 +38,29 @@ const OurStory = () => {
                 </p>
 
                 {/* Portrait image */}
-                <div className="relative w-full aspect-video rounded-3xl overflow-hidden">
-                    <Image
-                        src={AllImages.model1}
-                        alt="Our story"
-                        className="object-cover"
-                        width={1000}
-                        height={1000}
-                        fetchPriority='high'
-                        priority={true}
-
-                    />
-                </div>
+                <Image
+                    src={AllImages.aboutUs2}
+                    alt="Hair specialist"
+                    className="aspect-16/12 object-cover object-top rounded-3xl"
+                    width={1000}
+                    height={1000}
+                    fetchPriority='high'
+                    priority={true}
+                />
             </div>
 
             {/* Right column */}
             <div className="flex flex-col gap-6 lg:pt-32">
                 {/* Portrait image */}
-                <div className="relative w-full aspect-video rounded-3xl overflow-hidden">
-                    <Image
-                        src={AllImages.model2}
-                        alt="Hair specialist"
-                        className="object-cover"
-                        width={1000}
-                        height={1000}
-                        fetchPriority='high'
-                        priority={true}
-                    />
-                </div>
+                <Image
+                    src={AllImages.aboutUs1}
+                    alt="Hair specialist"
+                    className="aspect-16/12 object-cover object-top rounded-3xl"
+                    width={1000}
+                    height={1000}
+                    fetchPriority='high'
+                    priority={true}
+                />
 
                 <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
                     A curated space where top hair specialists showcase their artistry. Discover, book, and review with complete confidence. Every stylist is carefully selected to ensure consistent quality, professionalism, and results you&apos;ll genuinely love &mdash; without the frustration of endless scrolling or disappointing appointments. From everyday styles to special occasions, we help you find the right expert for your needs, saving time, reducing uncertainty, and elevating the entire salon experience.

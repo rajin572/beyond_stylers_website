@@ -47,6 +47,7 @@ const cardsData: ICardData[] = [
         buttonText: "Learn our story →",
         url: "/about",
         image: AllImages.model1,
+        imageClassName: "sm:object-top lg:object-top",
     },
 ];
 

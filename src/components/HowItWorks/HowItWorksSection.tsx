@@ -9,21 +9,21 @@ const steps = [
         id: '01',
         title: 'Browse without signing in',
         description: 'Explore pros, photos, prices, and reviews first. No account needed to discover your perfect stylist.',
-        image: AllImages.model3,
+        image: AllImages.howItWorks1,
         imageLeft: false,
     },
     {
         id: '02',
         title: 'Book in minutes',
         description: 'Pick a service, choose a time that works for you, add any notes, and checkout seamlessly.',
-        image: AllImages.model4,
+        image: AllImages.howItWorks2,
         imageLeft: true,
     },
     {
         id: '03',
         title: 'Secure payments',
         description: 'Trusted checkout with Stripe-backed payments. Clear pricing with no hidden fees or surprises.',
-        image: AllImages.model5,
+        image: AllImages.howItWorks3,
         imageLeft: false,
     },
 ];
@@ -101,7 +101,7 @@ const HowItWorksSection = () => {
                                     height={1000}
                                     fetchPriority='high'
                                     priority={true}
-                                    className="object-cover w-full aspect-video rounded-2xl "
+                                    className="object-cover w-full aspect-video object-top rounded-2xl "
                                 />
                             </div>
                         </div>

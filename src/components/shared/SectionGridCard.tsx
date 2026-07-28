@@ -3,6 +3,7 @@ import React from "react";
 import { IoCheckmarkCircleOutline } from "react-icons/io5";
 import { RiBox2Line } from "react-icons/ri";
 import ReuseButton from "@/components/ui/Button/ReuseButton";
+import { cn } from "@/lib/utils";
 
 interface IFeaturedItem {
   icon?: React.ReactNode;
@@ -24,6 +25,7 @@ export interface ICardData {
   buttonText?: string;
   url?: string;
   image: string | StaticImageData;
+  imageClassName?: string;
 }
 
 const SectionGridCard = ({ id, cardData }: { id: number; cardData: ICardData }) => {
@@ -125,7 +127,7 @@ const SectionGridCard = ({ id, cardData }: { id: number; cardData: ICardData }) 
               height={1000}
               fetchPriority='high'
               priority={true}
-              className="rounded-2xl w-full aspect-square sm:max-h-[500px] lg:max-h-[750px] object-cover sm:object-top lg:object-center"
+              className={`rounded-2xl w-full aspect-square  object-cover sm:object-top lg:object-center ${cn(cardData.imageClassName || "")}`}
             />
           </div>
         </div>

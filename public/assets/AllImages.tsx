@@ -10,19 +10,6 @@ import dummyProfile from "./images/dummyProfile.jpg";
 import herobanner from "./images/herobanner.jpg";
 
 import model1 from "./images/model1.png";
-import model2 from "./images/model2.png";
-import model3 from "./images/model3.png";
-import model4 from "./images/model4.png";
-import model5 from "./images/model5.png";
-import model6 from "./images/model6.png";
-import model7 from "./images/model7.png";
-import model8 from "./images/model8.png";
-import model9 from "./images/model9.png";
-
-import partners1 from "./images/partners1.jpg";
-import partners2 from "./images/partners2.jpg";
-import partners3 from "./images/partners3.jpg";
-import partners4 from "./images/partners4.jpg";
 
 import contactUs from "./images/contactUs.jpg";
 
@@ -33,6 +20,14 @@ import playstore from "./icons/playstore.png";
 import appleStore from "./icons/appleStore.png";
 import google from "./icons/google.png";
 import icon1 from "./icons/icon1.png";
+
+import aboutUs1 from "./images/aboutUs1.jpg";
+import aboutUs2 from "./images/aboutUs2.png";
+
+import howItWorks1 from "./images/howItWorks1.jpg";
+import howItWorks2 from "./images/howItWorks2.jpg";
+import howItWorks3 from "./images/howItWorks3.jpg";
+
 
 export const AllImages = {
   logo,
@@ -46,23 +41,17 @@ export const AllImages = {
   herobanner,
 
   model1,
-  model2,
-  model3,
-  model4,
-  model5,
-  model6,
-  model7,
-  model8,
-  model9,
-
-  partners1,
-  partners2,
-  partners3,
-  partners4,
 
   contactUs,
 
-  appScreen
+  appScreen,
+
+  aboutUs1,
+  aboutUs2,
+
+  howItWorks1,
+  howItWorks2,
+  howItWorks3,
 };
 
 export const AllIcons = {
