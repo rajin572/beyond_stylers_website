@@ -1,0 +1,48 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { NextResponse, NextRequest } from "next/server";
+import { decodedToken } from "@/utils/jwt";
+
+// Routes only a customer (role === "user") may access. `startsWith` covers
+// nested paths, e.g. /bookings → /bookings/my-booking and
+// /bookings/purchase/[stylistId]/[serviceId].
+const userOnlyRoutes = [
+  "/conversation",
+  "/bookings",
+  "/saved-stylists",
+  "/settings",
+];
+
+export async function proxy(request: NextRequest) {
+  const { pathname, href } = request.nextUrl;
+
+  const isUserOnly = userOnlyRoutes.some((route) => pathname.startsWith(route));
+  if (!isUserOnly) return NextResponse.next();
+
+  const accessToken = request.cookies.get("bsw_access_token")?.value;
+  if (!accessToken) {
+    return NextResponse.redirect(new URL("/sign-in", href));
+  }
+
+  try {
+    const decoded: any = decodedToken(accessToken);
+    // Only the customer role may enter these pages; everyone else is bounced.
+    if (decoded?.role === "user") {
+      return NextResponse.next();
+    }
+    return NextResponse.redirect(new URL("/sign-in", href));
+  } catch {
+    return NextResponse.redirect(new URL("/sign-in", href));
+  }
+}
+
+export const config = {
+  matcher: [
+    "/conversation",
+    "/conversation/:path*",
+    "/bookings/:path*",
+    "/saved-stylists",
+    "/saved-stylists/:path*",
+    "/settings",
+    "/settings/:path*",
+  ],
+};
