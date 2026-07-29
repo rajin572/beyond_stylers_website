@@ -34,10 +34,10 @@ const DownloadAppModal = () => {
             className="size-6 sm:size-7 lg:size-8"
           />
           <div>
-            <p className="text-xs text-primary-color mb-1">Download on the</p>
-            <h4 className="text-primary-color text-base">
+            <h4 className="text-xs text-primary-color mb-1">Download on the</h4>
+            <p className="text-primary-color text-base">
               Apple Store
-            </h4>
+            </p>
           </div>
         </Button>
         <Button

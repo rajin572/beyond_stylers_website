@@ -51,9 +51,9 @@ const SpecialistsDetailsHeader = ({ stylist }: { stylist: IStylist | null }) => 
                     priority={true}
                     className="object-cover h-40 w-40 rounded-full -translate-y-1/2 -mb-20 border border-secondary-color"
                 />
-                <h3 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold mt-3">
+                <h1 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold mt-3">
                     {stylist?.businessName || "—"}
-                </h3>
+                </h1>
                 <div className="flex items-center gap-1">
                     <TbMapPin className="text-base-color" size={20} />
                     <p className="text-sm sm:text-base lg:text-lg xl:text-xl font-medium">

@@ -7,10 +7,11 @@ import { Toaster } from "sonner";
 import { ConfigProvider } from "antd";
 import { mainTheme } from "@/theme";
 import Navbar from "@/components/shared/Navbar";
-import CustomCursor from "@/components/ui/Animation/CustomCursor";
+// import CustomCursor from "@/components/ui/Animation/CustomCursor";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { siteJsonLd } from "@/lib/seo";
+import { getServerUrl } from "@/helpers/config/envConfig";
 
 const graphik = localFont({
   src: "../../public/font/graphik.otf",
@@ -89,8 +90,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const serverUrl = getServerUrl();
+
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Open the connection to the image/API origin early — all stylist and
+            portfolio images are served from here. */}
+        {serverUrl && (
+          <>
+            <link rel="preconnect" href={serverUrl} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={serverUrl} />
+          </>
+        )}
+      </head>
       <body
         className={`${graphik.variable} ${cagliari.variable} antialiased`}
         suppressHydrationWarning
@@ -98,7 +111,7 @@ export default function RootLayout({
         <JsonLd data={siteJsonLd()} />
         <Toaster position="top-center" richColors />
         <AntdRegistry>
-          <CustomCursor />
+          {/* <CustomCursor /> */}
 
           {/* <PageTransition> */}
           {/* <SmoothScroll> */}

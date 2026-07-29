@@ -34,9 +34,9 @@ const SectionBanner: React.FC<SectionBannerProps> = ({
             <h1 className="text-base-color">
               {title}
             </h1>
-            <h1 className="text-secondary-color">
+            <span className="text-secondary-color">
               {highlight}
-            </h1>
+            </span>
 
           </div>
           <p className="text-sm sm:text-base lg:text-lg xl:text-2xl text-base-color font-medium">{description}</p>

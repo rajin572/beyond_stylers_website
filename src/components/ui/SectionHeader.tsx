@@ -30,26 +30,26 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
         icon ?
         <div className="px-5 py-2 flex items-center gap-2 rounded-full bg-[#E8EFFC] border border-[#0000001A] mb-5">
           {icon}
-          <h2 className="text-sm sm:text-base lg:text-lg text-secondary-color uppercase">
+          <p className="text-sm sm:text-base lg:text-lg text-secondary-color uppercase">
             {subTitle}
-          </h2>
+          </p>
         </div>
         :
-        <h2 className="text-sm sm:text-base lg:text-lg text-secondary-color mb-5 uppercase">
+        <p className="text-sm sm:text-base lg:text-lg text-secondary-color mb-5 uppercase">
           {subTitle}
-        </h2>
+        </p>
       }
       {title && (
-        <h1 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl text-base-color font-bold mb-2.5 font-cagliari">
+        <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl text-base-color font-bold mb-2.5 font-cagliari">
           {title}
-        </h1>
+        </h2>
       )}
       {highlight && (
         <div className="mb-5">
           {" "}
-          <h1 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl text-secondary-color font-bold mb-2 font-cagliari">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl text-secondary-color font-bold mb-2 font-cagliari">
             {highlight}
-          </h1>
+          </h2>
           <AnimatedUnderline className="mx-auto" />
         </div>
       )}

@@ -23,10 +23,10 @@ export default function Footer() {
           <div>
             <Image
               src={AllImages?.logo3}
-              width={1000}
-              height={1000}
-              fetchPriority='high'
-              priority={true}
+              width={320}
+              height={114}
+              loading="lazy"
+              sizes="(min-width: 1024px) 320px, 240px"
               alt="Beyond Styles"
               className="h-auto w-60 lg:w-80 mx-auto"
             />

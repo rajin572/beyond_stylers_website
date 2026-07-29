@@ -116,10 +116,9 @@ const Navbar = () => {
           <Image
             src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
             alt="profile_img"
-            width={1000}
-            height={1000}
-            fetchPriority='high'
-            priority={true}
+            width={40}
+            height={40}
+            loading="lazy"
             className="rounded-full border-2 border-[#2B4257] w-10 h-10 object-cover"
           />
           <div className="flex flex-col">
@@ -192,22 +191,20 @@ const Navbar = () => {
                 <Image
                   src={AllImages.logo}
                   alt="logo"
-                  width={1000}
-                  height={1000}
-                  fetchPriority='high'
+                  width={160}
+                  height={40}
                   priority={true}
-                  sizes="100vw"
+                  sizes="160px"
                   className="h-9 w-auto"
                 />
               ) : (
                 <Image
                   src={AllImages.logo2}
                   alt="logo"
-                  width={1000}
-                  height={1000}
-                  fetchPriority='high'
+                  width={160}
+                  height={40}
                   priority={true}
-                  sizes="100vw"
+                  sizes="160px"
                   className="h-9 w-auto"
                 />
               )}
@@ -308,11 +305,9 @@ const Navbar = () => {
                   <Image
                     src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
                     alt="profile_img"
-                    width={1000}
-                    height={1000}
-                    fetchPriority='high'
-                    priority={true}
-                    sizes="100vw"
+                    width={40}
+                    height={40}
+                    loading="lazy"
                     className="xl:h-8.75 h-7.5 w-7.5 xl:w-8.75 rounded-full cursor-pointer border-2 border-[#2B4257]"
                   />
                 </Dropdown>
@@ -358,11 +353,9 @@ const Navbar = () => {
                   <Image
                     src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
                     alt="profile_img"
-                    width={1000}
-                    height={1000}
-                    fetchPriority='high'
-                    priority={true}
-                    sizes="100vw"
+                    width={40}
+                    height={40}
+                    loading="lazy"
                     className="xl:h-8.75 h-7.5 w-7.5 xl:w-8.75 rounded-full cursor-pointer border-2 border-[#2B4257]"
                   />
                 </Dropdown>

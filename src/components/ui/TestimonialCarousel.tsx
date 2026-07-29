@@ -82,13 +82,17 @@ export default function TestimonialCarousel() {
                         {/* Arrows */}
                         <div className="flex gap-3">
                             <button
+                                type="button"
                                 onClick={prev}
+                                aria-label="Previous testimonial"
                                 className="w-11 h-11 rounded-full border border-base-color/20 flex items-center justify-center text-base-color hover:border-secondary-color hover:text-secondary-color transition-all duration-200"
                             >
                                 <ChevronLeft size={18} />
                             </button>
                             <button
+                                type="button"
                                 onClick={next}
+                                aria-label="Next testimonial"
                                 className="w-11 h-11 rounded-full bg-secondary-color flex items-center justify-center text-white hover:bg-secondary-color/80 transition-all duration-200"
                             >
                                 <ChevronRight size={18} />
@@ -122,10 +126,9 @@ export default function TestimonialCarousel() {
                                     <Image
                                         src={t.avatar}
                                         alt={t.name}
-                                        width={1000}
-                                        height={1000}
-                                        fetchPriority='high'
-                                        priority={true}
+                                        width={48}
+                                        height={48}
+                                        loading="lazy"
                                         className="rounded-full object-cover w-12 h-12 shrink-0"
                                     />
                                     <div>
@@ -145,13 +148,20 @@ export default function TestimonialCarousel() {
                             {testimonials.map((_, i) => (
                                 <button
                                     key={i}
+                                    type="button"
                                     onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                                    className="h-2 rounded-full transition-all duration-300"
-                                    style={{
-                                        width: i === current ? "22px" : "8px",
-                                        background: i === current ? "#8B48FB" : "#d1d5db",
-                                    }}
-                                />
+                                    aria-label={`Go to testimonial ${i + 1}`}
+                                    aria-current={i === current}
+                                    className="h-6 min-w-6 flex items-center justify-center transition-all duration-300"
+                                >
+                                    <span
+                                        className="h-2 rounded-full block transition-all duration-300"
+                                        style={{
+                                            width: i === current ? "22px" : "8px",
+                                            background: i === current ? "#8B48FB" : "#d1d5db",
+                                        }}
+                                    />
+                                </button>
                             ))}
                         </div>
                     </div>
