@@ -28,8 +28,7 @@ const StyleGallery = ({ items }: Props) => {
                             alt="Gallery"
                             width={1000}
                             height={1000}
-                            fetchPriority="high"
-                            priority={true}
+                            loading="lazy"
                             className="w-full h-full aspect-square object-cover"
                         />
                     ))}

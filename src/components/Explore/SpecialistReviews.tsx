@@ -115,8 +115,7 @@ const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
                                     alt={review.userId?.fullName ?? "Reviewer"}
                                     width={44}
                                     height={44}
-                                    priority
-                                    fetchPriority="high"
+                                    loading="lazy"
                                     className="rounded-full w-11 h-11 object-cover border border-gray-200"
                                 />
                                 <div>

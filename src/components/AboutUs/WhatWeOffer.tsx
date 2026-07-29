@@ -30,8 +30,7 @@ const WhatWeOffer = ({ categories }: Props) => {
                             alt={cat?.categoryName ?? ""}
                             width={1000}
                             height={1000}
-                            fetchPriority="high"
-                            priority={true}
+                            loading="lazy"
                             className="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />

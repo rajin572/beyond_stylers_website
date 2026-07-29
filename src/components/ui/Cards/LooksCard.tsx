@@ -14,8 +14,7 @@ const LooksCard = ({ look }: { look: ICategory }) => {
                 src={`${getServerUrl()}${look?.categoryImage}`}
                 alt={look?.categoryName ?? ""}
                 fill
-                fetchPriority="high"
-                priority={true}
+                loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />

@@ -12,8 +12,7 @@ const LooksDetailsCard = ({ post, onClick }: { post: any; onClick: () => void })
                 src={post?.image}
                 alt={post?.name ?? ""}
                 fill
-                fetchPriority="high"
-                priority={true}
+                loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
@@ -23,8 +22,7 @@ const LooksDetailsCard = ({ post, onClick }: { post: any; onClick: () => void })
                     alt={post?.name ?? ""}
                     width={1000}
                     height={1000}
-                    fetchPriority="high"
-                    priority={true}
+                    loading="lazy"
                     className="object-cover w-12 h-12 rounded-full shrink-0"
                 />
                 <div>

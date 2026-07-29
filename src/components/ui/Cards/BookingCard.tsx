@@ -53,8 +53,7 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                     alt={stylist?.businessDetailsId?.businessName ?? "stylist"}
                     width={1000}
                     height={1000}
-                    fetchPriority="high"
-                    priority={true}
+                    loading="lazy"
                     className="shrink-0 ring-2 ring-violet-100 object-cover w-14 h-14 rounded-full"
                 />
                 <div className="flex flex-col gap-1 min-w-0">

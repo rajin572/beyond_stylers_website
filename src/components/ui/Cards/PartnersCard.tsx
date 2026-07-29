@@ -14,8 +14,7 @@ const PartnersCard = ({ partner }: { partner: any }) => {
                 src={partner.image}
                 alt={partner.name}
                 fill
-                fetchPriority='high'
-                priority={true}
+                loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             {/* Bottom gradient overlay */}
