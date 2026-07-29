@@ -23,7 +23,7 @@ const WhatWeOffer = ({ categories }: Props) => {
                     <Link
                         key={cat?._id}
                         href={`/portfolio/${cat?._id}`}
-                        className="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group"
+                        className="relative rounded-2xl overflow-hidden aspect-3/4 cursor-pointer group"
                     >
                         <Image
                             src={`${getServerUrl()}${cat?.categoryImage}`}

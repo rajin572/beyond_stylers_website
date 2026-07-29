@@ -58,7 +58,7 @@ const CreateConversionButton = ({
     <ReuseButton
       variant="secondary"
       className={cn(
-        "!py-4.5 !px-4 !text-sm sm:!text-sm lg:!text-base flex items-center gap-1",
+        "py-4.5! px-4! text-sm! sm:text-sm! lg:text-base! flex items-center gap-1",
         className
       )}
       onClick={createChat}

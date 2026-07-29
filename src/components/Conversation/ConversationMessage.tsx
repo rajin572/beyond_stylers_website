@@ -208,9 +208,9 @@ const ConversationMessage = ({
         }`}
     >
       {selectedConversation ? (
-        <Layout className={`!bg-[#FFFAF5] lg:col-span-3 xl:col-span-4 h-full`}>
+        <Layout className={`bg-[#FFFAF5]! lg:col-span-3 xl:col-span-4 h-full`}>
           {/* Header */}
-          <div className="!bg-[#FFFFFF] p-2 lg:p-3 border-b-2 border-secondary-color/20 flex justify-between items-center">
+          <div className="bg-[#FFFFFF]! p-2 lg:p-3 border-b-2 border-secondary-color/20 flex justify-between items-center">
             <div className="flex items-center gap-2">
               <div className="flex items-center mr-2">
                 <MdOutlineArrowBackIosNew
@@ -247,10 +247,10 @@ const ConversationMessage = ({
           </div>
 
           {/* Message List */}
-          <Content className="bg-white flex flex-col gap-5 !relative">
-            <div className="h-full flex flex-col justify-end !relative ">
+          <Content className="bg-white flex flex-col gap-5 relative!">
+            <div className="h-full flex flex-col justify-end relative! ">
               <Card
-                className="!border-0 !pb-5 !relative overflow-y-auto border-none h-full overflow-x-hidden  !mb-5"
+                className="border-0! pb-5! relative! overflow-y-auto border-none h-full overflow-x-hidden mb-5!"
                 ref={messagesContainerRef}
               >
                 {isInitialLoading ? (

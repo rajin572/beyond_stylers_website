@@ -6,7 +6,7 @@ const LooksDetailsCard = ({ post, onClick }: { post: any; onClick: () => void })
     return (
         <div
             onClick={onClick}
-            className="relative aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer group"
+            className="relative aspect-3/4 rounded-2xl overflow-hidden cursor-pointer group"
         >
             <Image
                 src={post?.image}

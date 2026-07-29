@@ -135,7 +135,7 @@ const ConversationSendMessage = ({
                     </div>
                   )}
                   <Tooltip title={fileName}>
-                    <span className="text-xs text-secondary-color font-medium truncate max-w-[110px]">
+                    <span className="text-xs text-secondary-color font-medium truncate max-w-27.5">
                       {fileName}
                     </span>
                   </Tooltip>
@@ -151,10 +151,10 @@ const ConversationSendMessage = ({
         )}
 
         <Form form={form} onFinish={handleMessageSend}>
-          <div className="bg-white! absolute -bottom-0 flex justify-center items-center gap-2 w-full p-1">
+          <div className="bg-white! absolute bottom-0 flex justify-center items-center gap-2 w-full p-1">
             {/* Pill: attachment on the left, text field filling the rest */}
             <div className="w-full rounded-full bg-[#EFEFEF] px-4 py-2.5 flex items-center gap-3">
-              <Form.Item className="!p-0 !m-0 flex items-center" name="image">
+              <Form.Item className="p-0! m-0! flex items-center" name="image">
                 <Upload
                   fileList={[]}
                   onChange={handleImageChange}
@@ -190,11 +190,11 @@ const ConversationSendMessage = ({
                 </Upload>
               </Form.Item>
 
-              <Form.Item className="w-full !p-0 !m-0" name="message">
+              <Form.Item className="w-full p-0! m-0!" name="message">
                 <Input
                   onChange={(e) => setTextValue(e.target.value)}
                   placeholder="Send your message..."
-                  className="!border-none !ring-0 !outline-none !bg-transparent text-black"
+                  className="border-none! ring-0! outline-none! bg-transparent! text-black"
                 />
               </Form.Item>
             </div>

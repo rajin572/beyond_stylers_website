@@ -38,7 +38,7 @@ const CustomCursor = () => {
         <>
             {/* Instant dot */}
             <motion.div
-                className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-secondary-color border border-primary-color"
+                className="fixed top-0 left-0 pointer-events-none z-9999 rounded-full bg-secondary-color border border-primary-color"
                 style={{
                     x: dotX,
                     y: dotY,
@@ -51,7 +51,7 @@ const CustomCursor = () => {
 
             {/* Lagging ring */}
             <motion.div
-                className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border border-black"
+                className="fixed top-0 left-0 pointer-events-none z-9999 rounded-full border border-black"
                 style={{
                     x: ringX,
                     y: ringY,

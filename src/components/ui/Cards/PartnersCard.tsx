@@ -8,7 +8,7 @@ const PartnersCard = ({ partner }: { partner: any }) => {
     return (
         <Link
             href={`/explore/${partner?.id}`}
-            className="relative rounded-2xl overflow-hidden aspect-[3/4] w-full max-w-[320px] sm:max-w-[400px] cursor-pointer group"
+            className="relative rounded-2xl overflow-hidden aspect-3/4 w-full max-w-[320px] sm:max-w-100 cursor-pointer group"
         >
             <Image
                 src={partner.image}

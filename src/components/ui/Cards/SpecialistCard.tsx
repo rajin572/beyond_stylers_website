@@ -18,7 +18,7 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
 
     return (
         <Link href={`/explore/${specialist._id}`}>
-            <div className="bg-white rounded-2xl overflow-hidden shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.03)] outline outline-offset-[-1px] outline-slate-200 duration-300 cursor-pointer">
+            <div className="bg-white rounded-2xl overflow-hidden shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.03)] outline -outline-offset-1 outline-slate-200 duration-300 cursor-pointer">
                 <div className="relative m-2 shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.03)]">
                     <Image
                         src={coverImage}
