@@ -22,7 +22,10 @@ const ForgotPassword = () => {
     const router = useRouter();
 
     const onFinish = async (values: ForgotPasswordValues) => {
-        Cookies.set("bsw_forgetEmail", JSON.stringify(values.email));
+        Cookies.set("bsw_forgetEmail", JSON.stringify(values.email), {
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+        });
 
         const res = await tryCatchWrapper(
             forgetPassword,

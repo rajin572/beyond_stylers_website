@@ -5,6 +5,19 @@ import { fetchWithAuth } from "@/lib/fetchWraper";
 import { jwtDecode } from "jwt-decode";
 import { cookies } from "next/headers";
 
+// Secure cookies only in production — dev runs over http, where a Secure cookie
+// would be rejected by the browser.
+const isProduction = process.env.NODE_ENV === "production";
+
+// Shared cookie options. Not httpOnly because the client reads the access token
+// via js-cookie (useGetUserData / SocketProvider).
+const cookieOptions = (expires: Date) => ({
+  path: "/",
+  expires,
+  secure: isProduction,
+  sameSite: "lax" as const,
+});
+
 type ResendOtpBody = {
   purpose?: string;
   [key: string]: any;
@@ -31,10 +44,11 @@ export const registerUser = async (
     const result = await res.json();
 
     if (result.success) {
-      (await cookies()).set("bsw_signup_token", result.data, {
-        path: "/",
-        expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
-      });
+      (await cookies()).set(
+        "bsw_signup_token",
+        result.data,
+        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
+      );
     }
 
     return result;
@@ -148,19 +162,13 @@ export const loginUser = async (
       (await cookies()).set(
         "bsw_access_token",
         result?.data?.accessToken,
-        {
-          path: "/",
-          expires: new Date(Date.now() + threeMonths),
-        }
+        cookieOptions(new Date(Date.now() + threeMonths))
       );
 
       (await cookies()).set(
         "bsw_refresh_token",
         result?.data?.refreshToken,
-        {
-          path: "/",
-          expires: new Date(Date.now() + threeMonths),
-        }
+        cookieOptions(new Date(Date.now() + threeMonths))
       );
     }
 
@@ -190,10 +198,11 @@ export const forgetPassword = async (
     const result = await res.json();
 
     if (result.success) {
-      (await cookies()).set("bsw_forget_token", result.data?.forgetToken, {
-        path: "/",
-        expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
-      });
+      (await cookies()).set(
+        "bsw_forget_token",
+        result.data?.forgetToken,
+        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
+      );
     }
 
     return result;
@@ -227,10 +236,7 @@ export const forgetPasswordOtp = async (
       (await cookies()).set(
         "bsw_forgot_otp_match_token",
         result.data,
-        {
-          path: "/",
-          expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
-        }
+        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
       );
     }
 

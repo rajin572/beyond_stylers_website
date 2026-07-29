@@ -5,6 +5,9 @@ import { fetchWithAuth } from "@/lib/fetchWraper";
 import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
+// Secure cookies only in production (dev runs over http).
+const isProduction = process.env.NODE_ENV === "production";
+
 export const updateProfile = async (
   req = {
     body: FormData,
@@ -25,6 +28,8 @@ export const updateProfile = async (
       (await cookies()).set("bsw_access_token", result?.data?.accessToken, {
         path: "/",
         expires: new Date(Date.now() + threeMonths),
+        secure: isProduction,
+        sameSite: "lax",
       });
     }
 
