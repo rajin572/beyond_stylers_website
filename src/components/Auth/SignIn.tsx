@@ -52,7 +52,7 @@ const SignIn = () => {
                     <div className="flex flex-col items-center gap-2 sm:gap-3">
                         <Image
                             src={AllImages.logoXl}
-                            alt="Beyond Stylers"
+                            alt="Beyond Styles"
                             className="w-40 sm:w-60 lg:w-80 h-auto mb-4"
                         />
                         <div className="text-center">

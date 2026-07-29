@@ -63,7 +63,7 @@ const JoinClient = () => {
             <div className="flex flex-col justify-center w-full max-w-[90%] mx-auto py-10">
                 <Image
                     src={AllImages.logoXl}
-                    alt="Beyond Stylers"
+                    alt="Beyond Styles"
                     className="max-w-60 h-auto mx-auto mb-10"
                 />
 
