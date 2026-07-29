@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import SpecialistsDetailsPage from "@/components/Explore/SpecialistsDetailsPage";
 import {
@@ -8,8 +9,58 @@ import {
     ReviewsTabContent,
 } from "@/components/Explore/ExploreTabContents";
 import TabContentLoader from "@/components/shared/TabContentLoader";
+import { getStylistDetails } from "@/service/StylistService/StylistServiceApi";
+import { getServerUrl } from "@/helpers/config/envConfig";
+import { siteConfig, absoluteUrl } from "@/config/site";
 
 type TabValue = "services" | "portfolio" | "business-info" | "reviews";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    const res = await getStylistDetails(id);
+    const stylist = res?.data;
+
+    if (!stylist) {
+        return {
+            title: "Stylist",
+            description: siteConfig.description,
+            alternates: { canonical: `/explore/${id}` },
+        };
+    }
+
+    const name: string = stylist.businessName || "Stylist";
+    const address: string = stylist.location?.address || "";
+    const rating = Number(stylist.averageRating ?? 0).toFixed(1);
+    const reviews = stylist.totalReview ?? 0;
+    const description = `Book ${name}${address ? ` in ${address}` : ""} on ${siteConfig.name}. View portfolio, services and ${reviews} review${reviews === 1 ? "" : "s"} (${rating}★) and reserve your appointment online.`;
+    const image = stylist.coverPhoto
+        ? `${getServerUrl()}${stylist.coverPhoto}`
+        : siteConfig.ogImage;
+    const url = absoluteUrl(`/explore/${id}`);
+
+    return {
+        title: name,
+        description,
+        alternates: { canonical: `/explore/${id}` },
+        openGraph: {
+            type: "profile",
+            url,
+            title: `${name} | ${siteConfig.name}`,
+            description,
+            images: [{ url: image, alt: name }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${name} | ${siteConfig.name}`,
+            description,
+            images: [image],
+        },
+    };
+}
 
 const page = async ({
     params,

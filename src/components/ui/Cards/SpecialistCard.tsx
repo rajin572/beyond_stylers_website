@@ -9,10 +9,10 @@ import { AllImages } from "../../../../public/assets/AllImages";
 const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
     const coverImage = specialist.coverPhoto
         ? `${getServerUrl()}${specialist.coverPhoto}`
-        : AllImages.partners1;
+        : AllImages.dummyCover;
     const profileImage = specialist.profileImage
         ? `${getServerUrl()}${specialist.profileImage}`
-        : AllImages.model9;
+        : AllImages.dummyProfile;
 
     const hasDistance = specialist.distance && specialist.distance !== "unknown";
 

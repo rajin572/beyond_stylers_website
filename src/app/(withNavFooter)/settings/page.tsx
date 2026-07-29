@@ -5,6 +5,11 @@ import ChangePasswordTab from "@/components/Settings/tabs/ChangePasswordTab";
 import { AddressTabAsync } from "@/components/Settings/SettingsTabContents";
 import TabContentLoader from "@/components/shared/TabContentLoader";
 
+export const metadata = {
+    title: "Settings",
+    robots: { index: false, follow: false },
+};
+
 const page = async () => {
     // No I/O here at all — the address fetch lives entirely inside its own
     // Suspense boundary below, so it never blocks the page shell or the other

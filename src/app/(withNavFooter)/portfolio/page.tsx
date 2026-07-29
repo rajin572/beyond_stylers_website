@@ -3,6 +3,13 @@ import { getCategories } from "@/service/StylistService/StylistServiceApi";
 import { IMeta } from "@/components/ui/ReusePagination";
 import { ICategory } from "@/types";
 
+export const metadata = {
+    title: "Portfolio",
+    description:
+        "Get inspired by real work from hair and beauty professionals. Explore looks by category and find your next style on Beyond Styles.",
+    alternates: { canonical: "/portfolio" },
+};
+
 const PortfolioPage = async ({
     searchParams,
 }: {

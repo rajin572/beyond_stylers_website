@@ -8,6 +8,11 @@ import {
 import { getMyAddresses } from "@/service/ProfileService/ProfileServiceApi";
 import { IService, IBusinessDetails, IStylistAvailability, IAddress } from "@/types";
 
+export const metadata = {
+    title: "Book Appointment",
+    robots: { index: false, follow: false },
+};
+
 const BookingPurchasePage = async ({
     params,
 }: {

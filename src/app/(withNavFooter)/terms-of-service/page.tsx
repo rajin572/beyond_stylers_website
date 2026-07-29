@@ -1,6 +1,13 @@
 import LegalPageContent from "@/components/shared/LegalPageContent";
 import { getLegalContent } from "@/service/StylistService/StylistServiceApi";
 
+export const metadata = {
+    title: "Terms of Service",
+    description:
+        "Read the terms of service for using Beyond Styles — the platform for booking hair and beauty professionals.",
+    alternates: { canonical: "/terms-of-service" },
+};
+
 const TermsOfServicePage = async () => {
     const res = await getLegalContent("termsCondition");
     const html: string = res?.data?.termsCondition ?? "<p>Content not available.</p>";

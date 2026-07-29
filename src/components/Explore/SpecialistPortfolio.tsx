@@ -40,7 +40,7 @@ const SpecialistPortfolio = ({ images, stylist }: Props) => {
             image: `${getServerUrl()}${img.image}`,
             name: stylist?.businessName ?? "",
             id: stylist?._id ?? "",
-            profile: stylist?.profileImage ? `${getServerUrl()}${stylist.profileImage}` : String(AllImages.model9),
+            profile: stylist?.profileImage ? `${getServerUrl()}${stylist.profileImage}` : String(AllImages.dummyProfile),
             location: stylist?.location?.address ?? "",
             portfolioId: img._id,
             likesCount: img.likesCount,

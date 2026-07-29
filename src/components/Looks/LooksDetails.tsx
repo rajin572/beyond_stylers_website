@@ -43,7 +43,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
             id: item?.userId?._id ?? "",
             profile: item?.userId?.profileImage
                 ? `${getServerUrl()}${item.userId.profileImage}`
-                : String(AllImages.model9),
+                : String(AllImages.dummyProfile),
             location: "",
             portfolioId: item?._id ?? "",
             likesCount: item?.likesCount ?? 0,
@@ -89,7 +89,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
                                 location: "",
                                 profile: item?.userId?.profileImage
                                     ? `${getServerUrl()}${item.userId.profileImage}`
-                                    : String(AllImages.model9),
+                                    : String(AllImages.dummyProfile),
                             }}
                             onClick={() => handleOpen(item)}
                         />

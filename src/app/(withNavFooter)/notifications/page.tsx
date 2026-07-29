@@ -4,6 +4,11 @@ import NotificationsList from "@/components/Notification/NotificationsList";
 import { getMyNotifications } from "@/service/NotificationService/NotificationApi";
 import { INotification } from "@/types";
 
+export const metadata = {
+  title: "Notifications",
+  robots: { index: false, follow: false },
+};
+
 const page = async ({
   searchParams,
 }: {

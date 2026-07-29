@@ -7,6 +7,11 @@ import TabContentLoader from "@/components/shared/TabContentLoader";
 import { BOOKING_STATUS_OPTIONS, isBookingStatus } from "@/utils/bookingStatus";
 import { BookingStatus } from "@/types";
 
+export const metadata = {
+    title: "My Bookings",
+    robots: { index: false, follow: false },
+};
+
 const MyBookingPage = async ({
     searchParams,
 }: {

@@ -7,6 +7,7 @@ import {
     getStylistReviews,
 } from "@/service/StylistService/StylistServiceApi";
 import SpecialistsDetailsHeader from "./SpecialistsDetailsHeader";
+import StylistJsonLd from "@/components/seo/StylistJsonLd";
 import SpecialistServices from "./SpecialistServices";
 import SpecialistPortfolio from "./SpecialistPortfolio";
 import SpecialistBusinessInfo from "./SpecialistBusinessInfo";
@@ -20,7 +21,13 @@ import SpecialistReviews from "./SpecialistReviews";
 
 export const StylistHeaderAsync = async ({ id }: { id: string }) => {
     const dr = await getStylistDetails(id);
-    return <SpecialistsDetailsHeader stylist={dr?.data ?? null} />;
+    const stylist = dr?.data ?? null;
+    return (
+        <>
+            {stylist && <StylistJsonLd stylist={stylist} id={id} />}
+            <SpecialistsDetailsHeader stylist={stylist} />
+        </>
+    );
 };
 
 export const ServicesTabContent = async ({ id, page }: { id: string; page: number }) => {
