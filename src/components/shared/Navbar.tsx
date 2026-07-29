@@ -290,7 +290,7 @@ const Navbar = () => {
           <div className="lg:flex items-center gap-2 hidden">
             {userData ? (
               <div className="flex items-center gap-5">
-                <Link href="/conversation">
+                <Link href="/conversation" aria-label="Messages">
                   <TbMessageFilled className="text-2xl cursor-pointer" />
                 </Link>
 
@@ -341,7 +341,7 @@ const Navbar = () => {
           <div className="lg:hidden select-none flex items-center gap-5">
             {userData && (
               <div className="flex items-center gap-5">
-                <Link href="/conversation">
+                <Link href="/conversation" aria-label="Messages">
                   <TbMessageFilled className="text-2xl cursor-pointer" />
                 </Link>
 

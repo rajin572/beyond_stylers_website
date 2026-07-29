@@ -138,7 +138,7 @@ const NotificationBell = () => {
       placement="bottomRight"
       className="cursor-pointer"
     >
-      <div className="relative">
+      <div className="relative" role="button" aria-label="Notifications" tabIndex={0}>
         <MdNotificationsActive className="text-2xl cursor-pointer" />
         {unreadCount > 0 && (
           <div className="absolute -top-2.5 -right-1.5 bg-third-color text-primary-color rounded-full min-w-4.5 h-4.5 px-1 text-xs font-semibold flex justify-center items-center">

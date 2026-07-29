@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "200mb",
     },
     middlewareClientMaxBodySize: "500mb",
+    // Tree-shake heavy barrel imports so only the icons/components actually used
+    // are bundled — directly cuts the "unused JavaScript" Lighthouse flags.
+    optimizePackageImports: [
+      "react-icons",
+      "antd",
+      "@ant-design/icons",
+      "lucide-react",
+    ],
   },
 };
 
