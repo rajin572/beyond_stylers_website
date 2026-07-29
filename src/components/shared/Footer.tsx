@@ -2,35 +2,15 @@ import Image from "next/image";
 import { AllImages } from "../../../public/assets/AllImages";
 import Container from "../ui/Container";
 import Link from "next/link";
-import { PiInstagramLogo } from "react-icons/pi";
-import { RiTwitterXLine } from "react-icons/ri";
-import { BiLogoLinkedinSquare } from "react-icons/bi";
-import { ImYoutube } from "react-icons/im";
+import { PiInstagramLogo, PiFacebookLogo, PiTiktokLogo } from "react-icons/pi";
 import * as motion from "motion/react-client";
+import { siteConfig } from "@/config/site";
 
-const social = [
-  {
-    id: "instagram",
-    url: "https://www.facebook.com/groups/564104926466319",
-    icon: <PiInstagramLogo className="text-2xl text-secondary-color" />
-  },
-  {
-    id: "x",
-    url: "https://www.facebook.com/groups/564104926466319",
-    icon: <RiTwitterXLine className="text-2xl text-secondary-color" />
-  },
-  {
-    id: "linkedin",
-    url: "https://www.facebook.com/groups/564104926466319",
-    icon: <BiLogoLinkedinSquare className="text-2xl text-secondary-color" />
-  },
-  {
-    id: "youtube",
-    url: "https://www.facebook.com/groups/564104926466319",
-    icon: <ImYoutube className="text-2xl text-secondary-color" />
-  },
-
-]
+const socialIcons: Record<string, React.ReactNode> = {
+  facebook: <PiFacebookLogo className="text-2xl text-secondary-color" />,
+  instagram: <PiInstagramLogo className="text-2xl text-secondary-color" />,
+  tiktok: <PiTiktokLogo className="text-2xl text-secondary-color" />,
+};
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -47,23 +27,29 @@ export default function Footer() {
               height={1000}
               fetchPriority='high'
               priority={true}
-              alt="Staff Secure Logo"
+              alt="Beyond Styles"
               className="h-auto w-60 lg:w-80 mx-auto"
             />
           </div>
           <div className="flex flex-col md:flex-row justify-between gap-5 items-center mt-10">
-            <p className="text-sm sm:text-base lg:text-lg leading-8">
-              Your premier destination for diverse expertise.
-              <br />
-              Celebrating the beauty and versatility of every individual
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="text-sm sm:text-base lg:text-lg leading-8">
+                Your premier destination for diverse expertise.
+                <br />
+                Celebrating the beauty and versatility of every individual
+              </p>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="text-sm sm:text-base font-semibold hover:underline w-fit"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            </div>
             <div className="flex gap-4">
-              {social.map((item) => (
-                <div key={item.id} className="p-1.5 rounded-full bg-primary-color"  >
-                  <Link
-                    href={item.url}
-                  >
-                    {item.icon}
+              {siteConfig.social.map((item) => (
+                <div key={item.platform} className="p-1.5 rounded-full bg-primary-color">
+                  <Link href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.platform}>
+                    {socialIcons[item.platform]}
                   </Link>
                 </div>
               ))}

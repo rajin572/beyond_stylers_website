@@ -11,7 +11,8 @@ import {
 import TabContentLoader from "@/components/shared/TabContentLoader";
 import { getStylistDetails } from "@/service/StylistService/StylistServiceApi";
 import { getServerUrl } from "@/helpers/config/envConfig";
-import { siteConfig, absoluteUrl } from "@/config/site";
+import { siteConfig } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
 
 type TabValue = "services" | "portfolio" | "business-info" | "reviews";
 
@@ -25,11 +26,7 @@ export async function generateMetadata({
     const stylist = res?.data;
 
     if (!stylist) {
-        return {
-            title: "Stylist",
-            description: siteConfig.description,
-            alternates: { canonical: `/explore/${id}` },
-        };
+        return buildMetadata({ title: "Stylist", path: `/explore/${id}` });
     }
 
     const name: string = stylist.businessName || "Stylist";
@@ -39,27 +36,15 @@ export async function generateMetadata({
     const description = `Book ${name}${address ? ` in ${address}` : ""} on ${siteConfig.name}. View portfolio, services and ${reviews} review${reviews === 1 ? "" : "s"} (${rating}★) and reserve your appointment online.`;
     const image = stylist.coverPhoto
         ? `${getServerUrl()}${stylist.coverPhoto}`
-        : siteConfig.ogImage;
-    const url = absoluteUrl(`/explore/${id}`);
+        : undefined;
 
-    return {
+    return buildMetadata({
         title: name,
         description,
-        alternates: { canonical: `/explore/${id}` },
-        openGraph: {
-            type: "profile",
-            url,
-            title: `${name} | ${siteConfig.name}`,
-            description,
-            images: [{ url: image, alt: name }],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: `${name} | ${siteConfig.name}`,
-            description,
-            images: [image],
-        },
-    };
+        path: `/explore/${id}`,
+        image,
+        type: "profile",
+    });
 }
 
 const page = async ({

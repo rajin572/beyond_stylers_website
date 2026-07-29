@@ -8,6 +8,15 @@ import Container from '../ui/Container';
 import ReusableForm from '../ui/Form/ReuseForm';
 import ReuseInput from '../ui/Form/ReuseInput';
 import { submitContactForm } from '@/service/PortfolioService/PortfolioApi';
+import Link from 'next/link';
+import { PiInstagramLogo, PiFacebookLogo, PiTiktokLogo } from 'react-icons/pi';
+import { siteConfig } from '@/config/site';
+
+const socialIcons: Record<string, React.ReactNode> = {
+    facebook: <PiFacebookLogo className="text-2xl" />,
+    instagram: <PiInstagramLogo className="text-2xl" />,
+    tiktok: <PiTiktokLogo className="text-2xl" />,
+};
 
 const formFields = [
     {
@@ -85,10 +94,28 @@ const ContactUsSection = () => {
                     </h2>
                     <p className="text-gray-500 text-sm mb-4">
                         You can reach us anytime via{' '}
-                        <a href="mailto:hi@beyondstyles.com" className="text-secondary-color font-medium">
-                            hi@beyondstyles.com
+                        <a
+                            href={`mailto:${siteConfig.contactEmail}`}
+                            className="text-secondary-color font-medium"
+                        >
+                            {siteConfig.contactEmail}
                         </a>
                     </p>
+
+                    <div className="flex items-center gap-3 mb-6 text-secondary-color">
+                        {siteConfig.social.map((item) => (
+                            <Link
+                                key={item.platform}
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={item.platform}
+                                className="p-2 rounded-full border border-secondary-color/20 hover:bg-secondary-color/10 transition-colors"
+                            >
+                                {socialIcons[item.platform]}
+                            </Link>
+                        ))}
+                    </div>
 
                     <ReusableForm form={form} handleFinish={handleFinish}>
                         {formFields.map((field) =>

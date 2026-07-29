@@ -26,7 +26,17 @@ export const siteConfig = {
   themeColor: "#8b48fb",
   ogImage: "/opengraph-image.png",
   twitter: "@beyondstyles",
-  contactEmail: "support@beyondstyles.co.uk",
+  contactEmail: "hello@beyondstyles.co.uk",
+  // Public social profiles — single source of truth for the footer, contact
+  // page, and `sameAs` in Organization structured data.
+  social: [
+    {
+      platform: "facebook",
+      url: "https://www.facebook.com/share/1GsiS687H6/?mibextid=wwXIfr",
+    },
+    { platform: "instagram", url: "https://www.instagram.com/beyondstylesuk" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@beyond.styles" },
+  ],
 } as const;
 
 // Build an absolute URL for a given path (canonical, sitemap, JSON-LD).

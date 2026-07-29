@@ -1,12 +1,13 @@
 import LegalPageContent from "@/components/shared/LegalPageContent";
 import { getLegalContent } from "@/service/StylistService/StylistServiceApi";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildMetadata({
     title: "Privacy Policy",
     description:
         "Read the Beyond Styles privacy policy to understand how we collect, use, and protect your personal data.",
-    alternates: { canonical: "/privacy-policy" },
-};
+    path: "/privacy-policy",
+});
 
 const PrivacyPolicyPage = async () => {
     const res = await getLegalContent("privacyPolicy");

@@ -1,12 +1,13 @@
 import ContactUsSection from '@/components/ContactUs/ContactUsSection';
 import React from 'react';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildMetadata({
     title: "Contact Us",
     description:
         "Get in touch with the Beyond Styles team. We're here to help with bookings, stylists, and any questions you have.",
-    alternates: { canonical: "/contact" },
-};
+    path: "/contact",
+});
 
 const page = () => {
     return (

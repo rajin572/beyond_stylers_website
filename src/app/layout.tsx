@@ -9,7 +9,8 @@ import { mainTheme } from "@/theme";
 import Navbar from "@/components/shared/Navbar";
 import CustomCursor from "@/components/ui/Animation/CustomCursor";
 import JsonLd from "@/components/seo/JsonLd";
-import { siteConfig, absoluteUrl } from "@/config/site";
+import { siteConfig } from "@/config/site";
+import { siteJsonLd } from "@/lib/seo";
 
 const graphik = localFont({
   src: "../../public/font/graphik.otf",
@@ -82,31 +83,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Site-wide structured data: who we are + site search box in Google.
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: absoluteUrl("/assets/logo/logo.png"),
-  description: siteConfig.description,
-  email: siteConfig.contactEmail,
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${siteConfig.url}/explore?search={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
 
 export default function RootLayout({
   children,
@@ -119,7 +95,7 @@ export default function RootLayout({
         className={`${graphik.variable} ${cagliari.variable} antialiased`}
         suppressHydrationWarning
       >
-        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
+        <JsonLd data={siteJsonLd()} />
         <Toaster position="top-center" richColors />
         <AntdRegistry>
           <CustomCursor />

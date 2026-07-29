@@ -2,13 +2,14 @@ import ExploreOurSpecialists from '@/components/Explore/ExploreOurSpecialists';
 import { getAllStylists } from '@/service/StylistService/StylistServiceApi';
 import { IStylist } from '@/types';
 import { IMeta } from '@/components/ui/ReusePagination';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildMetadata({
     title: "Explore Stylists",
     description:
         "Browse and book verified hair and beauty stylists near you. Filter by service, rating, and location to find your perfect match on Beyond Styles.",
-    alternates: { canonical: "/explore" },
-};
+    path: "/explore",
+});
 
 const page = async ({
     searchParams,

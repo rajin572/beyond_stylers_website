@@ -1,6 +1,7 @@
 import JsonLd from "./JsonLd";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { siteConfig, absoluteUrl } from "@/config/site";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { IStylist } from "@/types";
 
 // Structured data for a stylist detail page: a BeautySalon LocalBusiness
@@ -50,25 +51,11 @@ const StylistJsonLd = ({ stylist, id }: { stylist: IStylist; id: string }) => {
       : {}),
   };
 
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Explore",
-        item: absoluteUrl("/explore"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: stylist?.businessName || "Stylist",
-        item: pageUrl,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Explore", path: "/explore" },
+    { name: stylist?.businessName || "Stylist", path: `/explore/${id}` },
+  ]);
 
   return <JsonLd data={[business, breadcrumb]} />;
 };

@@ -2,6 +2,7 @@ import LooksDetails from "@/components/Looks/LooksDetails";
 import { getPortfolioByCategory } from "@/service/StylistService/StylistServiceApi";
 import { IMeta } from "@/components/ui/ReusePagination";
 import { IPortfolioCategoryItem } from "@/types";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
     params,
@@ -9,12 +10,12 @@ export async function generateMetadata({
     params: Promise<{ id: string }>;
 }) {
     const { id } = await params;
-    return {
+    return buildMetadata({
         title: "Portfolio Looks",
         description:
             "Browse real hair and beauty looks in this category and find inspiration for your next appointment on Beyond Styles.",
-        alternates: { canonical: `/portfolio/${id}` },
-    };
+        path: `/portfolio/${id}`,
+    });
 }
 
 const PortfolioCategoryPage = async ({
