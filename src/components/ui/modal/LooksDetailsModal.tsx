@@ -257,6 +257,8 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                                                     width={100}
                                                     height={100}
                                                     className="object-cover w-8 h-8 rounded-full shrink-0 mt-0.5"
+                                                    priority
+                                                    fetchPriority="high"
                                                 />
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex items-start justify-between gap-2">

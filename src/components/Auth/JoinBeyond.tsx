@@ -38,7 +38,8 @@ const JoinBeyond = () => {
     return (
         <GradientCard from="#99FDFF80" to="#D1B3FF80">
             <div className="flex flex-col items-center min-h-screen justify-center gap-3 py-10 h-full relative z-10">
-                <Image src={AllImages.logoXl} alt="Beyond Styles" className="h-25 object-contain mb-10" />
+                <Image src={AllImages.logoXl} alt="Beyond Styles" className="h-25 object-contain mb-10" priority
+                    fetchPriority="high" />
 
                 <p className="text-base sm:text-lg lg:text-xl text-base-color">
                     Choose how you want to use our platform

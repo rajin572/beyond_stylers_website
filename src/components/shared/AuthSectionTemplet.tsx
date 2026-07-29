@@ -32,6 +32,8 @@ const AuthSectionTemplate = ({
           width={2000}
           height={2000}
           className="hidden lg:block w-1/3 h-screen fixed top-0  object-cover"
+          priority
+          fetchPriority="high"
         />
       </div>
     </div>

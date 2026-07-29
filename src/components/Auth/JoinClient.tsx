@@ -65,6 +65,8 @@ const JoinClient = () => {
                     src={AllImages.logoXl}
                     alt="Beyond Styles"
                     className="max-w-60 h-auto mx-auto mb-10"
+                    priority
+                    fetchPriority="high"
                 />
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-base-color text-center mb-6">

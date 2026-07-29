@@ -54,6 +54,8 @@ const SignIn = () => {
                             src={AllImages.logoXl}
                             alt="Beyond Styles"
                             className="w-40 sm:w-60 lg:w-80 h-auto mb-4"
+                            priority
+                            fetchPriority="high"
                         />
                         <div className="text-center">
                             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-base-color">
