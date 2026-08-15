@@ -22,7 +22,7 @@ const WhatWeOffer = ({ categories }: Props) => {
                 {categories?.map((cat) => (
                     <Link
                         key={cat?._id}
-                        href={`/portfolio/${cat?._id}`}
+                        href={`/explore/${cat?._id}`}
                         className="relative rounded-2xl overflow-hidden aspect-3/4 cursor-pointer group"
                     >
                         <Image

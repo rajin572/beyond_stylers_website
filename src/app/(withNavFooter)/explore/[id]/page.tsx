@@ -14,7 +14,7 @@ export async function generateMetadata({
         title: "Portfolio Looks",
         description:
             "Browse real hair and beauty looks in this category and find inspiration for your next appointment on Beyond Styles.",
-        path: `/portfolio/${id}`,
+        path: `/explore/${id}`,
     });
 }
 

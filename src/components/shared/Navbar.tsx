@@ -97,7 +97,7 @@ const Navbar = () => {
     },
     { id: "3", name: "About Us", route: "/about-us", key: "about-us" },
     { id: "4", name: "How it works", route: "/how-it-works", key: "how-it-works" },
-    { id: "4", name: "Portfolio", route: "/portfolio", key: "portfolio" },
+    { id: "4", name: "Explore", route: "/explore", key: "explore" },
     { id: "5", name: "Contact Us", route: "/contact", key: "contact" },
   ];
 

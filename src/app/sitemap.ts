@@ -15,7 +15,7 @@ const staticRoutes: {
 }[] = [
     { path: "/", priority: 1, changeFrequency: "daily" },
     { path: "/beauty-pros", priority: 0.9, changeFrequency: "daily" },
-    { path: "/portfolio", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/explore", priority: 0.8, changeFrequency: "weekly" },
     { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
     { path: "/how-it-works", priority: 0.5, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.4, changeFrequency: "monthly" },
@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const res = await getCategories(1, undefined, 100);
     const categories: ICategory[] = res?.data?.categories ?? [];
     portfolioUrls = categories.map((c) => ({
-      url: `${siteConfig.url}/portfolio/${c._id}`,
+      url: `${siteConfig.url}/explore/${c._id}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.6,

@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
     title: "Portfolio",
     description:
         "Get inspired by real work from hair and beauty professionals. Explore looks by category and find your next style on Beyond Styles.",
-    path: "/portfolio",
+    path: "/explore",
 });
 
 const PortfolioPage = async ({

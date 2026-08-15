@@ -49,7 +49,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
             likesCount: item?.likesCount ?? 0,
             commentsCount: item?.commentsCount ?? 0,
             isLiked: item?.isLiked ?? false,
-            shareUrl: `${window.location.origin}/portfolio/${categoryId}?portfolioId=${item?._id}`,
+            shareUrl: `${window.location.origin}/explore/${categoryId}?portfolioId=${item?._id}`,
         });
     };
 
@@ -59,7 +59,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
         );
     };
 
-    // Deep-link support: /portfolio/:categoryId?portfolioId=:id auto-opens that image's modal.
+    // Deep-link support: /explore/:categoryId?portfolioId=:id auto-opens that image's modal.
     useEffect(() => {
         const targetId = searchParams.get("portfolioId");
         if (hasAutoOpenedRef.current || !targetId) return;

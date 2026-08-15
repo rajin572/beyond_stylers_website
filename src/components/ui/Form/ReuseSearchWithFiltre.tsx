@@ -14,14 +14,14 @@ import ReuseDatePicker from "./ReuseDatePicker";
 import ReuseSelect from "./ReuseSelect";
 import ReuseButton from "../Button/ReuseButton";
 
-const RANGE_OPTIONS = [
-    { value: "1", label: "1 km" },
-    { value: "2", label: "2 km" },
-    { value: "5", label: "5 km" },
-    { value: "10", label: "10 km" },
-    { value: "25", label: "25 km" },
-    { value: "50", label: "50 km" },
-];
+const MILES_TO_KM = 1.60934;
+
+const RANGE_MILES = [1, 2, 5, 10, 25, 50];
+
+const RANGE_OPTIONS = RANGE_MILES.map((miles) => ({
+    value: (miles * MILES_TO_KM).toFixed(2),
+    label: `${miles} mile${miles === 1 ? "" : "s"}`,
+}));
 
 const WORK_TYPE_OPTIONS = [
     { value: "all", label: "All" },

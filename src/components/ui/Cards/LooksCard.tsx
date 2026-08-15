@@ -7,7 +7,7 @@ import { ICategory } from "@/types";
 const LooksCard = ({ look }: { look: ICategory }) => {
     return (
         <Link
-            href={`/portfolio/${look?._id}`}
+            href={`/explore/${look?._id}`}
             className="relative rounded-2xl overflow-hidden aspect-square cursor-pointer group"
         >
             <Image
