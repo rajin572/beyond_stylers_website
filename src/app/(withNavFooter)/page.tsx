@@ -4,19 +4,17 @@ import WhyChooseUs from "@/components/Home/WhyChooseUs";
 import TrustedPartners from "@/components/Home/TrustedPartners";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import FAQ from "@/components/Home/FAQ";
-import StyleGallery from "@/components/Home/StyleGallery";
-import DownloadAppSection from "@/components/shared/DownloadAppSection";
-import { getTopRatedStylists, getTopLikedPortfolio } from "@/service/StylistService/StylistServiceApi";
-import { ITopRatedStylist, ITopLikedPortfolioItem } from "@/types";
+import { getTopRatedStylists } from "@/service/StylistService/StylistServiceApi";
+import { ITopRatedStylist } from "@/types";
 
 const HomePage = async () => {
-  const [topRatedRes, galleryRes] = await Promise.all([
+  const [topRatedRes] = await Promise.all([
     getTopRatedStylists(),
-    getTopLikedPortfolio(),
+    // getTopLikedPortfolio(),
   ]);
   console.log(topRatedRes)
   const topRatedStylists: ITopRatedStylist[] = topRatedRes?.data ?? [];
-  const galleryItems: ITopLikedPortfolioItem[] = galleryRes?.data ?? [];
+  // const galleryItems: ITopLikedPortfolioItem[] = galleryRes?.data ?? [];
 
   return (
     <main>
@@ -26,8 +24,8 @@ const HomePage = async () => {
       <TrustedPartners stylists={topRatedStylists} />
       <TestimonialCarousel />
       <FAQ />
-      <StyleGallery items={galleryItems} />
-      <DownloadAppSection />
+      {/* <StyleGallery items={galleryItems} /> */}
+      {/* <DownloadAppSection /> */}
     </main>
   );
 };

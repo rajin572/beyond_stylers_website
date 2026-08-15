@@ -107,7 +107,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 <>
                     {stylist?._id ? (
                         <Link
-                            href={`/explore/${stylist._id}`}
+                            href={`/beauty-pros/${stylist._id}`}
                             onClick={onClose}
                             className={`${sectionText} text-secondary-color! hover:underline w-fit block`}
                         >

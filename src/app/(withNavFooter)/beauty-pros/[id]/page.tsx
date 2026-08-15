@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import SpecialistsDetailsPage from "@/components/Explore/SpecialistsDetailsPage";
-import {
-    StylistHeaderAsync,
-    ServicesTabContent,
-    PortfolioTabContent,
-    BusinessInfoTabContent,
-    ReviewsTabContent,
-} from "@/components/Explore/ExploreTabContents";
 import TabContentLoader from "@/components/shared/TabContentLoader";
 import { getStylistDetails } from "@/service/StylistService/StylistServiceApi";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
+import { BusinessInfoTabContent, PortfolioTabContent, ReviewsTabContent, ServicesTabContent, StylistHeaderAsync } from "@/components/BeautyPros/ExploreTabContents";
+import SpecialistsDetailsPage from "@/components/BeautyPros/SpecialistsDetailsPage";
 
 type TabValue = "services" | "portfolio" | "business-info" | "reviews";
 
@@ -26,7 +20,7 @@ export async function generateMetadata({
     const stylist = res?.data;
 
     if (!stylist) {
-        return buildMetadata({ title: "Stylist", path: `/explore/${id}` });
+        return buildMetadata({ title: "Stylist", path: `/beauty-pros/${id}` });
     }
 
     const name: string = stylist.businessName || "Stylist";
@@ -41,7 +35,7 @@ export async function generateMetadata({
     return buildMetadata({
         title: name,
         description,
-        path: `/explore/${id}`,
+        path: `/beauty-pros/${id}`,
         image,
         type: "profile",
     });

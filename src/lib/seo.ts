@@ -6,7 +6,7 @@ type JsonLd = Record<string, unknown>;
 interface BuildMetadataInput {
   title: string;
   description?: string;
-  /** Path relative to the site root, e.g. "/explore". */
+  /** Path relative to the site root, e.g. "/beauty-pros". */
   path: string;
   /** Absolute or root-relative image to override the default OG image. */
   image?: string;
@@ -92,7 +92,7 @@ export function siteJsonLd(): JsonLd {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/explore?search={search_term_string}`,
+        urlTemplate: `${siteConfig.url}/beauty-pros?search={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },

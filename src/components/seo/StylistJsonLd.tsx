@@ -7,7 +7,7 @@ import { IStylist } from "@/types";
 // Structured data for a stylist detail page: a BeautySalon LocalBusiness
 // (with rating + geo when available) plus the breadcrumb trail.
 const StylistJsonLd = ({ stylist, id }: { stylist: IStylist; id: string }) => {
-  const pageUrl = absoluteUrl(`/explore/${id}`);
+  const pageUrl = absoluteUrl(`/beauty-pros/${id}`);
   const image = stylist?.coverPhoto
     ? `${getServerUrl()}${stylist.coverPhoto}`
     : absoluteUrl(siteConfig.ogImage);
@@ -22,39 +22,39 @@ const StylistJsonLd = ({ stylist, id }: { stylist: IStylist; id: string }) => {
     image,
     ...(stylist?.location?.address
       ? {
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: stylist.location.address,
-            addressCountry: "GB",
-          },
-        }
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: stylist.location.address,
+          addressCountry: "GB",
+        },
+      }
       : {}),
     ...(Array.isArray(coords) && coords.length === 2
       ? {
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: coords[1],
-            longitude: coords[0],
-          },
-        }
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: coords[1],
+          longitude: coords[0],
+        },
+      }
       : {}),
     ...(stylist?.totalReview && stylist.totalReview > 0
       ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(stylist.averageRating ?? 0).toFixed(1),
-            reviewCount: stylist.totalReview,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: Number(stylist.averageRating ?? 0).toFixed(1),
+          reviewCount: stylist.totalReview,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      }
       : {}),
   };
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Explore", path: "/explore" },
-    { name: stylist?.businessName || "Stylist", path: `/explore/${id}` },
+    { name: "Explore", path: "/beauty-pros" },
+    { name: stylist?.businessName || "Stylist", path: `/beauty-pros/${id}` },
   ]);
 
   return <JsonLd data={[business, breadcrumb]} />;

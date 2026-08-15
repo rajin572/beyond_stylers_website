@@ -24,7 +24,7 @@ const DownloadAppSection = () => {
       id="download-app"
       className="relative overflow-hidden pt-16 lg:pt-20"
     >
-      <Container className="max-w-[1450px]">
+      <Container className="max-w-362.5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 items-center">
           <div className="text-start lg:justify-self-start mt-10 lg:mt-0 ">
             <Revel className="pt-2">

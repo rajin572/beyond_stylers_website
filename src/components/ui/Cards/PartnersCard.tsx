@@ -7,7 +7,7 @@ import { BsStarFill } from 'react-icons/bs';
 const PartnersCard = ({ partner }: { partner: any }) => {
     return (
         <Link
-            href={`/explore/${partner?.id}`}
+            href={`/beauty-pros/${partner?.id}`}
             className="relative rounded-2xl overflow-hidden aspect-3/4 w-full max-w-[320px] sm:max-w-100 cursor-pointer group"
         >
             <Image

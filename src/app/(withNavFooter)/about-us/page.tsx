@@ -1,6 +1,6 @@
 import AboutUsSection from '@/components/AboutUs/AboutUsSection';
-import { getCategories } from '@/service/StylistService/StylistServiceApi';
-import { ICategory } from '@/types';
+// import { getCategories } from '@/service/StylistService/StylistServiceApi';
+// import { ICategory } from '@/types';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -11,12 +11,12 @@ export const metadata = buildMetadata({
 });
 
 const AboutUsPage = async () => {
-    const res = await getCategories(1, undefined, 3);
-    const categories: ICategory[] = res?.data?.categories ?? [];
+    // const res = await getCategories(1, undefined, 3);
+    // const categories: ICategory[] = res?.data?.categories ?? [];
 
     return (
         <div>
-            <AboutUsSection categories={categories} />
+            <AboutUsSection />
         </div>
     );
 };

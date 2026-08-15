@@ -10,7 +10,7 @@ const ExploreOurSpecialists = ({ stylists, meta }: { stylists: IStylist[]; meta:
     return (
         <div>
             <SectionBanner
-                title="Explore Our"
+                title="Discover Our"
                 highlight="Specialists"
                 wrapTitles={true}
                 description="Browse through our curated selection of verified beauty experts"

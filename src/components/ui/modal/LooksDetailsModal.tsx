@@ -203,7 +203,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                         </div>
 
                         {/* Stylist profile link */}
-                        <Link href={`/explore/${record.id}`} className="flex items-center gap-3">
+                        <Link href={`/beauty-pros/${record.id}`} className="flex items-center gap-3">
                             <Image
                                 src={record.profile}
                                 alt={record.name}

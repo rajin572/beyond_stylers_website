@@ -91,9 +91,9 @@ const Navbar = () => {
     },
     {
       id: "2",
-      name: "Explore",
-      route: "/explore",
-      key: "explore",
+      name: "Beauty Pros",
+      route: "/beauty-pros",
+      key: "beauty-pros",
     },
     { id: "3", name: "About Us", route: "/about-us", key: "about-us" },
     { id: "4", name: "How it works", route: "/how-it-works", key: "how-it-works" },
@@ -174,7 +174,7 @@ const Navbar = () => {
         } ${scrolled && isHomeLike
           ? " shadow! duration-300  py-2"
           : " duration-300 py-2"
-        } ${mobileMenuOpen || scrolled || /^\/explore\/[^/]+/.test(path) || path.startsWith("/conversation")
+        } ${mobileMenuOpen || scrolled || /^\/beauty-pros\/[^/]+/.test(path) || path.startsWith("/conversation")
           ? "bg-primary-color"
           : "bg-transparent"
         }`}

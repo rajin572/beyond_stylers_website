@@ -13,15 +13,15 @@ const staticRoutes: {
   priority: number;
   changeFrequency: ChangeFreq;
 }[] = [
-  { path: "/", priority: 1, changeFrequency: "daily" },
-  { path: "/explore", priority: 0.9, changeFrequency: "daily" },
-  { path: "/portfolio", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/how-it-works", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.4, changeFrequency: "monthly" },
-  { path: "/terms-of-service", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
-];
+    { path: "/", priority: 1, changeFrequency: "daily" },
+    { path: "/beauty-pros", priority: 0.9, changeFrequency: "daily" },
+    { path: "/portfolio", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/how-it-works", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/terms-of-service", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
+  ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const res = await getAllStylists({ page: "1", limit: "100" });
     const stylists: IStylist[] = res?.data ?? [];
     stylistUrls = stylists.map((s) => ({
-      url: `${siteConfig.url}/explore/${s._id}`,
+      url: `${siteConfig.url}/beauty-pros/${s._id}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,

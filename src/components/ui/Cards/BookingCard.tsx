@@ -60,7 +60,7 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                     <span className={`text-xs lg:text-sm tracking-wide ${color}`}>{label}</span>
                     {stylist?._id ? (
                         <Link
-                            href={`/explore/${stylist._id}`}
+                            href={`/beauty-pros/${stylist._id}`}
                             className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate hover:text-secondary-color transition-colors w-fit"
                         >
                             {stylist?.businessDetailsId?.businessName ?? "Stylist"}
