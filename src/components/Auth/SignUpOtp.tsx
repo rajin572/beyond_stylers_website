@@ -60,6 +60,9 @@ const SignUpOtp = () => {
                             <p className="text-base sm:text-lg lg:text-xl text-gray-500 mt-2">
                                 We sent a verification code to your email address.
                             </p>
+                            <p className="text-base sm:text-lg lg:text-xl text-gray-500 mt-2">
+                                Please remember to check your ‘junk’ or ‘spam’ folder if you don’t see it in your inbox.
+                            </p>
                         </div>
                     </div>
 

@@ -68,6 +68,9 @@ const OTPVerify = () => {
                                 We sent a password reset link to{" "}
                                 <span className="font-semibold text-base-color">{forgottenEmail}</span>
                             </p>
+                            <p className="text-base sm:text-lg lg:text-xl text-gray-500 mt-2">
+                                Please remember to check your ‘junk’ or ‘spam’ folder if you don’t see it in your inbox.
+                            </p>
                         </div>
                     </div>
 
