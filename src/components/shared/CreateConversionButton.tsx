@@ -37,12 +37,9 @@ const CreateConversionButton = ({
       createConversation,
       { body: { targetId: userId } },
       {
-        /* toastLoadingMessage: "Creating Conversation..." */
-        toastLoadingMessage: "Vytváranie konverzácie...",
-        /* toastSuccessMessage: "Conversation Created Successfully!" */
-        toastSuccessMessage: "Konverzácia bola vytvorená!",
-        /* toastErrorMessage: "Something went wrong! Please try again" */
-        toastErrorMessage: "Niečo sa pokazilo! Skúste to znova.",
+        toastLoadingMessage: "Creating Conversation...",
+        toastSuccessMessage: "Conversation Created Successfully!",
+        toastErrorMessage: "Something went wrong! Please try again",
       }
     );
 

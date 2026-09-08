@@ -175,7 +175,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                             height={1000}
                             fetchPriority="high"
                             priority={true}
-                            className="object-cover aspect-video rounded-lg"
+                            className="object-cover aspect-video rounded-lg object-top"
                         />
                     </div>
 
