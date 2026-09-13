@@ -205,7 +205,11 @@ const BookingBuilder = ({
 
             if (res?.success) {
                 toast.success("Booking created successfully!");
-                router.push("/bookings/my-booking");
+                if (res?.data?.paymentLink?.paymentUrl) {
+                    router.push(res?.data?.paymentLink?.paymentUrl)
+                } else {
+                    router.push("/bookings/my-booking");
+                }
             } else {
                 toast.error(res?.message ?? "Could not create booking. Please try again.");
             }
