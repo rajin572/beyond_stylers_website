@@ -8,6 +8,14 @@ interface IStylistLocation {
   location: IStylistGeoLocation;
 }
 
+interface IStylistPromo {
+  _id: string;
+  code: string;
+  discountPercentage: number;
+  validStartDate: string;
+  validEndDate: string;
+}
+
 interface IStylist {
   _id: string;
   businessName: string;
@@ -18,6 +26,7 @@ interface IStylist {
   totalReview: number;
   averageRating: number;
   isOpenShop: boolean;
+  promoData?: IStylistPromo | null;
 }
 
 // ── Services ──────────────────────────────────────────────────────────────────
@@ -204,6 +213,7 @@ export type {
   IStylist,
   IStylistLocation,
   IStylistGeoLocation,
+  IStylistPromo,
   IService,
   IServiceCategory,
   IPortfolioCategory,

@@ -38,6 +38,11 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
                             </span>
                         )}
                     </div>
+                    {specialist.promoData && (
+                        <span className="absolute top-3 right-3 bg-secondary-color text-white text-xs font-bold px-2 py-0.5 rounded">
+                            {specialist.promoData.discountPercentage}% OFF
+                        </span>
+                    )}
                 </div>
 
                 <div className="px-4 pb-4 pt-0 relative">
@@ -49,6 +54,11 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
                         loading="lazy"
                         className="object-cover w-14 h-14 rounded-full -mt-7 mb-2 border-2 border-white shadow"
                     />
+                    {specialist.promoData && (
+                        <p className="text-xs mb-1.5 bg-secondary-color/10 text-secondary-color font-semibold px-2 py-1 rounded-lg w-fit">
+                            Use code <span className="font-bold">{specialist.promoData.code}</span> for {specialist.promoData.discountPercentage}% off
+                        </p>
+                    )}
                     <h3 className="font-bold text-base lg:text-lg text-gray-900 leading-tight">
                         {specialist.businessName}
                     </h3>
@@ -63,6 +73,7 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
                             ({specialist.totalReview} reviews)
                         </span>
                     </p>
+
                 </div>
             </div>
         </Link>
