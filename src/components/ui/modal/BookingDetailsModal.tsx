@@ -79,13 +79,13 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             title: "Stylist Details",
             content: (
                 <>
-                    {stylist?._id ? (
+                    {stylist?.businessDetailsId?.businessName ? (
                         <Link
-                            href={`/beauty-pros/${stylist._id}`}
+                            href={`/beauty-pros/${encodeURIComponent(stylist.businessDetailsId.businessName)}`}
                             onClick={onClose}
                             className={`${sectionText} text-secondary-color! hover:underline w-fit block`}
                         >
-                            {stylist?.businessDetailsId?.businessName ?? "—"}
+                            {stylist.businessDetailsId.businessName}
                         </Link>
                     ) : (
                         <p className={sectionText}>{stylist?.businessDetailsId?.businessName ?? "—"}</p>

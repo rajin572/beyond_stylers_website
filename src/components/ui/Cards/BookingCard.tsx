@@ -60,12 +60,12 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                 />
                 <div className="flex flex-col gap-1 min-w-0">
                     <span className={`text-xs lg:text-sm tracking-wide ${color}`}>{label}</span>
-                    {stylist?._id ? (
+                    {stylist?.businessDetailsId?.businessName ? (
                         <Link
-                            href={`/beauty-pros/${stylist._id}`}
+                            href={`/beauty-pros/${encodeURIComponent(stylist.businessDetailsId.businessName)}`}
                             className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate hover:text-secondary-color transition-colors w-fit"
                         >
-                            {stylist?.businessDetailsId?.businessName ?? "Stylist"}
+                            {stylist.businessDetailsId.businessName}
                         </Link>
                     ) : (
                         <span className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 leading-tight truncate">

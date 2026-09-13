@@ -44,6 +44,7 @@ interface LooksDetailsModalProps {
 }
 
 const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetailsModalProps) => {
+    console.log(record)
     const [comments, setComments] = useState<IPortfolioComment[]>([]);
     const [likesCount, setLikesCount] = useState(0);
     const [isLiked, setIsLiked] = useState(false);
@@ -167,7 +168,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
             >
                 <div className="mt-6 p-1 overflow-y-auto max-h-[90vh]">
                     {/* Portfolio Image — click to fullscreen preview */}
-                    <div className="cursor-zoom-in" onClick={() => setPreviewOpen(true)}>
+                    <div className="cursor-zoom-in flex justify-center bg-black/5 rounded-lg" onClick={() => setPreviewOpen(true)}>
                         <Image
                             src={record.image}
                             alt={record.name}
@@ -175,7 +176,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                             height={1000}
                             fetchPriority="high"
                             priority={true}
-                            className="object-cover aspect-video rounded-lg object-top"
+                            className="w-full h-auto max-h-[70vh] object-contain rounded-lg"
                         />
                     </div>
 
@@ -203,7 +204,7 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                         </div>
 
                         {/* Stylist profile link */}
-                        <Link href={`/beauty-pros/${record.id}`} className="flex items-center gap-3">
+                        <Link href={`/beauty-pros/${encodeURIComponent(record.id)}`} className="flex items-center gap-3">
                             <Image
                                 src={record.profile}
                                 alt={record.name}

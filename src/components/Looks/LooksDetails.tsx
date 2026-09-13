@@ -39,7 +39,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
     const handleOpen = (item: IPortfolioCategoryItem) => {
         setModalRecord({
             image: `${getServerUrl()}${item?.image}`,
-            name: item?.userId?.fullName ?? "",
+            name: item?.userId?.businessDetailsId?.businessName ?? "",
             id: item?.userId?._id ?? "",
             profile: item?.userId?.profileImage
                 ? `${getServerUrl()}${item.userId.profileImage}`
@@ -85,7 +85,7 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
                             key={item?._id}
                             post={{
                                 image: `${getServerUrl()}${item?.image}`,
-                                name: item?.userId?.fullName ?? "",
+                                name: item?.userId?.businessDetailsId?.businessName ?? "",
                                 location: "",
                                 profile: item?.userId?.profileImage
                                     ? `${getServerUrl()}${item.userId.profileImage}`

@@ -39,7 +39,7 @@ const SpecialistPortfolio = ({ images, stylist }: Props) => {
         setModalRecord({
             image: `${getServerUrl()}${img.image}`,
             name: stylist?.businessName ?? "",
-            id: stylist?._id ?? "",
+            id: stylist?.businessName ?? "",
             profile: stylist?.profileImage ? `${getServerUrl()}${stylist.profileImage}` : String(AllImages.dummyProfile),
             location: stylist?.location?.address ?? "",
             portfolioId: img._id,

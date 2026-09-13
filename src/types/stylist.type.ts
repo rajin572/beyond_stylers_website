@@ -66,6 +66,10 @@ interface IPortfolioCategoryItem {
     _id: string;
     fullName: string;
     profileImage: string;
+    businessDetailsId: {
+      _id: string,
+      businessName: string,
+    }
   };
   categoryId: IPortfolioCategory;
   image: string;

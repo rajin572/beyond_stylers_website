@@ -3,6 +3,7 @@ import Image from "next/image";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 
 const LooksDetailsCard = ({ post, onClick }: { post: any; onClick: () => void }) => {
+    console.log(post)
     return (
         <div
             onClick={onClick}

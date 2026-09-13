@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const res = await getAllStylists({ page: "1", limit: "100" });
     const stylists: IStylist[] = res?.data ?? [];
     stylistUrls = stylists.map((s) => ({
-      url: `${siteConfig.url}/beauty-pros/${s._id}`,
+      url: `${siteConfig.url}/beauty-pros/${encodeURIComponent(s.businessName)}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,
