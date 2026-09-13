@@ -40,6 +40,8 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
 
     return (
         <div className="bg-white rounded-2xl shadow-[0px_1px_2px_-0.5px_rgba(0,0,0,0.1)] p-5 outline-1 -outline-offset-1 outline-slate-200">
+
+
             {booking?.customOrderId && (
                 <p className="text-[11px] text-gray-400 font-medium tracking-wide mb-3 truncate">
                     Order #{booking.customOrderId}
@@ -72,7 +74,11 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                     )}
                 </div>
             </div>
-
+            {booking?.needPayment && (
+                <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-secondary-color border border-violet-200 mt-3">
+                    30% Booking Payment Online
+                </span>
+            )}
             {/* Divider */}
             <div className="self-stretch h-0.5 bg-neutral-100 my-5" />
 

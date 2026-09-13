@@ -1,30 +1,98 @@
 "use client";
 
-import { useState } from "react";
-import { Modal, DatePicker, TimePicker, Input } from "antd";
+import { useState, useEffect, useMemo, useCallback } from "react";
+import { Modal, Input } from "antd";
+import type { CalendarProps } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import { useRouter } from "next/navigation";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { requestReschedule } from "@/service/BookingService/BookingApi";
+import { getStylistAvailability } from "@/service/StylistService/StylistClientApi";
+import BookingDateTimePicker from "@/components/Bookings/BookingDateTimePicker";
+import SpinLoader from "@/components/ui/SpinLoader";
+import {
+    parseDurationToMinutes,
+    getScheduleForDate,
+    isDateInTimeOff,
+    generateDaySlots,
+} from "@/utils/bookingSlots";
+import { IStylistAvailability, IBookingServiceItem } from "@/types";
 
 interface Props {
     open: boolean;
     onClose: () => void;
     bookingId: string;
+    stylistId: string;
+    services: IBookingServiceItem[];
     onSuccess?: () => void;
 }
 
-const RescheduleRequestModal = ({ open, onClose, bookingId, onSuccess }: Props) => {
+const RescheduleRequestModal = ({ open, onClose, bookingId, stylistId, services, onSuccess }: Props) => {
     const router = useRouter();
-    const [date, setDate] = useState<Dayjs | null>(null);
-    const [time, setTime] = useState<Dayjs | null>(null);
+    const [availability, setAvailability] = useState<IStylistAvailability | null>(null);
+    const [loadingAvailability, setLoadingAvailability] = useState(false);
+    const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
+    const [startTime, setStartTime] = useState<string | null>(null);
     const [reason, setReason] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
-    const canSubmit = !!date && !!time && !!reason.trim();
+    // Fetch the stylist's current availability each time the modal opens.
+    useEffect(() => {
+        if (!open || !stylistId) return;
+        setLoadingAvailability(true);
+        getStylistAvailability(stylistId)
+            .then((res) => setAvailability(res?.success ? res?.data?.[0] ?? null : null))
+            .finally(() => setLoadingAvailability(false));
+    }, [open, stylistId]);
+
+    // Reset local state whenever the modal closes.
+    useEffect(() => {
+        if (open) return;
+        setSelectedDate(dayjs());
+        setStartTime(null);
+        setReason("");
+        setAvailability(null);
+    }, [open]);
+
+    const totalDuration = useMemo(
+        () => services.reduce((acc, s) => acc + parseDurationToMinutes(s.duration), 0),
+        [services]
+    );
+
+    const slots = useMemo(() => {
+        if (!availability) return [];
+        const day = getScheduleForDate(selectedDate, availability.schedule);
+        if (!day) return [];
+        if (isDateInTimeOff(selectedDate, availability.timeOff)) return [];
+        const isToday = selectedDate.isSame(dayjs(), "day");
+        const now = dayjs();
+        return generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
+    }, [availability, selectedDate, totalDuration]);
+
+    useEffect(() => {
+        if (startTime && !slots.includes(startTime)) setStartTime(null);
+    }, [slots, startTime]);
+
+    const disabledDate: CalendarProps<Dayjs>["disabledDate"] = useCallback(
+        (current: Dayjs) => {
+            if (current && current < dayjs().startOf("day")) return true;
+            if (!availability) return false;
+            const day = getScheduleForDate(current, availability.schedule);
+            if (!day || !day.isActive) return true;
+            return isDateInTimeOff(current, availability.timeOff);
+        },
+        [availability]
+    );
+
+    const handleDateChange = useCallback((date: Dayjs) => {
+        setSelectedDate(date);
+        setStartTime(null);
+    }, []);
+
+    const canSubmit = !!startTime && !!reason.trim();
 
     const handleSubmit = async () => {
-        if (!canSubmit || !date || !time) return;
+        if (!canSubmit || !startTime) return;
         setSubmitting(true);
         const res = await tryCatchWrapper(
             requestReschedule,
@@ -35,8 +103,8 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, onSuccess }: Props) 
                     // through toISOString() on a local dayjs object, since that performs
                     // a real timezone conversion and can shift the calendar date itself
                     // (e.g. local midnight in UTC+6 becomes 18:00 the previous day in UTC).
-                    bookingDate: `${date.format("YYYY-MM-DD")}T00:00:00.000Z`,
-                    startTime: time.format("h:mm A"),
+                    bookingDate: `${selectedDate.format("YYYY-MM-DD")}T00:00:00.000Z`,
+                    startTime,
                     rescheduleReason: reason.trim(),
                 },
             },
@@ -47,9 +115,6 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, onSuccess }: Props) 
         );
         setSubmitting(false);
         if (res?.success) {
-            setDate(null);
-            setTime(null);
-            setReason("");
             onClose();
             onSuccess?.();
             router.refresh();
@@ -63,28 +128,24 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, onSuccess }: Props) 
             footer={null}
             title="Request Reschedule"
             centered
-            className="w-[90%]! sm:w-md!"
+            className="w-[90%]! sm:w-lg! lg:w-3xl!"
         >
             <div className="flex flex-col gap-4 mt-4">
-                <div>
-                    <p className="text-sm font-medium text-base-color mb-1.5">New date</p>
-                    <DatePicker
-                        value={date}
-                        onChange={setDate}
-                        disabledDate={(current) => !!current && current < dayjs().startOf("day")}
-                        className="w-full"
+                {loadingAvailability ? (
+                    <div className="h-64">
+                        <SpinLoader />
+                    </div>
+                ) : (
+                    <BookingDateTimePicker
+                        selectedDate={selectedDate}
+                        onDateChange={handleDateChange}
+                        startTime={startTime}
+                        onSelectTime={setStartTime}
+                        slots={slots}
+                        totalDuration={totalDuration}
+                        disabledDate={disabledDate}
                     />
-                </div>
-                <div>
-                    <p className="text-sm font-medium text-base-color mb-1.5">New time</p>
-                    <TimePicker
-                        value={time}
-                        onChange={setTime}
-                        format="h:mm A"
-                        use12Hours
-                        className="w-full"
-                    />
-                </div>
+                )}
                 <div>
                     <p className="text-sm font-medium text-base-color mb-1.5">Reason</p>
                     <Input.TextArea

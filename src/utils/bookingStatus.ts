@@ -1,8 +1,9 @@
 import { BookingStatus } from "@/types";
 
+// "My Bookings" tabs. "pending" and "pending_payment" are deliberately excluded —
+// the payment flow moves a booking through them instantly (immediate redirect to
+// the payment link right after creation), so there's nothing to browse to there.
 export const BOOKING_STATUS_OPTIONS: { label: string; value: BookingStatus }[] = [
-  { label: "Pending", value: "pending" },
-  { label: "Payment Pending", value: "pending_payment" },
   { label: "Active", value: "active" },
   { label: "Reschedule Request", value: "rescheduled" },
   { label: "Complete Request", value: "complete_request" },
@@ -11,10 +12,18 @@ export const BOOKING_STATUS_OPTIONS: { label: string; value: BookingStatus }[] =
   { label: "Cancel", value: "cancelled" },
 ];
 
-export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = BOOKING_STATUS_OPTIONS.reduce(
-  (acc, o) => ({ ...acc, [o.value]: o.label }),
-  {} as Record<BookingStatus, string>
-);
+// All 8 backend statuses still need a label — a booking can individually be
+// "pending"/"pending_payment" (e.g. the modal's Pay Now button) even without a tab.
+export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
+  pending: "Pending",
+  pending_payment: "Payment Pending",
+  active: "Active",
+  rescheduled: "Reschedule Request",
+  complete_request: "Complete Request",
+  completed: "Complete",
+  cancel_request: "Cancel Request",
+  cancelled: "Cancel",
+};
 
 export const BOOKING_STATUS_COLORS: Record<BookingStatus, string> = {
   pending: "text-amber-500",

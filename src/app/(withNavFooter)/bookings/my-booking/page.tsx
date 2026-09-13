@@ -24,7 +24,7 @@ const MyBookingPage = async ({
     const token = (await cookies()).get("bsw_access_token")?.value;
     if (!token) redirect("/sign-in");
 
-    const activeStatus: BookingStatus = isBookingStatus(status) ? status : "pending";
+    const activeStatus: BookingStatus = isBookingStatus(status) ? status : "active";
     const pageNum = Number(page) || 1;
 
     // Each tab's content is its own Suspense-wrapped async Server Component —

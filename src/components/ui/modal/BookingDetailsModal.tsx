@@ -11,13 +11,11 @@ import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingSta
 import { getBookingAddress } from "@/utils/bookingLocation";
 import { useGetUserData } from "@/context/useGetUserData";
 import {
-    createPaymentLink,
     requestCancel,
     acceptCancelRequest,
     rejectCancelRequest,
     acceptOrCancelCompleteRequest,
 } from "@/service/BookingService/BookingApi";
-import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import RescheduleRequestModal from "./RescheduleRequestModal";
 import BookingReasonModal from "./BookingReasonModal";
 import ReviewModal from "./ReviewModal";
@@ -35,7 +33,6 @@ const CANCEL_STATUS_STYLES: Record<string, string> = {
 };
 
 const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; onClose: () => void }) => {
-    const [payingFor, setPayingFor] = useState<string | null>(null);
     const [rescheduleOpen, setRescheduleOpen] = useState(false);
     const [cancelOpen, setCancelOpen] = useState(false);
     const [acceptCancelOpen, setAcceptCancelOpen] = useState(false);
@@ -52,9 +49,8 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     const myRole = mounted ? rawUser?.role : undefined;
 
     if (!booking) return null;
-
+    console.log(booking)
     const stylist = booking.stylistId;
-    const isPaying = payingFor === booking._id;
 
     const handleCopyOrderId = async () => {
         if (!booking.customOrderId) return;
@@ -62,28 +58,6 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
         toast.success("Order ID copied!");
     };
 
-    const handlePay = async () => {
-        setPayingFor(booking._id);
-        const res = await tryCatchWrapper(
-            createPaymentLink,
-            { params: { bookingId: booking._id } },
-            { toastLoadingMessage: "Redirecting to payment..." }
-        );
-
-        const paymentUrl: string | undefined =
-            res?.data?.paymentUrl ?? res?.data?.paymentLink ?? res?.data?.checkoutUrl ??
-            res?.data?.url ?? res?.data?.link;
-
-        if (res?.success && paymentUrl) {
-            window.location.href = paymentUrl;
-            return;
-        }
-
-        if (res?.success && !paymentUrl) {
-            toast.error("Payment link missing from response.");
-        }
-        setPayingFor(null);
-    };
     const dateLabel = booking.bookingDate
         ? `${dayjs(booking.bookingDate).format("dddd, D MMMM YYYY")} from ${booking.startTime}`
         : "—";
@@ -343,23 +317,18 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             className="lg:w-4xl! md:w-xl w-[90%]!"
         >
             <div className="flex flex-col gap-5 mt-6 p-1 overflow-y-auto max-h-[80vh]">
+                {booking?.needPayment && (
+                    <span className="inline-block w-fit text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-secondary-color border border-violet-200">
+                        30% Booking Payment Online
+                    </span>
+                )}
+
                 {sections.map(({ key, title, content }) => (
                     <div key={key} className={sectionCardClass}>
                         <h3 className={sectionTitle}>{title}</h3>
                         {content}
                     </div>
                 ))}
-
-                {booking.bookingStatus === "pending_payment" && (
-                    <button
-                        type="button"
-                        onClick={handlePay}
-                        disabled={isPaying}
-                        className="w-full bg-secondary-color text-white text-sm font-semibold py-3.5 rounded-xl hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        {isPaying ? "Redirecting to payment..." : "Pay"}
-                    </button>
-                )}
 
                 {booking.bookingStatus === "active" && (
                     <div className="flex gap-3">
@@ -437,6 +406,8 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 open={rescheduleOpen}
                 onClose={() => setRescheduleOpen(false)}
                 bookingId={booking._id}
+                stylistId={booking.stylistId._id}
+                services={booking.serviceIds}
                 onSuccess={onClose}
             />
             <BookingReasonModal

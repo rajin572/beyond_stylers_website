@@ -25,19 +25,6 @@ export const getMyBookings = async (bookingStatus: BookingStatus, page = 1) => {
   }
 };
 
-export const createPaymentLink = async (
-  req = { params: { bookingId: "" } }
-) => {
-  try {
-    const res = await fetchWithAuth(`/booking/create-payment-link/${req.params.bookingId}`, {
-      method: "POST",
-    });
-    return await res.json();
-  } catch {
-    return null;
-  }
-};
-
 export const requestReschedule = async (
   req = { params: { bookingId: "" }, body: {} as IRescheduleRequestBody }
 ) => {
