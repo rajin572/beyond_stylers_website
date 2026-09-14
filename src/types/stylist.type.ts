@@ -126,6 +126,15 @@ interface IBusinessDetails {
   updatedAt: string;
 }
 
+// Already-booked slots for a stylist — returned alongside businessDetails/availability
+// by GET /profile/get-business-details-with-availability/:stylistId, used to block
+// out times a new booking would otherwise be able to double-book.
+interface IActiveBooking {
+  _id: string;
+  bookingDate: string; // ISO midnight-UTC, e.g. "2026-09-14T00:00:00.000Z"
+  startTime: string; // "h:mm A", e.g. "1:00 PM"
+}
+
 interface IScheduleBreak {
   startTime: string;
   endTime: string;
@@ -223,6 +232,7 @@ export type {
   ITopRatedStylist,
   ITopLikedPortfolioItem,
   IBusinessDetails,
+  IActiveBooking,
   IScheduleBreak,
   IScheduleDay,
   ITimeOff,

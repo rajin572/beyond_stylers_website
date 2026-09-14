@@ -15,8 +15,9 @@ import {
     getScheduleForDate,
     isDateInTimeOff,
     generateDaySlots,
+    isSlotBooked,
 } from "@/utils/bookingSlots";
-import { IStylistAvailability, IBookingServiceItem } from "@/types";
+import { IStylistAvailability, IActiveBooking, IBookingServiceItem } from "@/types";
 
 interface Props {
     open: boolean;
@@ -30,6 +31,7 @@ interface Props {
 const RescheduleRequestModal = ({ open, onClose, bookingId, stylistId, services, onSuccess }: Props) => {
     const router = useRouter();
     const [availability, setAvailability] = useState<IStylistAvailability | null>(null);
+    const [activeBooking, setActiveBooking] = useState<IActiveBooking[]>([]);
     const [loadingAvailability, setLoadingAvailability] = useState(false);
     const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
     const [startTime, setStartTime] = useState<string | null>(null);
@@ -41,10 +43,15 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, stylistId, services,
         if (!open || !stylistId) return;
         setLoadingAvailability(true);
         getStylistAvailability(stylistId)
-            .then((res) => setAvailability(res?.success ? res?.data?.[0] ?? null : null))
+            .then((res) => {
+                setAvailability(res?.success ? res?.data?.availabilityData?.[0] ?? null : null);
+                // Exclude this booking's own current slot — rescheduling shouldn't
+                // block the user from re-picking the time they're already in.
+                const bookings: IActiveBooking[] = res?.success ? res?.data?.activeBookings ?? [] : [];
+                setActiveBooking(bookings.filter((b) => b._id !== bookingId));
+            })
             .finally(() => setLoadingAvailability(false));
-    }, [open, stylistId]);
-
+    }, [open, stylistId, bookingId]);
     // Reset local state whenever the modal closes.
     useEffect(() => {
         if (open) return;
@@ -52,6 +59,7 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, stylistId, services,
         setStartTime(null);
         setReason("");
         setAvailability(null);
+        setActiveBooking([]);
     }, [open]);
 
     const totalDuration = useMemo(
@@ -66,8 +74,9 @@ const RescheduleRequestModal = ({ open, onClose, bookingId, stylistId, services,
         if (isDateInTimeOff(selectedDate, availability.timeOff)) return [];
         const isToday = selectedDate.isSame(dayjs(), "day");
         const now = dayjs();
-        return generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
-    }, [availability, selectedDate, totalDuration]);
+        const daySlots = generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
+        return daySlots.filter((slot) => !isSlotBooked(selectedDate, slot, activeBooking));
+    }, [availability, selectedDate, totalDuration, activeBooking]);
 
     useEffect(() => {
         if (startTime && !slots.includes(startTime)) setStartTime(null);

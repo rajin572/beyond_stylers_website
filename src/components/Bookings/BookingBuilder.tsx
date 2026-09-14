@@ -27,11 +27,13 @@ import {
     getScheduleForDate,
     isDateInTimeOff,
     generateDaySlots,
+    isSlotBooked,
 } from "@/utils/bookingSlots";
 import {
     IService,
     IBusinessDetails,
     IStylistAvailability,
+    IActiveBooking,
     IAddress,
     IAppliedPromo,
 } from "@/types";
@@ -42,6 +44,7 @@ interface Props {
     extraServices: IService[];
     businessDetails: IBusinessDetails | null;
     availability: IStylistAvailability | null;
+    activeBooking: IActiveBooking[];
     addresses: IAddress[];
 }
 
@@ -51,6 +54,7 @@ const BookingBuilder = ({
     extraServices,
     businessDetails,
     availability,
+    activeBooking,
     addresses,
 }: Props) => {
     const router = useRouter();
@@ -109,8 +113,9 @@ const BookingBuilder = ({
         if (isDateInTimeOff(selectedDate, availability.timeOff)) return [];
         const isToday = selectedDate.isSame(dayjs(), "day");
         const now = dayjs();
-        return generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
-    }, [availability, selectedDate, totalDuration]);
+        const daySlots = generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
+        return daySlots.filter((slot) => !isSlotBooked(selectedDate, slot, activeBooking));
+    }, [availability, selectedDate, totalDuration, activeBooking]);
 
     // Clear a selected time that no longer fits (e.g. after adding extras)
     useEffect(() => {

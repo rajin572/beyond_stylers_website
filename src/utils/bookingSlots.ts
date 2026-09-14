@@ -1,5 +1,5 @@
 import dayjs, { Dayjs } from "dayjs";
-import { IScheduleDay, ITimeOff } from "@/types";
+import { IScheduleDay, ITimeOff, IActiveBooking } from "@/types";
 
 const SLOT_STEP = 30; // minutes — grid granularity
 
@@ -45,6 +45,10 @@ export const isDateInTimeOff = (date: Dayjs, timeOff: ITimeOff[]): boolean =>
         const end = dayjs(t.endDate).endOf("day");
         return (date.isAfter(start) || date.isSame(start)) && (date.isBefore(end) || date.isSame(end));
     });
+
+// True when an existing booking already occupies this exact date + start time.
+export const isSlotBooked = (date: Dayjs, time: string, activeBooking: IActiveBooking[]): boolean =>
+    activeBooking.some((b) => dayjs(b.bookingDate).isSame(date, "day") && b.startTime === time);
 
 // Generate bookable start times for a given day that fit `totalDuration` before close,
 // avoiding breaks and (for today) past times.

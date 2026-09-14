@@ -6,7 +6,7 @@ import {
     getStylistBusinessInfo,
 } from "@/service/StylistService/StylistServiceApi";
 import { getMyAddresses } from "@/service/ProfileService/ProfileServiceApi";
-import { IService, IBusinessDetails, IStylistAvailability, IAddress } from "@/types";
+import { IService, IBusinessDetails, IStylistAvailability, IActiveBooking, IAddress } from "@/types";
 
 export const metadata = {
     title: "Book Appointment",
@@ -30,8 +30,6 @@ const BookingPurchasePage = async ({
         getMyAddresses(),
     ]);
 
-    console.log(businessRes)
-
     const services: IService[] = servicesRes?.data?.services ?? [];
     const selectedService = services.find((s) => s._id === serviceId);
     if (!selectedService) notFound();
@@ -40,6 +38,7 @@ const BookingPurchasePage = async ({
 
     const businessDetails: IBusinessDetails | null = businessRes?.data?.businessDetails ?? null;
     const availability: IStylistAvailability | null = businessRes?.data?.availability?.[0] ?? null;
+    const activeBooking: IActiveBooking[] = businessRes?.data?.activeBooking ?? [];
 
     const addresses: IAddress[] = Array.isArray(addressRes?.data)
         ? addressRes.data
@@ -52,6 +51,7 @@ const BookingPurchasePage = async ({
             extraServices={extraServices}
             businessDetails={businessDetails}
             availability={availability}
+            activeBooking={activeBooking}
             addresses={addresses}
         />
     );
