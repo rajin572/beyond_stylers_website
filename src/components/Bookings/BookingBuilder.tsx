@@ -203,6 +203,7 @@ const BookingBuilder = ({
                 serviceIds: chosenServices.map((s) => s._id),
                 bookingDate: selectedDate.format("YYYY-MM-DD"),
                 startTime,
+                needTimeForServiceInMinutes: totalDuration,
                 ...(promo ? { promoCode: promo.code } : {}),
                 userAddressId: selectedAddressId,
                 ...(notes.trim() ? { notes: notes.trim() } : {}),
@@ -305,13 +306,16 @@ const BookingBuilder = ({
 
                         {/* Date/time recap */}
                         <div className="flex items-start gap-2">
-                            <LuClock size={16} className="text-gray-400 shrink-0 mt-0.5" />
+                            <LuClock size={16} className={`shrink-0 mt-0.5 ${startTime ? "text-gray-400" : "text-amber-500"}`} />
                             <div>
-                                <p className="font-semibold text-base-color text-sm">Date and time</p>
-                                <p className="text-xs text-gray-400 mt-0.5">
+                                <p className="font-semibold text-base-color text-sm flex items-center gap-1">
+                                    Date and time
+                                    <span className="text-red-500 font-bold">*</span>
+                                </p>
+                                <p className={`text-xs mt-0.5 ${startTime ? "text-gray-500" : "text-amber-600 font-medium"}`}>
                                     {startTime
                                         ? `${selectedDate.format("dddd, D MMMM YYYY")} at ${startTime}`
-                                        : "Select a date & time on the left"}
+                                        : "Select a date & time on the left (Required)"}
                                 </p>
                             </div>
                         </div>
@@ -319,11 +323,21 @@ const BookingBuilder = ({
                         <button
                             type="button"
                             onClick={handleConfirm}
-                            disabled={submitting || !startTime || !selectedAddressId}
+                            disabled={submitting}
                             className="w-full bg-secondary-color text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity cursor-pointer mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {submitting ? "Creating booking..." : "Confirm Booking"}
                         </button>
+
+                        {(!startTime || !selectedAddressId) && (
+                            <div className="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-800 -mt-2 space-y-1">
+                                <p className="font-semibold">Required to complete booking:</p>
+                                <ul className="list-disc list-inside space-y-0.5 text-amber-700">
+                                    {!startTime && <li>Select an appointment date &amp; available time slot</li>}
+                                    {!selectedAddressId && <li>Add or select your service location</li>}
+                                </ul>
+                            </div>
+                        )}
                     </div>
                 </div>
             </Container>

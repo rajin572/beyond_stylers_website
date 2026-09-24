@@ -5,6 +5,7 @@ interface ICreateBookingBody {
   serviceIds: string[];
   bookingDate: string; // YYYY-MM-DD
   startTime: string; // e.g. "10:00 AM"
+  needTimeForServiceInMinutes: number;
   promoCode?: string;
   userAddressId: string;
   notes?: string;

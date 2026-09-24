@@ -41,7 +41,10 @@ const BookingPromoCode = ({ promo, value, loading, error, onChange, onApply, onR
 
     return (
         <div>
-            <p className="text-sm font-semibold text-base-color mb-2">Have a coupon code? Apply it.</p>
+            <div className="flex items-center justify-between mb-2">
+                <p className="text-sm font-semibold text-base-color">Have a coupon code? Apply it.</p>
+                <span className="text-xs text-gray-400 font-normal">Optional</span>
+            </div>
             <div className="flex items-start gap-2">
                 <input
                     value={value}

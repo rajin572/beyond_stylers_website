@@ -10,10 +10,13 @@ interface Props {
 
 const BookingNotes = ({ value, onChange }: Props) => (
     <div>
-        <p className="font-semibold text-base-color text-sm flex items-center gap-1.5 mb-2">
-            <LuFileText size={15} className="text-gray-400" />
-            Notes
-        </p>
+        <div className="flex items-center justify-between mb-2">
+            <p className="font-semibold text-base-color text-sm flex items-center gap-1.5">
+                <LuFileText size={15} className="text-gray-400" />
+                Notes
+            </p>
+            <span className="text-xs text-gray-400 font-normal">Optional</span>
+        </div>
         <textarea
             value={value}
             onChange={(e) => onChange(e.target.value)}
