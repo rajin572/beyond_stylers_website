@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Modal, Input } from "antd";
 import { useRouter } from "next/navigation";
+import { LuCircleAlert } from "react-icons/lu";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 
 type ReasonAction = (req: {
@@ -28,6 +29,8 @@ interface Props {
     requireReason?: boolean;
     /** Static context shown above the button — mainly useful when requireReason is false. */
     confirmMessage?: string;
+    /** Optional warning or policy notice banner shown at the top of the modal content. */
+    warningNotice?: React.ReactNode;
 }
 
 // Generic action-confirmation modal for booking actions that need a reason
@@ -48,6 +51,7 @@ const BookingReasonModal = ({
     extraBody,
     requireReason = true,
     confirmMessage,
+    warningNotice,
 }: Props) => {
     const router = useRouter();
     const [reason, setReason] = useState("");
@@ -82,6 +86,19 @@ const BookingReasonModal = ({
             className="w-[90%]! sm:w-md!"
         >
             <div className="flex flex-col gap-4 mt-4">
+                {warningNotice && (
+                    typeof warningNotice === "string" ? (
+                        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                            <LuCircleAlert size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                            <div>
+                                <p className="font-semibold text-amber-900 mb-0.5">Cancellation Policy</p>
+                                <p className="text-amber-800 leading-relaxed">{warningNotice}</p>
+                            </div>
+                        </div>
+                    ) : (
+                        warningNotice
+                    )
+                )}
                 {confirmMessage && (
                     <p className="text-sm text-[#323134]/70 leading-relaxed">{confirmMessage}</p>
                 )}

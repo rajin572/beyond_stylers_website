@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Modal } from "antd";
 import dayjs from "dayjs";
 import { toast } from "sonner";
-import { LuCopy } from "react-icons/lu";
+import { LuCopy, LuCircleCheck, LuCircleX, LuClock } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingStatus";
 import { getBookingAddress } from "@/utils/bookingLocation";
@@ -49,8 +49,66 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     const myRole = mounted ? rawUser?.role : undefined;
 
     if (!booking) return null;
-    console.log(booking)
     const stylist = booking.stylistId;
+
+    // ── Refund eligibility check based on 24h window from createdAt ──
+    const hasCreatedAt = Boolean(booking.createdAt && dayjs(booking.createdAt).isValid());
+    const createdDate = hasCreatedAt ? dayjs(booking.createdAt) : null;
+    const now = dayjs();
+    const diffMinutes = createdDate ? now.diff(createdDate, "minute") : 0;
+    const isPast24Hours = hasCreatedAt ? diffMinutes >= 24 * 60 : false;
+    const createdFormatted = createdDate ? createdDate.format("D MMMM YYYY, h:mm A") : null;
+
+    const remainingMinutes = Math.max(0, 24 * 60 - diffMinutes);
+    const remainingHours = Math.floor(remainingMinutes / 60);
+    const remainingMins = remainingMinutes % 60;
+    const remainingTimeText = remainingHours > 0
+        ? `${remainingHours}h ${remainingMins}m left`
+        : `${remainingMins}m left`;
+
+    const refundWarningNotice = (
+        <div className={`p-3.5 rounded-xl border text-xs flex flex-col gap-2.5 ${
+            isPast24Hours
+                ? "bg-red-50/70 border-red-200 text-red-950"
+                : "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+        }`}>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="font-bold flex items-center gap-1.5 text-xs">
+                    {isPast24Hours ? (
+                        <LuCircleX size={16} className="text-red-600 shrink-0" />
+                    ) : (
+                        <LuCircleCheck size={16} className="text-emerald-600 shrink-0" />
+                    )}
+                    Refund Possibility:
+                </span>
+                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                    isPast24Hours
+                        ? "bg-red-100/80 text-red-700 border-red-300"
+                        : "bg-emerald-100/80 text-emerald-800 border-emerald-300"
+                }`}>
+                    {isPast24Hours ? "Non-Refundable (Past 24h)" : `Eligible for Refund (${remainingTimeText})`}
+                </span>
+            </div>
+
+            <p className="leading-relaxed text-xs">
+                {isPast24Hours
+                    ? "More than 24 hours have passed since this booking was placed. According to our cancellation policy, you will not receive any refund upon cancellation."
+                    : `This booking is within the 24-hour window from creation (${remainingTimeText}). You are eligible for a refund upon cancellation.`}
+            </p>
+
+            <div className="pt-2 border-t border-black/5 flex flex-col gap-1 text-[11px] text-[#323134]/80">
+                {createdFormatted && (
+                    <p className="flex items-center gap-1.5">
+                        <LuClock size={13} className="text-gray-400 shrink-0" />
+                        <span><strong>Booked on:</strong> {createdFormatted}</span>
+                    </p>
+                )}
+                <p className="text-[10px] text-gray-500 italic mt-0.5">
+                    Policy: Cancellations requested within 24 hours of booking are eligible for refund; cancellations after 24 hours will not receive any refund.
+                </p>
+            </div>
+        </div>
+    );
 
     const handleCopyOrderId = async () => {
         if (!booking.customOrderId) return;
@@ -331,21 +389,46 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 ))}
 
                 {booking.bookingStatus === "active" && (
-                    <div className="flex gap-3">
-                        <button
-                            type="button"
-                            onClick={() => setCancelOpen(true)}
-                            className="flex-1 bg-white text-red-500 border border-red-200 text-sm font-semibold py-3.5 rounded-xl hover:bg-red-50 transition-colors cursor-pointer"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setRescheduleOpen(true)}
-                            className="flex-1 bg-gray-900 text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer"
-                        >
-                            Reschedule
-                        </button>
+                    <div className="flex flex-col gap-2.5">
+                        <div className="flex gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setCancelOpen(true)}
+                                className="flex-1 bg-white text-red-500 border border-red-200 text-sm font-semibold py-3.5 rounded-xl hover:bg-red-50 transition-colors cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setRescheduleOpen(true)}
+                                className="flex-1 bg-gray-900 text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer"
+                            >
+                                Reschedule
+                            </button>
+                        </div>
+                        <div className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 flex-wrap ${
+                            isPast24Hours
+                                ? "bg-red-50/60 border-red-200 text-red-800"
+                                : "bg-emerald-50/60 border-emerald-200 text-emerald-800"
+                        }`}>
+                            <div className="flex items-center gap-1.5">
+                                {isPast24Hours ? (
+                                    <LuCircleX size={14} className="text-red-500 shrink-0" />
+                                ) : (
+                                    <LuCircleCheck size={14} className="text-emerald-600 shrink-0" />
+                                )}
+                                <span className="font-semibold text-[11px]">
+                                    {isPast24Hours
+                                        ? "Cancellation: Non-refundable (24h passed)"
+                                        : `Cancellation: Eligible for refund (${remainingTimeText})`}
+                                </span>
+                            </div>
+                            {createdFormatted && (
+                                <span className="text-[11px] text-gray-500">
+                                    Booked: {createdFormatted}
+                                </span>
+                            )}
+                        </div>
                     </div>
                 )}
 
@@ -416,6 +499,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 bookingId={booking._id}
                 action={requestCancel}
                 title="Request Cancellation"
+                warningNotice={refundWarningNotice}
                 placeholder="Why do you want to cancel this booking?"
                 submitLabel="Confirm Cancellation"
                 submitClassName="bg-red-500"

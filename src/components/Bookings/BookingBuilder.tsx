@@ -114,7 +114,7 @@ const BookingBuilder = ({
         const isToday = selectedDate.isSame(dayjs(), "day");
         const now = dayjs();
         const daySlots = generateDaySlots(day, totalDuration, isToday, now.hour() * 60 + now.minute());
-        return daySlots.filter((slot) => !isSlotBooked(selectedDate, slot, activeBooking));
+        return daySlots.filter((slot) => !isSlotBooked(selectedDate, slot, activeBooking, totalDuration));
     }, [availability, selectedDate, totalDuration, activeBooking]);
 
     // Clear a selected time that no longer fits (e.g. after adding extras)

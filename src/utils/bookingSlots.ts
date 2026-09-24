@@ -46,9 +46,41 @@ export const isDateInTimeOff = (date: Dayjs, timeOff: ITimeOff[]): boolean =>
         return (date.isAfter(start) || date.isSame(start)) && (date.isBefore(end) || date.isSame(end));
     });
 
-// True when an existing booking already occupies this exact date + start time.
-export const isSlotBooked = (date: Dayjs, time: string, activeBooking: IActiveBooking[]): boolean =>
-    activeBooking.some((b) => dayjs(b.bookingDate).isSame(date, "day") && b.startTime === time);
+// Helper to check if two dates refer to the same calendar day (timezone-safe)
+const isSameCalendarDay = (bDate: string, targetDate: Dayjs): boolean => {
+    const bDatePrefix = bDate.includes("T") ? bDate.split("T")[0] : bDate.slice(0, 10);
+    const targetDateStr = targetDate.format("YYYY-MM-DD");
+    if (bDatePrefix === targetDateStr) return true;
+    return dayjs(bDate).isSame(targetDate, "day");
+};
+
+// True when an existing booking occupies or overlaps with the candidate slot time interval.
+// Existing booking occupies [bStart, bStart + needTimeForServiceInMinutes).
+// Candidate slot occupies [slotStart, slotStart + slotDuration).
+export const isSlotBooked = (
+    date: Dayjs,
+    time: string,
+    activeBooking: IActiveBooking[],
+    slotDuration: number = SLOT_STEP
+): boolean => {
+    const slotStart = parseTimeToMinutes(time);
+    const slotEnd = slotStart + (slotDuration > 0 ? slotDuration : SLOT_STEP);
+
+    return activeBooking.some((b) => {
+        if (!isSameCalendarDay(b.bookingDate, date)) return false;
+
+        const bStart = parseTimeToMinutes(b.startTime);
+        const bDuration =
+            typeof b.needTimeForServiceInMinutes === "number" && b.needTimeForServiceInMinutes > 0
+                ? b.needTimeForServiceInMinutes
+                : SLOT_STEP;
+        const bEnd = bStart + bDuration;
+
+        // Two time intervals [slotStart, slotEnd) and [bStart, bEnd) overlap if:
+        // slotStart < bEnd && slotEnd > bStart
+        return slotStart < bEnd && slotEnd > bStart;
+    });
+};
 
 // Generate bookable start times for a given day that fit `totalDuration` before close,
 // avoiding breaks and (for today) past times.
