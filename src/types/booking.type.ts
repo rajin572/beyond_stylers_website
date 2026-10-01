@@ -140,6 +140,7 @@ interface IBooking {
   rescheduleDate: IRescheduleDate | null;
   promoCodeId: IBookingPromoCode | null;
   bookingStatus: BookingStatus;
+  noShowStatusId?: string | { _id?: string | null; id?: string | null } | null;
   reviewId: IBookingReview | null;
   userAddressId: IBookingAddress;
   needPayment: boolean;

@@ -217,6 +217,7 @@ const BookingBuilder = ({
                     router.push("/bookings/my-booking");
                 }
             } else {
+                console.log(res)
                 toast.error(res?.message ?? "Could not create booking. Please try again.");
             }
         } finally {

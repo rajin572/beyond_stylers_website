@@ -6,7 +6,7 @@ import { LuChevronRight, LuSquareScissors } from "react-icons/lu";
 import { GrLocation } from "react-icons/gr";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { AllImages } from "../../../../public/assets/AllImages";
-import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingStatus";
+import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS, isBookingNoShow } from "@/utils/bookingStatus";
 import { getBookingAddress } from "@/utils/bookingLocation";
 import { IBooking } from "@/types";
 
@@ -18,11 +18,12 @@ const REFUND_BADGES: Record<string, { label: string; className: string }> = {
 };
 
 const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDetails: () => void }) => {
-    const label = BOOKING_STATUS_LABELS[booking?.bookingStatus] ?? booking?.bookingStatus;
-    const color = BOOKING_STATUS_COLORS[booking?.bookingStatus] ?? "text-gray-500";
+    const isNoShow = isBookingNoShow(booking);
+    const label = isNoShow ? "No-show" : BOOKING_STATUS_LABELS[booking?.bookingStatus] ?? booking?.bookingStatus;
+    const color = isNoShow ? "text-amber-600" : BOOKING_STATUS_COLORS[booking?.bookingStatus] ?? "text-gray-500";
 
     const refundBadge =
-        booking?.bookingStatus === "cancelled"
+        booking?.needPayment && booking?.bookingStatus === "cancelled"
             ? REFUND_BADGES[booking?.refundOrReleasedStatus]
             : undefined;
 
@@ -114,11 +115,11 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
                             {refundBadge.label}
                         </span>
                     )}
-                    {["completed"].includes(booking?.bookingStatus) && booking?.reviewId === null ? (
+                    {!isNoShow && booking?.bookingStatus === "completed" && booking?.reviewId === null ? (
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
                             Review Pending
                         </span>
-                    ) : ["completed"].includes(booking?.bookingStatus) &&
+                    ) : !isNoShow && booking?.bookingStatus === "completed" &&
                     (
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
                             Reviewed

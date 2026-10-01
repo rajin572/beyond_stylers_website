@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import { toast } from "sonner";
 import { LuCopy, LuCircleCheck, LuCircleX, LuClock } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
-import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from "@/utils/bookingStatus";
+import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS, isBookingNoShow } from "@/utils/bookingStatus";
 import { getBookingAddress } from "@/utils/bookingLocation";
 import { useGetUserData } from "@/context/useGetUserData";
 import {
@@ -50,6 +50,8 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
 
     if (!booking) return null;
     const stylist = booking.stylistId;
+    const hasAdvancePayment = booking.needPayment === true;
+    const isNoShow = isBookingNoShow(booking);
 
     // ── Refund eligibility check based on 24h window from createdAt ──
     const hasCreatedAt = Boolean(booking.createdAt && dayjs(booking.createdAt).isValid());
@@ -203,43 +205,44 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             title: "Payment",
             content: (
                 <>
-                    {booking?.needPayment && (
+                    {hasAdvancePayment && (
                         <div className="flex justify-between">
                             <p className={sectionText}>Status</p>
                             <p className={`${sectionText} capitalize`}>{booking.paymentStatus}</p>
                         </div>
-                    )
-                    }
-                    <div className="flex justify-between">
-                        <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">
-                            {booking.paymentStatus === "unpaid" ? "Due Online Payment" : "Paid Online"}
-                        </p>
-                        <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{booking.paidAmount?.toFixed(2)}</p>
-                    </div>
+                    )}
+                    {hasAdvancePayment && (
+                        <div className="flex justify-between">
+                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">
+                                {booking.paymentStatus === "unpaid" ? "Due Online Payment" : "Paid Online"}
+                            </p>
+                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{booking.paidAmount?.toFixed(2)}</p>
+                        </div>
+                    )}
                     {booking.remainingAmount > 0 && (
                         <div className="flex justify-between">
                             <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">Due at Appointment (Cash)</p>
                             <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{booking.remainingAmount?.toFixed(2)}</p>
                         </div>
                     )}
-                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "pending" && (
+                    {hasAdvancePayment && booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "pending" && (
                         <div className="flex justify-between mt-2">
                             <p className="text-xs sm:text-sm text-amber-600 font-medium">Refund Pending</p>
                         </div>
                     )}
-                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "refunded" && (
+                    {hasAdvancePayment && booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "refunded" && (
                         <div className="flex justify-between mt-2">
                             <p className="text-xs sm:text-sm text-secondary-color font-medium">Fully Refunded</p>
                             <p className="text-xs sm:text-sm text-secondary-color font-medium">£{(booking.userGetAmount ?? 0).toFixed(2)}</p>
                         </div>
                     )}
-                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "partially_distributed" && (
+                    {hasAdvancePayment && booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "partially_distributed" && (
                         <div className="flex justify-between mt-2">
                             <p className="text-xs sm:text-sm text-secondary-color font-medium">Partial Refund</p>
                             <p className="text-xs sm:text-sm text-secondary-color font-medium">£{(booking.userGetAmount ?? 0).toFixed(2)}</p>
                         </div>
                     )}
-                    {booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "released" && (
+                    {hasAdvancePayment && booking.bookingStatus === "cancelled" && booking.refundOrReleasedStatus === "released" && (
                         <div className="flex justify-between mt-2">
                             <p className="text-xs sm:text-sm text-red-500 font-medium">Refund not possible</p>
                         </div>
@@ -366,8 +369,8 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                             </button>
                         )}
                     </span>
-                    <span className={`text-xs sm:text-sm font-semibold ${BOOKING_STATUS_COLORS[booking.bookingStatus] ?? "text-gray-500"}`}>
-                        {BOOKING_STATUS_LABELS[booking.bookingStatus] ?? booking.bookingStatus}
+                    <span className={`text-xs sm:text-sm font-semibold ${isNoShow ? "text-amber-600" : BOOKING_STATUS_COLORS[booking.bookingStatus] ?? "text-gray-500"}`}>
+                        {isNoShow ? "No-show" : BOOKING_STATUS_LABELS[booking.bookingStatus] ?? booking.bookingStatus}
                     </span>
                 </div>
             }
@@ -375,11 +378,9 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
             className="lg:w-4xl! md:w-xl w-[90%]!"
         >
             <div className="flex flex-col gap-5 mt-6 p-1 overflow-y-auto max-h-[80vh]">
-                {booking?.needPayment && (
-                    <span className="inline-block w-fit text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-secondary-color border border-violet-200">
-                        30% Booking Payment Online
-                    </span>
-                )}
+                <span className="inline-block w-fit text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-secondary-color border border-violet-200">
+                    {hasAdvancePayment ? "Advance payment booking" : "Onsite payment booking"}
+                </span>
 
                 {sections.map(({ key, title, content }) => (
                     <div key={key} className={sectionCardClass}>
@@ -406,29 +407,31 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                                 Reschedule
                             </button>
                         </div>
-                        <div className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 flex-wrap ${
-                            isPast24Hours
-                                ? "bg-red-50/60 border-red-200 text-red-800"
-                                : "bg-emerald-50/60 border-emerald-200 text-emerald-800"
-                        }`}>
-                            <div className="flex items-center gap-1.5">
-                                {isPast24Hours ? (
-                                    <LuCircleX size={14} className="text-red-500 shrink-0" />
-                                ) : (
-                                    <LuCircleCheck size={14} className="text-emerald-600 shrink-0" />
+                        {hasAdvancePayment && (
+                            <div className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 flex-wrap ${
+                                isPast24Hours
+                                    ? "bg-red-50/60 border-red-200 text-red-800"
+                                    : "bg-emerald-50/60 border-emerald-200 text-emerald-800"
+                            }`}>
+                                <div className="flex items-center gap-1.5">
+                                    {isPast24Hours ? (
+                                        <LuCircleX size={14} className="text-red-500 shrink-0" />
+                                    ) : (
+                                        <LuCircleCheck size={14} className="text-emerald-600 shrink-0" />
+                                    )}
+                                    <span className="font-semibold text-[11px]">
+                                        {isPast24Hours
+                                            ? "Cancellation: Non-refundable (24h passed)"
+                                            : `Cancellation: Eligible for refund (${remainingTimeText})`}
+                                    </span>
+                                </div>
+                                {createdFormatted && (
+                                    <span className="text-[11px] text-gray-500">
+                                        Booked: {createdFormatted}
+                                    </span>
                                 )}
-                                <span className="font-semibold text-[11px]">
-                                    {isPast24Hours
-                                        ? "Cancellation: Non-refundable (24h passed)"
-                                        : `Cancellation: Eligible for refund (${remainingTimeText})`}
-                                </span>
                             </div>
-                            {createdFormatted && (
-                                <span className="text-[11px] text-gray-500">
-                                    Booked: {createdFormatted}
-                                </span>
-                            )}
-                        </div>
+                        )}
                     </div>
                 )}
 
@@ -474,7 +477,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                     </div>
                 )}
 
-                {booking.bookingStatus === "completed" && !booking.reviewId && (
+                {booking.bookingStatus === "completed" && !isNoShow && !booking.reviewId && (
                     <button
                         type="button"
                         onClick={() => setReviewOpen(true)}
@@ -482,6 +485,11 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                     >
                         Leave a Review
                     </button>
+                )}
+                {isNoShow && (
+                    <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                        The client did not attend this booking, and it was not cancelled. This booking has been marked as a no-show.
+                    </p>
                 )}
             </div>
 
@@ -499,7 +507,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 bookingId={booking._id}
                 action={requestCancel}
                 title="Request Cancellation"
-                warningNotice={refundWarningNotice}
+                warningNotice={hasAdvancePayment ? refundWarningNotice : undefined}
                 placeholder="Why do you want to cancel this booking?"
                 submitLabel="Confirm Cancellation"
                 submitClassName="bg-red-500"

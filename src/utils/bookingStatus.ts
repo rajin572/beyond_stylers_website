@@ -1,4 +1,4 @@
-import { BookingStatus } from "@/types";
+import type { BookingStatus, IBooking } from "@/types";
 
 // "My Bookings" tabs. "pending" and "pending_payment" are deliberately excluded —
 // the payment flow moves a booking through them instantly (immediate redirect to
@@ -38,3 +38,12 @@ export const BOOKING_STATUS_COLORS: Record<BookingStatus, string> = {
 
 export const isBookingStatus = (value?: string): value is BookingStatus =>
   !!value && BOOKING_STATUS_OPTIONS.some((o) => o.value === value);
+
+export const isBookingNoShow = (booking: Pick<IBooking, "bookingStatus" | "noShowStatusId">): boolean => {
+  if (booking.bookingStatus !== "completed") return false;
+
+  const noShowStatusId = booking.noShowStatusId;
+  return typeof noShowStatusId === "string"
+    ? noShowStatusId.trim().length > 0
+    : Boolean(noShowStatusId?._id?.trim() || noShowStatusId?.id?.trim());
+};
