@@ -19,28 +19,28 @@ const cardsData: ICardData[] = [
                 title: "Verified Specialists",
                 description: "Every stylist is vetted for quality, professionalism, and expertise.",
                 icon: <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                    <Image src={AllIcons?.icon1} alt="Icon" width={1000} height={1000} fetchPriority='high' priority={true} className='size-5' />
+                    <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} className='size-5' />
                 </GradientCard>,
             },
             {
                 title: "Community First",
                 description: "Built to celebrate the artistry of hair styling and connect talent with clients.",
                 icon: <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                    <Image src={AllIcons?.icon1} alt="Icon" width={1000} height={1000} fetchPriority='high' priority={true} className='size-5' />
+                    <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} className='size-5' />
                 </GradientCard>,
             },
             {
                 title: "Transparent Pricing",
                 description: "No hidden fees or surprises. See exactly what you'll pay before you book.",
                 icon: <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                    <Image src={AllIcons?.icon1} alt="Icon" width={1000} height={1000} fetchPriority='high' priority={true} className='size-5' />
+                    <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} className='size-5' />
                 </GradientCard>,
             },
             {
                 title: "Seamless Booking",
                 description: "Book in seconds with real-time availability and instant confirmation.",
                 icon: <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                    <Image src={AllIcons?.icon1} alt="Icon" width={1000} height={1000} fetchPriority='high' priority={true} className='size-5' />
+                    <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} className='size-5' />
                 </GradientCard>,
             },
         ],

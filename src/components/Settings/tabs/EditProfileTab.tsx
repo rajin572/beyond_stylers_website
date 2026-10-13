@@ -86,8 +86,6 @@ const EditProfileTab = () => {
                         <Image
                             width={1000}
                             height={1000}
-                            fetchPriority='high'
-                            priority={true}
                             className="h-30 w-30 rounded-full border-2 border-secondary-color object-cover"
                             src={imageUrl}
                             alt="Profile"

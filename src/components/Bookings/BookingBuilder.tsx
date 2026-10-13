@@ -6,7 +6,7 @@ import dayjs, { Dayjs } from "dayjs";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { LuClock } from "react-icons/lu";
-import GradientCard from "../shared/GradientCard";
+import GradientCard, { MOBILE_SOFT_EDGE } from "../shared/GradientCard";
 import Container from "../ui/Container";
 import BackToPreviousPage from "../ui/BackToPreviousPage";
 import BookingDateTimePicker from "./BookingDateTimePicker";
@@ -217,7 +217,6 @@ const BookingBuilder = ({
                     router.push("/bookings/my-booking");
                 }
             } else {
-                console.log(res)
                 toast.error(res?.message ?? "Could not create booking. Please try again.");
             }
         } finally {
@@ -232,7 +231,7 @@ const BookingBuilder = ({
                 to="#D1B3FF50"
                 type="linear"
                 angle={105}
-                bgClassName="absolute inset-0 w-full h-full rounded-none blur-[200px] z-0"
+                bgClassName={`absolute inset-0 w-full h-full rounded-none md:blur-[200px] ${MOBILE_SOFT_EDGE} z-0`}
             />
             <Container className="relative z-10">
                 <div className="mb-5">
@@ -252,7 +251,7 @@ const BookingBuilder = ({
                     />
 
                     {/* Right: overview */}
-                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-5">
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 flex flex-col gap-5">
                         <h2 className="text-lg font-bold text-base-color">Booking Overview</h2>
 
                         <BookingSpecialistCard

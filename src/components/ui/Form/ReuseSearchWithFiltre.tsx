@@ -190,7 +190,7 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
                     {isFilter && (
                         <div
                             style={{
-                                maxHeight: filter ? "500px" : "0px",
+                                maxHeight: filter ? "min(500px, 70svh)" : "0px",
                                 transition: "max-height 0.5s ease",
                             }}
                             className="absolute top-full left-0 right-0 z-50 bg-white rounded-xl shadow-lg mt-2 overflow-y-auto overflow-x-hidden"

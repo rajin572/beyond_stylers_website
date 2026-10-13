@@ -66,10 +66,10 @@ const WhyChooseUs = () => {
                     {features.map((feature) => (
                         <div
                             key={feature.id}
-                            className="bg-white/70 backdrop-blur-sm border border-white rounded-2xl p-6 flex flex-col gap-4"
+                            className="bg-white/70 md:backdrop-blur-sm border border-white rounded-2xl p-5 sm:p-6 flex flex-col gap-4"
                         >
                             <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                                <Image src={AllIcons?.icon1} alt="Icon" width={40} height={40} loading="lazy" className='size-5' />
+                                <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} loading="lazy" className='size-5' />
                             </GradientCard>
                             <div>
                                 <h3 className="text-base-color font-bold text-lg sm:text-xl lg:text-2xl font-cagliari mb-1.5">

@@ -21,12 +21,12 @@ const LegalPageContent = ({ description, html, type }: Props) => {
             <div className="relative pt-6 py-25 lg:py-35 overflow-hidden">
                 {/* Background blobs */}
                 <GradientCard
-                    bgClassName="absolute -left-20 top-0 w-[500px] h-[500px] rounded-full z-0 blur-[160px] opacity-40"
+                    bgClassName="absolute -left-20 top-0 w-[260px] h-[260px] md:w-[500px] md:h-[500px] rounded-full z-0 blur-[60px] md:blur-[160px] opacity-40"
                     from="#99FDFF"
                     to="#D1B3FF"
                 />
                 <GradientCard
-                    bgClassName="absolute -right-20 bottom-0 w-[400px] h-[400px] rounded-full z-0 blur-[160px] opacity-30"
+                    bgClassName="absolute -right-20 bottom-0 w-[220px] h-[220px] md:w-[400px] md:h-[400px] rounded-full z-0 blur-[60px] md:blur-[160px] opacity-30"
                     from="#D1B3FF"
                     to="#99FDFF"
                 />
@@ -58,7 +58,7 @@ const LegalPageContent = ({ description, html, type }: Props) => {
                             <div className="bg-white">
                                 {/* Inner header */}
                                 <div
-                                    className="px-8 sm:px-12 lg:px-16 py-5 border-b border-gray-100 flex items-center gap-3"
+                                    className="px-5 sm:px-12 lg:px-16 py-5 border-b border-gray-100 flex items-center gap-3"
                                     style={{ background: "linear-gradient(135deg, #f8f9ff, #fdf6ff)" }}
                                 >
                                     <div
@@ -71,7 +71,7 @@ const LegalPageContent = ({ description, html, type }: Props) => {
                                 </div>
 
                                 {/* Content body */}
-                                <div className="px-8 sm:px-12 lg:px-16 py-10 lg:py-14">
+                                <div className="px-5 sm:px-12 lg:px-16 py-10 lg:py-14">
                                     <div
                                         className="pl-5 border-l-2 border-secondary-color/30 mb-8 text-sm text-gray-500 leading-relaxed italic"
                                     >
@@ -82,7 +82,7 @@ const LegalPageContent = ({ description, html, type }: Props) => {
                                 </div>
 
                                 {/* Card footer */}
-                                <div className="px-8 sm:px-12 lg:px-16 py-6 bg-gray-50/60 border-t border-gray-100 flex items-center justify-between gap-4 flex-wrap">
+                                <div className="px-5 sm:px-12 lg:px-16 py-6 bg-gray-50/60 border-t border-gray-100 flex items-center justify-between gap-4 flex-wrap">
                                     <p className="text-xs text-gray-400">
                                         © {new Date().getFullYear()} Beyond Styles. All rights reserved.
                                     </p>

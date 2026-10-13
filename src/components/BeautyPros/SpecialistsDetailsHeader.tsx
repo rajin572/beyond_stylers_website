@@ -26,8 +26,8 @@ const SpecialistsDetailsHeader = ({ stylist }: { stylist: IStylist | null }) => 
                     alt={stylist?.businessName || "specialist"}
                     width={1000}
                     height={1000}
-                    fetchPriority="high"
-                    priority={true}
+                    priority
+                    sizes="100vw"
                     className="object-cover absolute w-full h-[60vh]"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
@@ -47,8 +47,7 @@ const SpecialistsDetailsHeader = ({ stylist }: { stylist: IStylist | null }) => 
                     alt={stylist?.businessName || "specialist"}
                     width={1000}
                     height={1000}
-                    fetchPriority="high"
-                    priority={true}
+                    sizes="160px"
                     className="object-cover h-40 w-40 rounded-full -translate-y-1/2 -mb-20 border border-secondary-color"
                 />
                 <h1 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold mt-3">

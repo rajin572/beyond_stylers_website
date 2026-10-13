@@ -21,8 +21,8 @@ const ServiceRow = ({
     service: IService;
     onBook: (s: IService) => void;
 }) => (
-    <div className="flex items-center justify-between px-5 py-4 bg-[#F5F5F5] rounded-lg">
-        <div className="flex flex-col gap-1">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-4 bg-[#F5F5F5] rounded-lg">
+        <div className="flex flex-col gap-1 min-w-0">
             <p className="font-semibold text-base-color text-sm sm:text-base">{service.serviceName}</p>
             <div className="flex items-center gap-1 text-gray-500">
                 <LuClock size={14} />

@@ -33,8 +33,6 @@ const GalleryCard = ({
         <Image
           width={1000}
           height={1000}
-          fetchPriority='high'
-          priority={true}
           src={arrayOfImages ? serverUrl + gallery : serverUrl + gallery?.image}
           alt={gallery?.name ? gallery?.name : gallery?.name || "gallery Image"}
           className="w-full h-full object-cover rounded-lg"

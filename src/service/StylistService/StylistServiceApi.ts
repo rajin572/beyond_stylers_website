@@ -94,7 +94,7 @@ export const getStylistReviews = async (stylistId: string, sort?: string) => {
 
 export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") => {
   try {
-    const res = await fetchWithAuth(`/legal?type=${type}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/legal?type=${type}`, { next: { revalidate: 300 } });
     return await res.json();
   } catch {
     return null;
@@ -105,7 +105,7 @@ export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") 
 
 export const getTopRatedStylists = async () => {
   try {
-    const res = await fetchWithAuth(`/profile/top-rated-stylist`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/profile/top-rated-stylist`, { next: { revalidate: 300 } });
     return await res.json();
   } catch {
     return null;
@@ -131,7 +131,7 @@ export const getCategories = async (page = 1, searchTerm?: string, limit?: numbe
     params.set("page", String(page));
     if (limit) params.set("limit", String(limit));
     if (searchTerm) params.set("searchTerm", searchTerm);
-    const res = await fetchWithAuth(`/categories?${params.toString()}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/categories?${params.toString()}`, { next: { revalidate: 300 } });
     return await res.json();
   } catch {
     return null;

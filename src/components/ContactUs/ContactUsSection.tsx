@@ -82,8 +82,6 @@ const ContactUsSection = () => {
                     alt="Contact"
                     width={1000}
                     height={1000}
-                    fetchPriority="high"
-                    priority={true}
                     className="object-cover aspect-square rounded-xl"
                 />
 

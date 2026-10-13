@@ -41,11 +41,10 @@ const OurStory = () => {
                 <Image
                     src={AllImages.aboutUs2}
                     alt="Hair specialist"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     className="aspect-16/12 object-cover object-top rounded-3xl"
                     width={1000}
                     height={1000}
-                    fetchPriority='high'
-                    priority={true}
                 />
             </div>
 
@@ -55,11 +54,10 @@ const OurStory = () => {
                 <Image
                     src={AllImages.aboutUs1}
                     alt="Hair specialist"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     className="aspect-16/12 object-cover object-top rounded-3xl"
                     width={1000}
                     height={1000}
-                    fetchPriority='high'
-                    priority={true}
                 />
 
                 <p className="text-gray-500 text-sm sm:text-base leading-relaxed">

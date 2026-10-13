@@ -62,8 +62,6 @@ const ConversationChatListCard = ({
             width={100}
             height={100}
             alt="Profile"
-            priority={true}
-            fetchPriority="high"
           />
           <div className="w-full mt-1 min-w-0">
             <div className="flex items-center gap-1 text-xl">

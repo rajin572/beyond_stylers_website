@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["http://localhost:3000", "http://10.10.28.44:3000"],
+  // Hostnames only — no scheme or port. Entries like "http://10.10.28.44:3000" never
+  // match, so the dev server returns 403 for JS/HMR requests made from that address
+  // (e.g. opening the site from a phone on the LAN) and the page renders without JS.
+  allowedDevOrigins: ["localhost", "10.10.28.44", "10.10.*.*", "192.168.*.*"],
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },

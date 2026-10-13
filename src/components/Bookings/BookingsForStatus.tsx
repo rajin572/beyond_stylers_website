@@ -15,7 +15,6 @@ const BookingsForStatus = async ({ status, page }: Props) => {
     const res = await getMyBookings(status, page);
     const bookings: IBooking[] = res?.data?.data ?? [];
     const meta: IMeta | null = res?.data?.meta ?? null;
-    console.log("Booking", bookings)
     return <BookingsList bookings={bookings} meta={meta} />;
 };
 

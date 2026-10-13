@@ -60,7 +60,7 @@ export default function TestimonialCarousel() {
 
     return (
         // <GradientCard from="#99FDFF44" to="#D1B3FF44">
-        <section className="relative py-16 lg:py-20">
+        <section className="relative overflow-x-clip py-16 lg:py-20">
             <Container className="relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20 items-center">
 
@@ -110,7 +110,7 @@ export default function TestimonialCarousel() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: direction * -60 }}
                                 transition={{ duration: 0.35, ease: "easeInOut" }}
-                                className=" backdrop-blur-sm rounded-2xl p-5"
+                                className="rounded-2xl p-5"
                             >
                                 {/* Quote mark */}
                                 <span className="text-secondary-color text-6xl font-cagliari leading-none select-none">
@@ -168,7 +168,7 @@ export default function TestimonialCarousel() {
 
                 </div>
             </Container>
-            <GradientCard bgClassName="absolute left-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[400px] h-[150px] rounded-full z-0 blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
+            <GradientCard bgClassName="absolute left-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[280px] md:min-w-[400px] h-[150px] rounded-full z-0 blur-[60px] md:blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
         </section>
         // </GradientCard>
     );

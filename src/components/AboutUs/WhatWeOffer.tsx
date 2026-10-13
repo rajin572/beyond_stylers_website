@@ -18,17 +18,18 @@ const WhatWeOffer = ({ categories }: Props) => {
                 highlight="More Beautiful"
             />
 
-            <div className="grid grid-cols-3 gap-3 mt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
                 {categories?.map((cat) => (
                     <Link
                         key={cat?._id}
                         href={`/explore/${cat?._id}`}
-                        className="relative rounded-2xl overflow-hidden aspect-3/4 cursor-pointer group"
+                        className="relative rounded-2xl overflow-hidden aspect-4/3 sm:aspect-3/4 cursor-pointer group"
                     >
                         <Image
                             src={`${getServerUrl()}${cat?.categoryImage}`}
                             alt={cat?.categoryName ?? ""}
                             width={1000}
+                            sizes="(min-width: 640px) 33vw, 100vw"
                             height={1000}
                             loading="lazy"
                             className="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500"

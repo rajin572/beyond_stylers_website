@@ -29,7 +29,6 @@ const BookingPurchasePage = async ({
         getStylistBusinessInfo(stylistId),
         getMyAddresses(),
     ]);
-    console.log(businessRes)
     const services: IService[] = servicesRes?.data?.services ?? [];
     const selectedService = services.find((s) => s._id === serviceId);
     if (!selectedService) notFound();
@@ -39,7 +38,6 @@ const BookingPurchasePage = async ({
     const businessDetails: IBusinessDetails | null = businessRes?.data?.businessDetails ?? null;
     const availability: IStylistAvailability | null = businessRes?.data?.availability?.[0] ?? null;
     const activeBooking: IActiveBooking[] = businessRes?.data?.activeBooking ?? [];
-    console.log(availability)
     const addresses: IAddress[] = Array.isArray(addressRes?.data)
         ? addressRes.data
         : (addressRes?.data?.addresses ?? []);

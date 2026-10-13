@@ -49,7 +49,7 @@ const Loading = () => {
 } 
       `}</style>
 
-      <div className="isolate aspect-video h-screen bg-primary-color/40 backdrop-blur w-full flex justify-center items-center">
+      <div className="isolate min-h-svh bg-primary-color/40 w-full flex justify-center items-center">
         <span className="loader"></span>
       </div>
     </>

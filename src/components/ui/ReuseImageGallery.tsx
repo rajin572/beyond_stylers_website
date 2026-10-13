@@ -52,8 +52,7 @@ export const GalleryCardInfo = ({
             alt={name}
             width={1000}
             height={1000}
-            fetchPriority='high'
-            priority={true}
+            sizes="32px"
             className="object-cover w-8 h-8 rounded-full  border border-white shrink-0"
         />
         <div>
@@ -90,8 +89,7 @@ const PreviewModal = ({
                 alt={alt}
                 width={1000}
                 height={1000}
-                fetchPriority='high'
-                priority={true}
+                sizes="(min-width: 768px) 768px, 100vw"
                 className="w-full h-auto max-h-[85vh] object-contain rounded-xl"
             />
         </div>
@@ -108,8 +106,7 @@ const CardItem = ({ item }: { item: CardGalleryItem }) => {
                 alt={item.alt || ''}
                 width={1000}
                 height={1000}
-                fetchPriority='high'
-                priority={true}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
             />
             {item.bottomContent && (
@@ -152,9 +149,8 @@ const PreviewItem = ({
             alt={item.alt || ''}
             width={1000}
             height={1000}
-            fetchPriority='high'
-            priority={true}
-            className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
             <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium bg-black/40 px-3 py-1 rounded-full">

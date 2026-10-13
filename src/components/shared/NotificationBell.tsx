@@ -67,7 +67,7 @@ const NotificationBell = () => {
 
   const dropdown = (
     <div
-      className="flex flex-col w-80 bg-white rounded-lg overflow-hidden"
+      className="flex flex-col w-[min(20rem,calc(100vw-1.5rem))] bg-white rounded-lg overflow-hidden"
       style={{ boxShadow: "0px 0px 5px rgba(0, 0, 0, 0.25)" }}
     >
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
@@ -133,7 +133,8 @@ const NotificationBell = () => {
   return (
     <Dropdown
       dropdownRender={() => dropdown}
-      trigger={["hover"]}
+      // touch screens have no hover — allow tap to open as well
+      trigger={["click", "hover"]}
       onOpenChange={handleOpenChange}
       placement="bottomRight"
       className="cursor-pointer"

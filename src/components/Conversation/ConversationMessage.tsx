@@ -86,7 +86,6 @@ const ConversationMessage = ({
           cache: "no-store",
         });
         const data = await res.json();
-        console.log(data)
         if (cancelled) return;
         setMessages(data?.data?.messages || []);
         setCursor(data?.data?.nextCursor ?? null);
@@ -123,7 +122,6 @@ const ConversationMessage = ({
         { cache: "no-store" }
       );
       const data = await res.json();
-      console.log("After cursor send => ", data)
       const older: IMessage[] = data?.data?.messages || [];
       const next: string | null = data?.data?.nextCursor ?? null;
 
@@ -222,8 +220,6 @@ const ConversationMessage = ({
                 <Image
                   width={2000}
                   height={2000}
-                  priority={true}
-                  fetchPriority="high"
                   className="h-12 w-12 object-cover rounded-full"
                   src={
                     participant?.profileImage

@@ -632,8 +632,6 @@ const MessagePage = () => {
                             src={AllImages.dummyProfile}
                             width={1000}
                             height={1000}
-                            fetchPriority='high'
-                            priority={true}
                             alt="Profile"
                           />
                           <div>
@@ -668,8 +666,6 @@ const MessagePage = () => {
                         alt="Profile"
                         width={1000}
                         height={1000}
-                        fetchPriority='high'
-                        priority={true}
                       />
                       <div>
                         <p className="font-bold text-base sm:text-lg lg:text-xl">

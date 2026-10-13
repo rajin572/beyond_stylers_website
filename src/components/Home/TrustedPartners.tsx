@@ -13,7 +13,7 @@ interface Props {
 
 const TrustedPartners = ({ stylists }: Props) => {
     return (
-        <section className="relative py-16 lg:py-20">
+        <section className="relative overflow-x-clip py-16 lg:py-20">
             <Container className="relative z-10">
                 <SectionHeader
                     subTitle="TRUSTED PARTNERS"
@@ -39,8 +39,8 @@ const TrustedPartners = ({ stylists }: Props) => {
                     ))}
                 </div>
             </Container>
-            <GradientCard bgClassName="absolute left-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[400px] h-[150px] rounded-full z-0 blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
-            <GradientCard bgClassName="absolute right-0 top-[70%] -translate-y-1/2 w-[50%] min-w-[400px] h-[150px] rounded-full z-0 blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
+            <GradientCard bgClassName="absolute left-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[280px] md:min-w-[400px] h-[150px] rounded-full z-0 blur-[60px] md:blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
+            <GradientCard bgClassName="absolute right-0 top-[70%] -translate-y-1/2 w-[50%] min-w-[280px] md:min-w-[400px] h-[150px] rounded-full z-0 blur-[60px] md:blur-[200px] border" from="#99FDFF" to="#D1B3FF" />
         </section>
     );
 };

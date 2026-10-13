@@ -24,7 +24,7 @@ const BookingDateTimePicker = ({
     totalDuration,
     disabledDate,
 }: Props) => (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
         <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-base-color flex items-center gap-1.5">
                 Pick a Date &amp; Time

@@ -19,8 +19,6 @@ const BookingSpecialistCard = ({ image, name, address }: Props) => (
             width={52}
             height={52}
             className="w-13 h-13 rounded-full object-cover object-top shrink-0"
-            priority
-            fetchPriority="high"
         />
         <div>
             <p className="font-semibold text-base-color">{name}</p>

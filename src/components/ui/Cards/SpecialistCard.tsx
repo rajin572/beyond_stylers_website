@@ -26,6 +26,7 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
                         width={1000}
                         height={1000}
                         loading="lazy"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         className="object-cover rounded-xl aspect-video w-full h-auto"
                     />
                     <div className="absolute top-3 left-3 flex items-center gap-2">
@@ -52,6 +53,7 @@ const SpecialistCard = ({ specialist }: { specialist: IStylist }) => {
                         width={1000}
                         height={1000}
                         loading="lazy"
+                        sizes="56px"
                         className="object-cover w-14 h-14 rounded-full -mt-7 mb-2 border-2 border-white shadow"
                     />
                     {specialist.promoData && (

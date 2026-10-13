@@ -50,8 +50,6 @@ const ImagePreviewer = ({
             alt="Image"
             width={1000}
             height={1000}
-            fetchPriority='high'
-            priority={true}
             className={`cursor-pointer h-32 object-cover object-top rounded-md border border-[#F9DD40] ${msg?.sender?._id === userData?.userId ||
               msg?.sender?.toString() === userData?.userId
               ? "order-last"

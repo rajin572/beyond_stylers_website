@@ -3,7 +3,6 @@ import { AllImages } from "../../../public/assets/AllImages";
 import Container from "../ui/Container";
 import Link from "next/link";
 import { PiInstagramLogo, PiFacebookLogo, PiTiktokLogo } from "react-icons/pi";
-import * as motion from "motion/react-client";
 import { siteConfig } from "@/config/site";
 
 const socialIcons: Record<string, React.ReactNode> = {
@@ -11,6 +10,16 @@ const socialIcons: Record<string, React.ReactNode> = {
   instagram: <PiInstagramLogo className="text-2xl text-secondary-color" />,
   tiktok: <PiTiktokLogo className="text-2xl text-secondary-color" />,
 };
+
+const ringGradient =
+  "bg-[radial-gradient(ellipse_75.78%_61.75%_at_50.00%_-0.00%,rgba(173,135,254,0.12)_0%,rgba(173,135,254,0.08)_18%,rgba(173,135,254,0)_72%)]";
+
+// Pulse is CSS-only (see `.footer-ring` in globals.css) and disabled on phones.
+const rings = [
+  { size: "w-[260%] sm:w-[150%] md:w-[120%] xl:w-[90%]", scale: 1.02, delay: "0s" },
+  { size: "w-[230%] sm:w-[130%] md:w-[100%] xl:w-[75%]", scale: 1.04, delay: "1s" },
+  { size: "w-[200%] sm:w-[110%] md:w-[80%] xl:w-[60%]", scale: 1.06, delay: "2s" },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -82,24 +91,13 @@ export default function Footer() {
         className="flex items-center justify-center absolute w-full pointer-events-none"
         style={{ bottom: "calc(-25vw)" }}
       >
-        <motion.div
-          className="w-[260%] sm:w-[150%] md:w-[120%] xl:w-[90%] mx-auto aspect-square rounded-full absolute left-1/2 -translate-x-1/2
-            bg-[radial-gradient(ellipse_75.78%_61.75%_at_50.00%_-0.00%,_rgba(173,_135,_254,_0.12)_0%,_rgba(173,_135,_254,_0.08)_18%,_rgba(173,_135,_254,_0)_72%)]"
-          animate={{ scale: [1, 1.02, 1], opacity: [0.8, 1, 0.8] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0 }}
-        />
-        <motion.div
-          className="w-[230%] sm:w-[130%] md:w-[100%] xl:w-[75%] mx-auto aspect-square rounded-full absolute left-1/2 -translate-x-1/2
-            bg-[radial-gradient(ellipse_75.78%_61.75%_at_50.00%_-0.00%,_rgba(173,_135,_254,_0.12)_0%,_rgba(173,_135,_254,_0.08)_18%,_rgba(173,_135,_254,_0)_72%)]"
-          animate={{ scale: [1, 1.04, 1], opacity: [0.8, 1, 0.8] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-        <motion.div
-          className="w-[200%] sm:w-[110%] md:w-[80%] xl:w-[60%] mx-auto aspect-square rounded-full absolute left-1/2 -translate-x-1/2
-            bg-[radial-gradient(ellipse_75.78%_61.75%_at_50.00%_-0.00%,_rgba(173,_135,_254,_0.12)_0%,_rgba(173,_135,_254,_0.08)_18%,_rgba(173,_135,_254,_0)_72%)]"
-          animate={{ scale: [1, 1.06, 1], opacity: [0.8, 1, 0.8] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
+        {rings.map((ring) => (
+          <div
+            key={ring.size}
+            className={`footer-ring ${ring.size} mx-auto aspect-square rounded-full absolute left-1/2 -translate-x-1/2 ${ringGradient}`}
+            style={{ ["--ring-scale" as string]: ring.scale, animationDelay: ring.delay }}
+          />
+        ))}
       </div>
     </footer>
   );

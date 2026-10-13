@@ -125,8 +125,6 @@ const ParallaxMarquee = ({
                             alt="partner logo"
                             width={1000}
                             height={1000}
-                            fetchPriority='high'
-                            priority={true}
                             className="object-contain w-full h-full"
                             draggable={false}
                         />

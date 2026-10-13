@@ -135,7 +135,6 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
 }) => {
 
 
-    console.log(content)
 
     const editorRef = useRef<HTMLDivElement>(null);
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);

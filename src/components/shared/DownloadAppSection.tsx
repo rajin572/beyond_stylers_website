@@ -51,8 +51,6 @@ const DownloadAppSection = () => {
             <Image
               src={AllImages.appScreen}
               alt="play_store"
-              fetchPriority='high'
-              priority={true}
               className=""
             />
           </motion.div>

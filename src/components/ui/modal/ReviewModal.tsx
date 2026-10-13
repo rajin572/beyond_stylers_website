@@ -35,7 +35,6 @@ const ReviewModal = ({ open, onClose, bookingId, onSuccess }: Props) => {
             }
         );
         setSubmitting(false);
-        console.log(res)
         if (res?.success) {
             setRating(0);
             setComment("");

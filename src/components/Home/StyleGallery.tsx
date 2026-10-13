@@ -34,7 +34,7 @@ const StyleGallery = ({ items }: Props) => {
                     ))}
                 </div>
             </Container>
-            <GradientCard bgClassName="absolute right-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[400px] h-[150px] rounded-full z-0 blur-[200px] border" from="#D1B3FF" to="#D1B3FF" />
+            <GradientCard bgClassName="absolute right-0 top-[30%] -translate-y-1/2 w-[50%] min-w-[280px] md:min-w-[400px] h-[150px] rounded-full z-0 blur-[60px] md:blur-[200px] border" from="#D1B3FF" to="#D1B3FF" />
         </section>
     );
 };

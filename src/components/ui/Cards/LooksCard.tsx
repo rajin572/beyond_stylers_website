@@ -14,6 +14,7 @@ const LooksCard = ({ look }: { look: ICategory }) => {
                 src={`${getServerUrl()}${look?.categoryImage}`}
                 alt={look?.categoryName ?? ""}
                 fill
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                 loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />

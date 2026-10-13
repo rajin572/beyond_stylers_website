@@ -99,8 +99,7 @@ const HowItWorksSection = () => {
                                     alt={step.title}
                                     width={1000}
                                     height={1000}
-                                    fetchPriority='high'
-                                    priority={true}
+                                    sizes="(min-width: 768px) 50vw, 100vw"
                                     className="object-cover w-full aspect-video object-top rounded-2xl "
                                 />
                             </div>
@@ -126,7 +125,7 @@ const HowItWorksSection = () => {
                                 className="bg-white shadow-[0px_1px_3px_1px_rgba(0,0,0,0.2)]  rounded-2xl p-6 flex flex-col gap-4"
                             >
                                 <GradientCard from="#99FDFF77" to="#D1B3FF77" withContainer={false} bgClassName='blur-none' className='p-3 w-fit flex justify-center items-center'>
-                                    <Image src={AllIcons?.icon1} alt="Icon" width={1000} height={1000} fetchPriority='high' priority={true} className='size-5' />
+                                    <Image src={AllIcons?.icon1} alt="Icon" width={20} height={20} className='size-5' />
                                 </GradientCard>
                                 <div>
                                     <h3 className="text-base-color font-bold text-lg sm:text-xl lg:text-2xl font-cagliari mb-1.5">

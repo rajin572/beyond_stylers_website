@@ -26,7 +26,7 @@ const ConversationPage = ({
 
   return (
     <div className="">
-      <div className="flex h-[93vh] relative overflow-hidden">
+      <div className="flex h-[calc(100svh-4.5rem)] lg:h-[93vh] relative overflow-hidden">
         <ConversationChatList
           conversation={conversation}
           onlineUsers={onlineUsers}

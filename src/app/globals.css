@@ -33,6 +33,55 @@ body {
   font-family: var(--font-graphik-sans), sans-serif;
   scroll-behavior: smooth;
   background-color: #ffffff !important;
+  /* Stop iOS from inflating text on rotate, and never allow sideways page scroll
+     (decorative blobs / wide children must not create a horizontal scrollbar). */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS Safari zooms the whole page when a focused field is < 16px — which shifts
+   the layout and never zooms back. Keep every form control at 16px on phones. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea,
+  .ant-input,
+  .ant-input-affix-wrapper input,
+  .ant-select-selection-search-input,
+  .ant-select-selection-item,
+  .ant-picker-input > input {
+    font-size: 16px !important;
+  }
+}
+
+/* Footer ambient rings — CSS-only so they cost no JS, and switched off on phones
+   (three screen-wide animated gradient layers are the heaviest thing in the footer). */
+@keyframes footer-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(var(--ring-scale, 1.04));
+    opacity: 1;
+  }
+}
+
+.footer-ring {
+  opacity: 0.9;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .footer-ring {
+    animation: footer-ring-pulse 6s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 }
 
 ::-webkit-scrollbar {

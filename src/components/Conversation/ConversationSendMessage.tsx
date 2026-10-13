@@ -119,8 +119,6 @@ const ConversationSendMessage = ({
                     <Image
                       width={100}
                       height={100}
-                      priority
-                      fetchPriority="high"
                       src={
                         serverUrl + fileUrl
                           ? serverUrl + fileUrl

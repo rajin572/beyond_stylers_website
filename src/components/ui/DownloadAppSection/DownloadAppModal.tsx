@@ -28,8 +28,6 @@ const DownloadAppModal = () => {
             alt="apple_store"
             width={1000}
             height={1000}
-            fetchPriority='high'
-            priority={true}
             sizes="100vw"
             className="size-6 sm:size-7 lg:size-8"
           />
@@ -51,8 +49,6 @@ const DownloadAppModal = () => {
             alt="play_store"
             width={1000}
             height={1000}
-            fetchPriority='high'
-            priority={true}
             sizes="100vw"
             className="size-6 sm:size-7 lg:size-8"
           />

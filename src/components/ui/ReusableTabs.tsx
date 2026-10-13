@@ -103,6 +103,17 @@ const ReusableTabs = <T extends string>({
 
     measureActiveTab();
 
+    // On narrow screens the tab row scrolls sideways — bring the active tab into view.
+    // (Once per tab change, not inside measureActiveTab, which also runs on scroll.)
+    const row = tabRowRef.current;
+    const activeEl = document.querySelector<HTMLElement>(`[tab-value="${activeTab}"]`);
+    if (row && activeEl && row.scrollWidth > row.clientWidth) {
+      const rowBounds = row.getBoundingClientRect();
+      const tabBounds = activeEl.getBoundingClientRect();
+      const center = tabBounds.left - rowBounds.left + row.scrollLeft + tabBounds.width / 2;
+      row.scrollTo({ left: center - rowBounds.width / 2, behavior: "smooth" });
+    }
+
     // Local web fonts (Graphik/Cagliari) can swap in after this first paint —
     // re-measure once they're actually loaded so the tight text width is accurate.
     document.fonts?.ready?.then(measureActiveTab);
@@ -206,7 +217,7 @@ const ReusableTabs = <T extends string>({
               width: `${indicatorStyle.width}px`,
             }}
             onUpdate={handleIndicatorUpdate}
-            transition={{ duration: 1, ease: "easeInOut" }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
             initial={false}
           />
         </div>

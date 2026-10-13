@@ -39,7 +39,7 @@ const HomeMissionSection = () => {
   return (
 
     <section className="relative overflow-hidden py-16 lg:py-20">
-      <GradientCard bgClassName="absolute top-[40%] -translate-y-1/2  left-1/2 -translate-x-1/2 w-[50%] min-w-[400px] h-[150px] blur-[200px] rounded-full z-0" from="#99FDFF" to="#D1B3FF" />
+      <GradientCard bgClassName="absolute top-[40%] -translate-y-1/2  left-1/2 -translate-x-1/2 w-[50%] min-w-[280px] md:min-w-[400px] h-[150px] blur-[60px] md:blur-[200px] rounded-full z-0" from="#99FDFF" to="#D1B3FF" />
       <Container>
         <div className="relative z-10">
           {cardsData.map((cardData) => (

@@ -44,7 +44,6 @@ interface LooksDetailsModalProps {
 }
 
 const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetailsModalProps) => {
-    console.log(record)
     const [comments, setComments] = useState<IPortfolioComment[]>([]);
     const [likesCount, setLikesCount] = useState(0);
     const [isLiked, setIsLiked] = useState(false);
@@ -174,8 +173,6 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                             alt={record.name}
                             width={1000}
                             height={1000}
-                            fetchPriority="high"
-                            priority={true}
                             className="w-full h-auto max-h-[70vh] object-contain rounded-lg"
                         />
                     </div>
@@ -210,8 +207,6 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                                 alt={record.name}
                                 width={1000}
                                 height={1000}
-                                fetchPriority="high"
-                                priority={true}
                                 className="object-cover w-12 h-12 rounded-full shrink-0"
                             />
                             <div>
@@ -258,8 +253,6 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                                                     width={100}
                                                     height={100}
                                                     className="object-cover w-8 h-8 rounded-full shrink-0 mt-0.5"
-                                                    priority
-                                                    fetchPriority="high"
                                                 />
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex items-start justify-between gap-2">
@@ -390,8 +383,6 @@ const LooksDetailsModal = ({ open, onClose, record, onLikeChange }: LooksDetails
                             alt={record.name}
                             width={1200}
                             height={1200}
-                            fetchPriority="high"
-                            priority={true}
                             className="w-full h-auto max-h-[90vh] object-contain rounded-xl"
                         />
                     </div>

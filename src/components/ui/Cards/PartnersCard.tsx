@@ -14,6 +14,7 @@ const PartnersCard = ({ partner }: { partner: any }) => {
                 src={partner.image}
                 alt={partner.name}
                 fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                 loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
             />

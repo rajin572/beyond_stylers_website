@@ -257,7 +257,7 @@ const Navbar = () => {
                   >
                     <Link
                       href={navItem.route}
-                      className="after-underline-after"
+                      className="after-underline-after block px-4 py-2"
                     >
                       {navItem.name}
                     </Link>
@@ -268,14 +268,14 @@ const Navbar = () => {
                     <Link
                       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                       href="/sign-in"
-                      className=" px-2 py-1 font-bold text-secondary-color rounded-full border-2 border-secondary-color"
+                      className=" px-4 py-1.5 font-bold text-secondary-color rounded-full border-2 border-secondary-color"
                     >
                       Sign In
                     </Link>
                     <Link
                       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                       href="/join"
-                      className=" px-2 py-1 rounded-full border-2 border-secondary-color bg-secondary-color text-primary-color"
+                      className=" px-4 py-1.5 rounded-full border-2 border-secondary-color bg-secondary-color text-primary-color"
                     >
                       Sign Up
                     </Link>
@@ -284,35 +284,9 @@ const Navbar = () => {
               </ul>
             </div>
           </nav>
+          {/* Desktop: Sign In / Sign Up (the signed-in cluster lives in the shared block below) */}
           <div className="lg:flex items-center gap-2 hidden">
-            {userData ? (
-              <div className="flex items-center gap-5">
-                <Link href="/conversation" aria-label="Messages">
-                  <TbMessageFilled className="text-2xl cursor-pointer" />
-                </Link>
-
-                <NotificationBell />
-
-                <Dropdown
-                  menu={{ items, selectedKeys: [activeMenuKey] }}
-                  trigger={["hover"]}
-                  // onOpenChange={(open: boolean) => {
-                  //   setOpen(open);
-                  // }}
-                  placement="bottomRight"
-                  className="cursor-pointer"
-                >
-                  <Image
-                    src={userData?.profileImage ? getServerUrl() + userData.profileImage : AllImages.dummyProfile}
-                    alt="profile_img"
-                    width={40}
-                    height={40}
-                    loading="lazy"
-                    className="xl:h-8.75 h-7.5 w-7.5 xl:w-8.75 rounded-full cursor-pointer border-2 border-[#2B4257]"
-                  />
-                </Dropdown>
-              </div>
-            ) : (
+            {!userData && (
               <div className="w-full flex items-center gap-1">
                 <Link
                   href="/sign-in"
@@ -333,17 +307,20 @@ const Navbar = () => {
             )}
           </div>
           {/* //*Icons */}
-          <div className="lg:hidden select-none flex items-center gap-5">
+          {/* Signed-in cluster (messages, bell, avatar) — rendered once for every screen size,
+              followed by the hamburger on phones/tablets. */}
+          <div className="select-none flex items-center gap-4 lg:gap-5">
             {userData && (
-              <div className="flex items-center gap-5">
-                <Link href="/conversation" aria-label="Messages">
+              <div className="flex items-center gap-4 lg:gap-5">
+                <Link href="/conversation" aria-label="Messages" className="p-1 -m-1">
                   <TbMessageFilled className="text-2xl cursor-pointer" />
                 </Link>
 
                 <NotificationBell />
                 <Dropdown
                   menu={{ items, selectedKeys: [activeMenuKey] }}
-                  trigger={["hover"]}
+                  // hover doesn't exist on touch screens; keep it for mouse users
+                  trigger={["click", "hover"]}
                   // onOpenChange={(open: boolean) => {
                   //   setOpen(open);
                   // }}
@@ -362,7 +339,7 @@ const Navbar = () => {
               </div>
             )}
             {mobileMenuOpen ? (
-              <div onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <button type="button" aria-label="Close menu" className="lg:hidden p-1 -m-1 cursor-pointer" onClick={() => setMobileMenuOpen(false)}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -377,9 +354,9 @@ const Navbar = () => {
                     d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
                   />
                 </svg>
-              </div>
+              </button>
             ) : (
-              <div onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <button type="button" aria-label="Open menu" className="lg:hidden p-1 -m-1 cursor-pointer" onClick={() => setMobileMenuOpen(true)}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -394,7 +371,7 @@ const Navbar = () => {
                     d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
                   />
                 </svg>
-              </div>
+              </button>
             )}
           </div>
         </header>

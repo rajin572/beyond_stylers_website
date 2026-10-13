@@ -28,7 +28,6 @@ const PortfolioCategoryPage = async ({
     const { id } = await params;
     const { page } = await searchParams;
     const res = await getPortfolioByCategory(id, Number(page) || 1);
-    console.log(res)
     const portfolios: IPortfolioCategoryItem[] = res?.data?.portfolios ?? [];
     const meta: IMeta | null = res?.data?.meta ?? null;
 

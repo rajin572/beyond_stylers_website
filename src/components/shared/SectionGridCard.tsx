@@ -125,8 +125,7 @@ const SectionGridCard = ({ id, cardData }: { id: number; cardData: ICardData }) 
               alt="about-us"
               width={1000}
               height={1000}
-              fetchPriority='high'
-              priority={true}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className={`rounded-2xl w-full aspect-square  object-cover sm:object-top lg:object-center ${cn(cardData.imageClassName || "")}`}
             />
           </div>

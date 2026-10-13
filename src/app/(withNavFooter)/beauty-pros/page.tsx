@@ -19,7 +19,6 @@ const page = async ({
     const params = await searchParams;
 
     const data = await getAllStylists(params);
-    console.log(data)
     const stylists: IStylist[] = data?.data || [];
     const meta: IMeta = data?.meta ?? { page: 1, limit: 1, total: 0, totalPage: 1 };
 

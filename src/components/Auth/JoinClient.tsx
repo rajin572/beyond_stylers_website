@@ -48,7 +48,6 @@ const JoinClient = () => {
                 toastSuccessMessage: "OTP sent To your email!",
             }
         );
-        console.log(res)
         if (res?.success) {
             Cookies.remove("bsw_forget_token");
             Cookies.remove("bsw_access_token");
