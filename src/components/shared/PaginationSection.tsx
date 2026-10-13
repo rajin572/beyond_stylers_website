@@ -1,7 +1,8 @@
 "use client";
 import { Pagination } from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React from "react";
+import React, { useTransition } from "react";
+import PendingBar from "./PendingBar";
 
 const PaginationSection = ({
   page,
@@ -16,6 +17,7 @@ const PaginationSection = ({
   const pathName = usePathname();
   const router = useRouter();
   const { replace } = router;
+  const [isPending, startTransition] = useTransition();
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
@@ -25,9 +27,13 @@ const PaginationSection = ({
       params.delete("page");
     }
 
-    replace(`${pathName}?${params.toString()}`, { scroll: false });
+    startTransition(() => {
+      replace(`${pathName}?${params.toString()}`, { scroll: false });
+    });
   };
   return (
+    <>
+    <PendingBar pending={isPending} label="Loading page…" />
     <Pagination
       showSizeChanger={false}
       onChange={(page) => handlePageChange(page)}
@@ -35,6 +41,7 @@ const PaginationSection = ({
       total={totalData}
       current={page}
     />
+    </>
   );
 };
 

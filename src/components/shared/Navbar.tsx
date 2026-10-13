@@ -40,6 +40,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [height, setHeight] = useState(0);
   const navbarRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -71,6 +72,30 @@ const Navbar = () => {
     } else {
       setHeight(0);
     }
+  }, [mobileMenuOpen]);
+
+  // Close the mobile menu when the user taps/clicks anywhere outside the navbar, or
+  // presses Escape. `pointerdown` is used (not `click`) because iOS Safari doesn't
+  // fire `click` on non-interactive elements such as page backgrounds.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const root = rootRef.current;
+      if (root && !root.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const handleLogOut = () => {
@@ -164,6 +189,7 @@ const Navbar = () => {
 
   return (
     <motion.div
+      ref={rootRef}
       variants={{
         visible: { y: 0 },
         hidden: { y: "-100%" },

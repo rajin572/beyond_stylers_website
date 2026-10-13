@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { ChangeEvent, useEffect } from "react";
+import React, { ChangeEvent, useEffect, useTransition } from "react";
+import PendingBar from "@/components/shared/PendingBar";
 import ReuseInput from "./ReuseInput";
 import { SearchOutlined } from "@ant-design/icons";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -26,6 +27,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const pathName = usePathname();
   const router = useRouter();
   const { replace } = router;
+  const [isPending, startTransition] = useTransition();
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     debounceSearch(e.target.value);
@@ -43,7 +45,9 @@ const SearchInput: React.FC<SearchInputProps> = ({
       params.delete("search");
     }
 
-    replace(`${pathName}?${params.toString()}`, { scroll: false });
+    startTransition(() => {
+      replace(`${pathName}?${params.toString()}`, { scroll: false });
+    });
   }, 200);
 
   function debounce<T extends (...args: any[]) => void>(
@@ -69,6 +73,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
   }, [searchParams, form]);
   return (
     <div className={cn("flex gap-4 items-center", className)}>
+      <PendingBar pending={isPending} label="Searching…" />
       <Form form={form} className={cn(formClassName)}>
         <ReuseInput
           name="search"

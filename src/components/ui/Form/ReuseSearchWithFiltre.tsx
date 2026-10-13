@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { ChangeEvent, useEffect } from "react";
+import React, { ChangeEvent, useEffect, useTransition } from "react";
+import PendingBar from "@/components/shared/PendingBar";
 import { FiSearch } from "react-icons/fi";
 import { IoFilter } from "react-icons/io5";
 import { MdMyLocation } from "react-icons/md";
@@ -59,6 +60,13 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
     const pathName = usePathname();
     const router = useRouter();
     const { replace } = router;
+    const [isPending, startTransition] = useTransition();
+    // All URL updates go through a transition so we can show a loading indicator
+    // while the server re-fetches the list.
+    const navigate = (url: string) =>
+        startTransition(() => {
+            replace(url, { scroll: false });
+        });
 
     const [filter, setFilter] = React.useState(false);
     // lat/long are only available after the user shares their device location
@@ -84,7 +92,7 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
             params.delete("search");
         }
         params.set("page", "1");
-        replace(`${pathName}?${params.toString()}`, { scroll: false });
+        navigate(`${pathName}?${params.toString()}`);
     }, 200);
 
     const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
@@ -149,7 +157,7 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
         else params.delete("specificDate");
 
         params.set("page", "1");
-        replace(`${pathName}?${params.toString()}`, { scroll: false });
+        navigate(`${pathName}?${params.toString()}`);
         setFilter(false);
     };
 
@@ -160,12 +168,13 @@ const ReuseSearchWithFiltre = ({ isFilter = false }: ReuseSearchWithFiltreProps)
         ["search", "lat", "long", "range", "workType", "treatments", "specificDate", "minimumRating", "page"].forEach(
             (key) => params.delete(key)
         );
-        replace(`${pathName}?${params.toString()}`, { scroll: false });
+        navigate(`${pathName}?${params.toString()}`);
         setFilter(false);
     };
 
     return (
         <div className="flex justify-end">
+            <PendingBar pending={isPending} label="Loading results…" />
             <div className="relative w-full sm:w-[420px]">
                 <ReusableForm form={form} handleFinish={handleFinish}>
                     <ReuseInput

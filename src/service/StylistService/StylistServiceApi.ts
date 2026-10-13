@@ -28,7 +28,7 @@ export const getAllStylists = async (searchParams: SearchParams = {}) => {
 
 export const getStylistDetails = async (userId: string) => {
   try {
-    const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { next: { revalidate: 60 } });
     return await res.json();
   } catch {
     return null;
@@ -39,7 +39,7 @@ export const getStylistDetails = async (userId: string) => {
 
 export const getStylistServices = async (stylistId: string, page = 1, limit = 10) => {
   try {
-    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { next: { revalidate: 60 } });
     return await res.json();
   } catch {
     return null;
@@ -72,7 +72,7 @@ export const getStylistBusinessInfo = async (stylistId: string) => {
 
 export const getRatingOverview = async (stylistId: string) => {
   try {
-    const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { next: { revalidate: 60 } });
     return await res.json();
   } catch {
     return null;
@@ -83,7 +83,7 @@ export const getRatingOverview = async (stylistId: string) => {
 export const getStylistReviews = async (stylistId: string, sort?: string) => {
   const query = sort ? `?sort=${sort}` : "";
   try {
-    const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { cache: "no-store" });
+    const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { next: { revalidate: 60 } });
     return await res.json();
   } catch {
     return null;

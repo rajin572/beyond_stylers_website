@@ -3,7 +3,9 @@
 import { FaStar } from "react-icons/fa";
 import { StarFilled } from "@ant-design/icons";
 import Image from "next/image";
+import { useTransition } from "react";
 import { Select } from "antd";
+import PendingBar from "../shared/PendingBar";
 import { usePathname, useRouter } from "next/navigation";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { AllImages } from "../../../public/assets/AllImages";
@@ -20,6 +22,7 @@ const STAR_KEYS = ["5", "4", "3", "2", "1"] as const;
 const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
     const router = useRouter();
     const pathname = usePathname();
+    const [isPending, startTransition] = useTransition();
 
     const totalReview = overview?.totalReviews ?? 0;
     const rating = overview ?? { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
@@ -30,11 +33,14 @@ const SpecialistReviews = ({ overview, reviews, sort }: Props) => {
             val === "oldest"
                 ? `${pathname}?tab=reviews&sort=oldest`
                 : `${pathname}?tab=reviews`;
-        router.replace(url, { scroll: false });
+        startTransition(() => {
+            router.replace(url, { scroll: false });
+        });
     };
 
     return (
         <div className="flex flex-col lg:flex-row gap-6 py-10">
+            <PendingBar pending={isPending} label="Sorting reviews…" />
             {/* Left — Summary */}
             <div className="lg:w-96 shrink-0 flex flex-col gap-4">
                 <div className="bg-secondary-color text-primary-color border border-gray-200 rounded-xl p-5 shadow-sm text-center">
