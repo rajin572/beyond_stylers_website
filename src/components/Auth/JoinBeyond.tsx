@@ -29,7 +29,7 @@ const JoinBeyond = () => {
 
     const handleContinue = () => {
         if (userType === 'pro') {
-            window.open('https://beyond-pro.netlify.app/join/pro', '_blank');
+            window.open('https://stylist.beyondstyles.co.uk/sign-in', '_blank');
         } else if (userType === 'client') {
             router.push('/join/client');
         }
