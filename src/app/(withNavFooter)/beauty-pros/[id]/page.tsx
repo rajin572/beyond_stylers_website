@@ -57,42 +57,51 @@ const page = async ({
 
     // Each tab's content is its own Suspense-wrapped async Server Component —
     // it streams in independently once its own fetch resolves.
+    //
+    // Only the ACTIVE tab's element is built: elements passed as props to a client
+    // component are rendered on the server even if the client never mounts them, so
+    // building all four fetched services (limit 5000), portfolio, business info and
+    // reviews on every tab switch.
     const tabs = [
         {
             label: "Services",
             value: "services" as TabValue,
-            content: (
-                <Suspense fallback={<TabContentLoader />}>
-                    <ServicesTabContent id={id} page={servicePage} />
-                </Suspense>
-            ),
+            content:
+                activeTab === "services" ? (
+                    <Suspense fallback={<TabContentLoader />}>
+                        <ServicesTabContent id={id} page={servicePage} />
+                    </Suspense>
+                ) : null,
         },
         {
             label: "Portfolio",
             value: "portfolio" as TabValue,
-            content: (
-                <Suspense fallback={<TabContentLoader />}>
-                    <PortfolioTabContent id={id} />
-                </Suspense>
-            ),
+            content:
+                activeTab === "portfolio" ? (
+                    <Suspense fallback={<TabContentLoader />}>
+                        <PortfolioTabContent id={id} />
+                    </Suspense>
+                ) : null,
         },
         {
             label: "Business info",
             value: "business-info" as TabValue,
-            content: (
-                <Suspense fallback={<TabContentLoader />}>
-                    <BusinessInfoTabContent id={id} />
-                </Suspense>
-            ),
+            content:
+                activeTab === "business-info" ? (
+                    <Suspense fallback={<TabContentLoader />}>
+                        <BusinessInfoTabContent id={id} />
+                    </Suspense>
+                ) : null,
         },
         {
             label: "Reviews",
             value: "reviews" as TabValue,
-            content: (
-                <Suspense fallback={<TabContentLoader />}>
-                    <ReviewsTabContent id={id} sort={sort} />
-                </Suspense>
-            ),
+            content:
+                activeTab === "reviews" ? (
+                    <Suspense fallback={<TabContentLoader />}>
+                        <ReviewsTabContent id={id} sort={sort} />
+                    </Suspense>
+                ) : null,
         },
     ];
 

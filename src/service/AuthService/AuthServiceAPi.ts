@@ -4,6 +4,7 @@
 import { fetchWithAuth } from "@/lib/fetchWraper";
 import { jwtDecode } from "jwt-decode";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 
 // Secure cookies only in production — dev runs over http, where a Secure cookie
 // would be rejected by the browser.
@@ -324,7 +325,7 @@ export const changeUserPassword = async (
         "Content-Type": "application/json",
       },
       body: JSON.stringify(req.body),
-    });
+    }, { logoutOnUnauthorized: false }); // 401/403 here can mean "current password is wrong"
     const result = await res.json();
 
     console.log(result)
@@ -354,6 +355,7 @@ export const switchRole = async () => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };

@@ -4,6 +4,7 @@ import TagTypes from "@/helpers/TagTypes";
 import { fetchWithAuth } from "@/lib/fetchWraper";
 import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 
 // Secure cookies only in production (dev runs over http).
 const isProduction = process.env.NODE_ENV === "production";
@@ -35,6 +36,7 @@ export const updateProfile = async (
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -47,6 +49,7 @@ export const getMyAddresses = async () => {
     });
     return await res.json();
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -64,6 +67,7 @@ export const addAddress = async (
     if (result?.success) updateTag(TagTypes.address);
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -81,6 +85,7 @@ export const updateAddress = async (
     if (result?.success) updateTag(TagTypes.address);
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -96,6 +101,7 @@ export const deleteAddress = async (
     if (result?.success) updateTag(TagTypes.address);
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -111,6 +117,7 @@ export const setDefaultAddress = async (
     if (result?.success) updateTag(TagTypes.address);
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };

@@ -1,4 +1,5 @@
 import { fetchWithAuth } from "@/lib/fetchWraper";
+import { unstable_rethrow } from "next/navigation";
 
 type SearchParams = { [key: string]: string | string[] | undefined };
 
@@ -19,7 +20,8 @@ export const getAllStylists = async (searchParams: SearchParams = {}) => {
   try {
     const res = await fetchWithAuth(`/stylist-services/all?${params.toString()}`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -30,7 +32,8 @@ export const getStylistDetails = async (userId: string) => {
   try {
     const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { next: { revalidate: 60 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -41,7 +44,8 @@ export const getStylistServices = async (stylistId: string, page = 1, limit = 10
   try {
     const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { next: { revalidate: 60 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -52,7 +56,8 @@ export const getStylistPortfolio = async (stylistId: string) => {
   try {
     const res = await fetchWithAuth(`/profile/style-gallery-images/${stylistId}`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -63,7 +68,8 @@ export const getStylistBusinessInfo = async (stylistId: string) => {
   try {
     const res = await fetchWithAuth(`/profile/get-business-details-with-availability/${stylistId}`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -74,7 +80,8 @@ export const getRatingOverview = async (stylistId: string) => {
   try {
     const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { next: { revalidate: 60 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -85,7 +92,8 @@ export const getStylistReviews = async (stylistId: string, sort?: string) => {
   try {
     const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { next: { revalidate: 60 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -96,7 +104,8 @@ export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") 
   try {
     const res = await fetchWithAuth(`/legal?type=${type}`, { next: { revalidate: 300 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -107,7 +116,8 @@ export const getTopRatedStylists = async () => {
   try {
     const res = await fetchWithAuth(`/profile/top-rated-stylist`, { next: { revalidate: 300 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -118,7 +128,8 @@ export const getTopLikedPortfolio = async () => {
   try {
     const res = await fetchWithAuth(`/profile/get-top-liked-verified-portfolio`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -133,7 +144,8 @@ export const getCategories = async (page = 1, searchTerm?: string, limit?: numbe
     if (searchTerm) params.set("searchTerm", searchTerm);
     const res = await fetchWithAuth(`/categories?${params.toString()}`, { next: { revalidate: 300 } });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -144,7 +156,8 @@ export const getPortfolioByCategory = async (categoryId: string, page = 1) => {
   try {
     const res = await fetchWithAuth(`/profile/get-portfolio-list-by-category/${categoryId}?page=${page}`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };

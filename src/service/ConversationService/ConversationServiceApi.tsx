@@ -3,6 +3,7 @@
 import TagTypes from "@/helpers/TagTypes";
 import { fetchWithAuth } from "@/lib/fetchWraper";
 import { updateTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 
 // POST /chats/create — body: { targetId }
 export const createConversation = async (req: { body: any; params?: any }) => {
@@ -20,6 +21,7 @@ export const createConversation = async (req: { body: any; params?: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -39,6 +41,7 @@ export const sendFiles = async (req: { body: any; params?: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };

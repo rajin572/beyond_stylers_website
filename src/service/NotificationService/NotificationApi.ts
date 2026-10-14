@@ -1,4 +1,5 @@
 import { fetchWithAuth } from "@/lib/fetchWraper";
+import { unstable_rethrow } from "next/navigation";
 
 // GET /notifications/my-notifications → data.{ notification[], meta }
 // Server-side fetch for the SSR notifications page.
@@ -9,7 +10,8 @@ export const getMyNotifications = async (page = 1, limit = 10) => {
       { cache: "no-store" }
     );
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };

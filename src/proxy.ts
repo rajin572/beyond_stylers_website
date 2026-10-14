@@ -26,6 +26,11 @@ export async function proxy(request: NextRequest) {
 
   try {
     const decoded: any = decodedToken(accessToken);
+    // decodedToken() returns null (it doesn't throw) for a malformed token — clear the
+    // cookie via the logout route rather than leaving a dead session behind.
+    if (!decoded) {
+      return NextResponse.redirect(new URL("/api/auth/logout", href));
+    }
     // Only the customer role may enter these pages.
     if (decoded?.role === "user") {
       return NextResponse.next();
@@ -33,8 +38,9 @@ export async function proxy(request: NextRequest) {
     // Signed in but wrong role (e.g. a stylist) — send home, not to sign-in.
     return NextResponse.redirect(new URL("/", href));
   } catch {
-    // Malformed/undecodable token — treat as unauthenticated.
-    return NextResponse.redirect(new URL("/sign-in", href));
+    // Malformed/undecodable token — treat as unauthenticated and drop the cookie
+    // (the logout route clears it and lands on /sign-in).
+    return NextResponse.redirect(new URL("/api/auth/logout", href));
   }
 }
 

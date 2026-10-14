@@ -1,6 +1,7 @@
 "use server";
 import { fetchWithAuth } from "@/lib/fetchWraper";
 import { ICreateBookingBody, BookingStatus, IRescheduleRequestBody, ICancelRequestBody, IAcceptRejectCancelBody, IAcceptCancelCompleteBody } from "@/types";
+import { unstable_rethrow } from "next/navigation";
 
 export const createBooking = async (body: ICreateBookingBody) => {
   try {
@@ -10,7 +11,8 @@ export const createBooking = async (body: ICreateBookingBody) => {
       body: JSON.stringify(body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -20,7 +22,8 @@ export const getMyBookings = async (bookingStatus: BookingStatus, page = 1) => {
     const params = new URLSearchParams({ bookingStatus, page: String(page), limit: "10" });
     const res = await fetchWithAuth(`/booking/my-bookings?${params.toString()}`, { cache: "no-store" });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -35,7 +38,8 @@ export const requestReschedule = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -50,7 +54,8 @@ export const requestCancel = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -65,7 +70,8 @@ export const acceptCancelRequest = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -80,7 +86,8 @@ export const rejectCancelRequest = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -95,7 +102,8 @@ export const acceptOrCancelCompleteRequest = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };
@@ -110,7 +118,8 @@ export const createReview = async (
       body: JSON.stringify(req.body),
     });
     return await res.json();
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return null;
   }
 };

@@ -10,21 +10,29 @@ export const metadata = {
     robots: { index: false, follow: false },
 };
 
-const page = async () => {
-    // No I/O here at all — the address fetch lives entirely inside its own
-    // Suspense boundary below, so it never blocks the page shell or the other
-    // (data-free) tabs.
+const page = async ({
+    searchParams,
+}: {
+    searchParams: Promise<{ tab?: string }>;
+}) => {
+    const { tab } = await searchParams;
+    const activeTab = tab || "edit-profile";
+
+    // The address fetch lives inside its own Suspense boundary and is only built when
+    // the Address tab is active — elements passed as props to a client component are
+    // rendered on the server even if never mounted, so it would otherwise run for every tab.
     const tabs = [
         { label: "Edit Profile", value: "edit-profile", content: <EditProfileTab /> },
         { label: "Change Password", value: "change-password", content: <ChangePasswordTab /> },
         {
             label: "Address",
             value: "address",
-            content: (
-                <Suspense fallback={<TabContentLoader />}>
-                    <AddressTabAsync />
-                </Suspense>
-            ),
+            content:
+                activeTab === "address" ? (
+                    <Suspense fallback={<TabContentLoader />}>
+                        <AddressTabAsync />
+                    </Suspense>
+                ) : null,
         },
     ];
 

@@ -1,5 +1,6 @@
 "use server";
 import { fetchWithAuth } from "@/lib/fetchWraper";
+import { unstable_rethrow } from "next/navigation";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const addReport = async (req: { body: any; params: any }) => {
@@ -14,6 +15,7 @@ export const addReport = async (req: { body: any; params: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -30,6 +32,7 @@ export const addFeedback = async (req: { body: any; params: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -47,6 +50,7 @@ export const subscribe = async (req: { body: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -64,6 +68,7 @@ export const contactUs = async (req: { body: any; params: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };
@@ -81,6 +86,7 @@ export const applyCoupon = async (req: { body: any }) => {
 
     return result;
   } catch (error: any) {
+    unstable_rethrow(error);
     return Error(error);
   }
 };

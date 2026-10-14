@@ -29,14 +29,20 @@ const MyBookingPage = async ({
 
     // Each tab's content is its own Suspense-wrapped async Server Component —
     // it streams in independently once its own fetch resolves.
+    //
+    // IMPORTANT: only build the element for the ACTIVE tab. Elements passed as props
+    // to a client component are rendered on the server whether or not the client ever
+    // mounts them, so building all of them fired one backend request per status
+    // (6 per page load / tab switch) and threw 5 of the results away.
     const tabs = BOOKING_STATUS_OPTIONS.map((opt) => ({
         label: opt.label,
         value: opt.value,
-        content: (
-            <Suspense fallback={<TabContentLoader />}>
-                <BookingsForStatus status={opt.value} page={pageNum} />
-            </Suspense>
-        ),
+        content:
+            opt.value === activeStatus ? (
+                <Suspense fallback={<TabContentLoader />}>
+                    <BookingsForStatus status={opt.value} page={pageNum} />
+                </Suspense>
+            ) : null,
     }));
 
     return <MyBookingsPage activeStatus={activeStatus} tabs={tabs} />;
