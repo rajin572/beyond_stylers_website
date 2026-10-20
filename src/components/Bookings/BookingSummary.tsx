@@ -2,15 +2,19 @@
 
 import { memo } from "react";
 import { IService, IAppliedPromo } from "@/types";
+import BookingDepositBreakdown from "./BookingDepositBreakdown";
+import { IPaymentPlan } from "@/utils/bookingPayment";
 
 interface Props {
     services: IService[];
     promo: IAppliedPromo | null;
     discount: number;
     total: number;
+    // What is paid online now vs at the appointment.
+    paymentPlan?: IPaymentPlan | null;
 }
 
-const BookingSummary = ({ services, promo, discount, total }: Props) => (
+const BookingSummary = ({ services, promo, discount, total, paymentPlan }: Props) => (
     <div>
         <p className="font-semibold text-base-color text-sm mb-2">Booking Summary</p>
         <div className="flex flex-col gap-1.5 text-sm">
@@ -33,6 +37,11 @@ const BookingSummary = ({ services, promo, discount, total }: Props) => (
                 <span>£{total?.toFixed(2) ?? "0.00"}</span>
             </div>
         </div>
+        {paymentPlan && (
+            <div className="mt-4">
+                <BookingDepositBreakdown plan={paymentPlan} />
+            </div>
+        )}
     </div>
 );
 

@@ -8,6 +8,7 @@ import { getServerUrl } from "@/helpers/config/envConfig";
 import { AllImages } from "../../../../public/assets/AllImages";
 import { BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS, isBookingNoShow } from "@/utils/bookingStatus";
 import { getBookingAddress } from "@/utils/bookingLocation";
+import { DEPOSIT_PERCENT } from "@/utils/bookingPayment";
 import { IBooking } from "@/types";
 
 const REFUND_BADGES: Record<string, { label: string; className: string }> = {
@@ -78,7 +79,7 @@ const BookingCard = ({ booking, onViewDetails }: { booking: IBooking; onViewDeta
             </div>
             {booking?.needPayment && (
                 <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-secondary-color border border-violet-200 mt-3">
-                    30% Booking Payment Online
+                    {DEPOSIT_PERCENT}% Booking Payment Online
                 </span>
             )}
             {/* Divider */}

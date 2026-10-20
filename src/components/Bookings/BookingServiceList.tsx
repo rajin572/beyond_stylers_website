@@ -10,6 +10,8 @@ interface Props {
     canAddExtra: boolean;
     onRemove: (serviceId: string) => void;
     onAddExtra: () => void;
+    // Tag above the services, e.g. "30% deposit to book".
+    paymentTag?: string;
 }
 
 const BookingServiceList = ({
@@ -18,8 +20,12 @@ const BookingServiceList = ({
     canAddExtra,
     onRemove,
     onAddExtra,
+    paymentTag,
 }: Props) => (
     <div className="space-y-3">
+        {paymentTag ? (
+            <p className="text-right text-xs font-medium text-secondary-color">{paymentTag}</p>
+        ) : null}
         <div className="space-y-2">
             {services?.map((s) => (
                 <div

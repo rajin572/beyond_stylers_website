@@ -17,11 +17,13 @@ import BookingAddressPicker from "./BookingAddressPicker";
 import BookingNotes from "./BookingNotes";
 import BookingSummary from "./BookingSummary";
 import BookingExtraServicesModal from "./BookingExtraServicesModal";
+import { SecurePaymentNote, paymentButtonLabel, paymentTagLabel } from "./BookingDepositBreakdown";
 import AddNewAddressModal from "../ui/modal/AddNewAddressModal";
 import { AllImages } from "../../../public/assets/AllImages";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { checkPromo } from "@/service/BookingService/PromoApi";
 import { createBooking } from "@/service/BookingService/BookingApi";
+import { getPaymentPlan } from "@/utils/bookingPayment";
 import {
     parseDurationToMinutes,
     getScheduleForDate,
@@ -76,6 +78,8 @@ const BookingBuilder = ({
     const [promoError, setPromoError] = useState<string | null>(null);
 
     const [submitting, setSubmitting] = useState(false);
+    // True while we hand the user over to Stripe (keeps the button disabled).
+    const [redirecting, setRedirecting] = useState(false);
 
     const specialistImage = useMemo(
         () =>
@@ -98,6 +102,10 @@ const BookingBuilder = ({
     );
     const discount = promo ? (subtotal * promo.discountPercentage) / 100 : 0;
     const total = subtotal - discount;
+
+    // What the customer pays online now vs at the appointment — shown up front, before
+    // they confirm, so there is no surprise on the Stripe page.
+    const paymentPlan = useMemo(() => getPaymentPlan(businessDetails, total), [businessDetails, total]);
 
     const totalDuration = useMemo(
         () =>
@@ -210,10 +218,15 @@ const BookingBuilder = ({
             });
 
             if (res?.success) {
-                toast.success("Booking created successfully!");
-                if (res?.data?.paymentLink?.paymentUrl) {
-                    router.push(res?.data?.paymentLink?.paymentUrl)
+                const paymentUrl: string | undefined = res?.data?.paymentLink?.paymentUrl;
+                if (paymentUrl) {
+                    // The page already showed the Pay now / Pay at appointment split and the
+                    // button said what will be charged — go straight to Stripe (external URL,
+                    // so a full navigation rather than a client-side route change).
+                    setRedirecting(true);
+                    window.location.assign(paymentUrl);
                 } else {
+                    toast.success("Booking created successfully!");
                     router.push("/bookings/my-booking");
                 }
             } else {
@@ -268,6 +281,7 @@ const BookingBuilder = ({
                             canAddExtra={extraServices.length > 0}
                             onRemove={toggleExtra}
                             onAddExtra={openExtras}
+                            paymentTag={paymentTagLabel(paymentPlan)}
                         />
 
                         <hr className="border-gray-100" />
@@ -302,6 +316,7 @@ const BookingBuilder = ({
                             promo={promo}
                             discount={discount}
                             total={total}
+                            paymentPlan={paymentPlan}
                         />
 
                         {/* Date/time recap */}
@@ -323,11 +338,17 @@ const BookingBuilder = ({
                         <button
                             type="button"
                             onClick={handleConfirm}
-                            disabled={submitting}
+                            disabled={submitting || redirecting}
                             className="w-full bg-secondary-color text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity cursor-pointer mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            {submitting ? "Creating booking..." : "Confirm Booking"}
+                            {submitting || redirecting
+                                ? redirecting
+                                    ? "Redirecting to secure payment…"
+                                    : "Creating booking..."
+                                : paymentButtonLabel(paymentPlan)}
                         </button>
+
+                        <SecurePaymentNote plan={paymentPlan} />
 
                         {(!startTime || !selectedAddressId) && (
                             <div className="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-800 -mt-2 space-y-1">
