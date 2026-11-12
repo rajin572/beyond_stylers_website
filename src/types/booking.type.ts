@@ -52,7 +52,6 @@ type BookingStatus =
   | "pending_payment"
   | "active"
   | "rescheduled"
-  | "complete_request"
   | "completed"
   | "cancel_request"
   | "cancelled";
@@ -101,10 +100,6 @@ interface IBookingAddress {
   postalCode: string;
 }
 
-interface IAcceptCancelCompleteBody {
-  type?: "accept" | "cancel";
-  reason?: string;
-}
 
 interface IRescheduleDate {
   bookingDate: string;
@@ -164,7 +159,6 @@ export type {
   IRescheduleRequestBody,
   ICancelRequestBody,
   IAcceptRejectCancelBody,
-  IAcceptCancelCompleteBody,
   ICanceledReason,
   BookingStatus,
   IBookingStylist,

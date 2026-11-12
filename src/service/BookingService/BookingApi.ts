@@ -1,6 +1,6 @@
 "use server";
 import { fetchWithAuth } from "@/lib/fetchWraper";
-import { ICreateBookingBody, BookingStatus, IRescheduleRequestBody, ICancelRequestBody, IAcceptRejectCancelBody, IAcceptCancelCompleteBody } from "@/types";
+import { ICreateBookingBody, BookingStatus, IRescheduleRequestBody, ICancelRequestBody, IAcceptRejectCancelBody } from "@/types";
 import { unstable_rethrow } from "next/navigation";
 
 export const createBooking = async (body: ICreateBookingBody) => {
@@ -82,22 +82,6 @@ export const rejectCancelRequest = async (
   try {
     const res = await fetchWithAuth(`/booking/reject-cancel-request/${req.params.bookingId}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(req.body),
-    });
-    return await res.json();
-  } catch (error) {
-    unstable_rethrow(error);
-    return null;
-  }
-};
-
-export const acceptOrCancelCompleteRequest = async (
-  req = { params: { bookingId: "" }, body: {} as IAcceptCancelCompleteBody }
-) => {
-  try {
-    const res = await fetchWithAuth(`/booking/accept-or-cancel-complete-request/${req.params.bookingId}`, {
-      method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body),
     });

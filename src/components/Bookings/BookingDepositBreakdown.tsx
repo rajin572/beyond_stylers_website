@@ -11,9 +11,9 @@ export const formatMoney = (value: number) => `£${value.toFixed(2)}`;
 export const paymentTagLabel = (plan: IPaymentPlan) =>
     plan.mode === "onsite" ? "Pay at appointment" : `${DEPOSIT_PERCENT}% deposit to book`;
 
-/** Label for the primary button: "Pay £3.00 deposit and book", or "Book now" when nothing is paid online. */
+/** Label for the primary button: "Pay £5.50 and book" (deposit + booking fee), or "Book now" when nothing is paid online. */
 export const paymentButtonLabel = (plan: IPaymentPlan) =>
-    plan.mode === "onsite" ? "Book now" : `Pay ${formatMoney(plan.payNow)} deposit and book`;
+    plan.mode === "onsite" ? "Book now" : `Pay ${formatMoney(plan.payNow)} and book`;
 
 // "Pay now" (online) vs "Pay at appointment" (paid to the stylist).
 const BookingDepositBreakdown = ({ plan }: { plan: IPaymentPlan }) => (
@@ -24,7 +24,7 @@ const BookingDepositBreakdown = ({ plan }: { plan: IPaymentPlan }) => (
                 <p className="text-xs text-secondary-color">
                     {plan.mode === "onsite"
                         ? "Nothing to pay online"
-                        : `${DEPOSIT_PERCENT}% deposit to secure your slot`}
+                        : `${DEPOSIT_PERCENT}% deposit + ${formatMoney(plan.fee)} booking fee to secure your slot`}
                 </p>
             </div>
             <p className="text-2xl font-bold text-base-color shrink-0">{formatMoney(plan.payNow)}</p>

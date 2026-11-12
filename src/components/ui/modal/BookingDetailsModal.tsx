@@ -14,7 +14,6 @@ import {
     requestCancel,
     acceptCancelRequest,
     rejectCancelRequest,
-    acceptOrCancelCompleteRequest,
 } from "@/service/BookingService/BookingApi";
 import RescheduleRequestModal from "./RescheduleRequestModal";
 import BookingReasonModal from "./BookingReasonModal";
@@ -37,8 +36,6 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     const [cancelOpen, setCancelOpen] = useState(false);
     const [acceptCancelOpen, setAcceptCancelOpen] = useState(false);
     const [rejectCancelOpen, setRejectCancelOpen] = useState(false);
-    const [acceptCompleteOpen, setAcceptCompleteOpen] = useState(false);
-    const [declineCompleteOpen, setDeclineCompleteOpen] = useState(false);
     const [reviewOpen, setReviewOpen] = useState(false);
 
     // Cookie-based auth is only known on the client — gate behind `mounted` so
@@ -51,6 +48,15 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     if (!booking) return null;
     const stylist = booking.stylistId;
     const hasAdvancePayment = booking.needPayment === true;
+    // The online payment is the 30% deposit plus a flat service charge, but the backend only sends the
+    // combined `paidAmount` and a `totalAmount` without the charge. Recover the charge from its own
+    // numbers (in pence to avoid float drift): deposit = total − cash balance, charge = paid online −
+    // deposit. It is listed in the Service section and added to the shown Total, so that
+    // Paid Online + Due at Appointment = Total. Bookings made before the charge existed come out as 0.
+    const toPence = (value?: number) => Math.round((value ?? 0) * 100);
+    const depositPence = toPence(booking.totalAmount) - toPence(booking.remainingAmount);
+    const serviceChargePence = toPence(booking.paidAmount) - depositPence;
+    const showServiceCharge = hasAdvancePayment && depositPence > 0 && serviceChargePence > 0;
     const isNoShow = isBookingNoShow(booking);
 
     // ── Refund eligibility check based on 24h window from createdAt ──
@@ -193,9 +199,19 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                             </p>
                         </div>
                     )}
+                    {showServiceCharge && (
+                        <div className="flex justify-between">
+                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">Service charge</p>
+                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">
+                                £{(serviceChargePence / 100).toFixed(2)}
+                            </p>
+                        </div>
+                    )}
                     <div className="flex justify-between pt-3 mt-1 border-t border-neutral-100">
                         <p className={sectionText}>Total</p>
-                        <p className={sectionText}>£{booking.totalAmount?.toFixed(2)}</p>
+                        <p className={sectionText}>
+                            £{((toPence(booking.totalAmount) + (showServiceCharge ? serviceChargePence : 0)) / 100).toFixed(2)}
+                        </p>
                     </div>
                 </>
             ),
@@ -458,25 +474,6 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                         </div>
                     )}
 
-                {booking.bookingStatus === "complete_request" && (
-                    <div className="flex gap-3">
-                        <button
-                            type="button"
-                            onClick={() => setDeclineCompleteOpen(true)}
-                            className="flex-1 bg-white text-red-500 border border-red-200 text-sm font-semibold py-3.5 rounded-xl hover:bg-red-50 transition-colors cursor-pointer"
-                        >
-                            Decline
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setAcceptCompleteOpen(true)}
-                            className="flex-1 bg-emerald-600 text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-emerald-700 transition-colors cursor-pointer"
-                        >
-                            Accept
-                        </button>
-                    </div>
-                )}
-
                 {booking.bookingStatus === "completed" && !isNoShow && !booking.reviewId && (
                     <button
                         type="button"
@@ -543,36 +540,6 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                 toastSuccessMessage="Cancellation request rejected!"
                 onSuccess={onClose}
                 extraBody={{ cancelId: latestCancelReason?._id }}
-                requireReason={false}
-            />
-            <BookingReasonModal
-                open={acceptCompleteOpen}
-                onClose={() => setAcceptCompleteOpen(false)}
-                bookingId={booking._id}
-                action={acceptOrCancelCompleteRequest}
-                title="Accept Complete Request"
-                confirmMessage="Are you sure you want to accept this complete request? The booking will be marked as completed."
-                submitLabel="Accept"
-                submitClassName="bg-emerald-600"
-                toastLoadingMessage="Accepting complete request..."
-                toastSuccessMessage="Complete request accepted!"
-                onSuccess={onClose}
-                extraBody={{ type: "accept" }}
-                requireReason={false}
-            />
-            <BookingReasonModal
-                open={declineCompleteOpen}
-                onClose={() => setDeclineCompleteOpen(false)}
-                bookingId={booking._id}
-                action={acceptOrCancelCompleteRequest}
-                title="Decline Complete Request"
-                confirmMessage="Are you sure you want to decline this complete request?"
-                submitLabel="Decline"
-                submitClassName="bg-red-500"
-                toastLoadingMessage="Declining complete request..."
-                toastSuccessMessage="Complete request declined!"
-                onSuccess={onClose}
-                extraBody={{ type: "cancel" }}
                 requireReason={false}
             />
             <ReviewModal

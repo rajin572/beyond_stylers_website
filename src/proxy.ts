@@ -13,8 +13,27 @@ const userOnlyRoutes = [
   "/notifications",
 ];
 
+// Auth screens a signed-in customer has no reason to see (sign-in, sign-up + its OTP step,
+// forgot/reset password). Covers nested paths via `startsWith`.
+const authRoutes = ["/sign-in", "/join", "/forgot-password"];
+
+// A decodable, unexpired customer token. Expired or malformed tokens return false so the
+// user can still reach /sign-in to log in again.
+const hasActiveUserSession = (token?: string): boolean => {
+  if (!token) return false;
+  const decoded: any = decodedToken(token);
+  if (!decoded || decoded.role !== "user") return false;
+  return typeof decoded.exp !== "number" || decoded.exp * 1000 > Date.now();
+};
+
 export async function proxy(request: NextRequest) {
   const { pathname, href } = request.nextUrl;
+
+  if (authRoutes.some((route) => pathname.startsWith(route))) {
+    return hasActiveUserSession(request.cookies.get("bsw_access_token")?.value)
+      ? NextResponse.redirect(new URL("/", href))
+      : NextResponse.next();
+  }
 
   const isUserOnly = userOnlyRoutes.some((route) => pathname.startsWith(route));
   if (!isUserOnly) return NextResponse.next();
@@ -46,6 +65,12 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/sign-in",
+    "/sign-in/:path*",
+    "/join",
+    "/join/:path*",
+    "/forgot-password",
+    "/forgot-password/:path*",
     "/conversation",
     "/conversation/:path*",
     "/bookings/:path*",
