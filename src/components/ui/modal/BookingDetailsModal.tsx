@@ -20,6 +20,7 @@ import BookingReasonModal from "./BookingReasonModal";
 import ReviewModal from "./ReviewModal";
 import FAQGenerate from "@/components/shared/FAQGenerate";
 import { IBooking } from "@/types";
+import { BOOKING_FEE } from "@/utils/bookingPayment";
 
 const sectionCardClass = "p-4 rounded-[5px] shadow-[0px_0px_5px_0.5px_rgba(0,0,0,0.05)] outline outline-offset-[1px] outline-[#E5E5E5]";
 const sectionTitle = "text-sm sm:text-base lg:text-xl font-bold mb-3";
@@ -48,15 +49,15 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
     if (!booking) return null;
     const stylist = booking.stylistId;
     const hasAdvancePayment = booking.needPayment === true;
-    // The online payment is the 30% deposit plus a flat service charge, but the backend only sends the
-    // combined `paidAmount` and a `totalAmount` without the charge. Recover the charge from its own
-    // numbers (in pence to avoid float drift): deposit = total − cash balance, charge = paid online −
-    // deposit. It is listed in the Service section and added to the shown Total, so that
-    // Paid Online + Due at Appointment = Total. Bookings made before the charge existed come out as 0.
+    // Advance-payment bookings always show the flat £2.50 service charge (BOOKING_FEE), whatever the
+    // API's `paidAmount` holds, same as both dashboards. Worked in pence to avoid float drift:
+    // deposit = total − cash balance; paid online = deposit + charge; Total = totalAmount + charge,
+    // so Paid Online + Due at Appointment = Total. On-site bookings show no charge.
     const toPence = (value?: number) => Math.round((value ?? 0) * 100);
-    const depositPence = toPence(booking.totalAmount) - toPence(booking.remainingAmount);
-    const serviceChargePence = toPence(booking.paidAmount) - depositPence;
-    const showServiceCharge = hasAdvancePayment && depositPence > 0 && serviceChargePence > 0;
+    const depositPence = Math.max(0, toPence(booking.totalAmount) - toPence(booking.remainingAmount));
+    const showServiceCharge = hasAdvancePayment && depositPence > 0;
+    const serviceChargePence = showServiceCharge ? toPence(BOOKING_FEE) : 0;
+    const onlinePence = showServiceCharge ? depositPence + serviceChargePence : toPence(booking.paidAmount);
     const isNoShow = isBookingNoShow(booking);
 
     // ── Refund eligibility check based on 24h window from createdAt ──
@@ -210,7 +211,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                     <div className="flex justify-between pt-3 mt-1 border-t border-neutral-100">
                         <p className={sectionText}>Total</p>
                         <p className={sectionText}>
-                            £{((toPence(booking.totalAmount) + (showServiceCharge ? serviceChargePence : 0)) / 100).toFixed(2)}
+                            £{((toPence(booking.totalAmount) + serviceChargePence) / 100).toFixed(2)}
                         </p>
                     </div>
                 </>
@@ -232,7 +233,7 @@ const BookingDetailsModal = ({ booking, onClose }: { booking: IBooking | null; o
                             <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">
                                 {booking.paymentStatus === "unpaid" ? "Due Online Payment" : "Paid Online"}
                             </p>
-                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{booking.paidAmount?.toFixed(2)}</p>
+                            <p className="text-xs sm:text-sm text-[#323134]/50 font-medium">£{(onlinePence / 100).toFixed(2)}</p>
                         </div>
                     )}
                     {booking.remainingAmount > 0 && (
