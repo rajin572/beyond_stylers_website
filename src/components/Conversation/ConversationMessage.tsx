@@ -13,6 +13,8 @@ import {
 import ConversationMessageCard from "./ConversationMessageCard";
 import ConversationSendMessage from "./ConversationSendMessage";
 import Image from "next/image";
+import Link from "next/link";
+import { getStylistBusinessName } from "@/service/StylistService/StylistClientApi";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import {
   getSenderId,
@@ -23,6 +25,25 @@ import { ISignInUser } from "@/types";
 import { AllImages } from "../../../public/assets/AllImages";
 import { clientFetch } from "@/lib/clientFetch";
 import SpinLoader from "../ui/SpinLoader";
+
+// Wraps the chat header's avatar + name: a link to the pro's page when we know it,
+// otherwise a plain container.
+const ParticipantLink = ({
+  href,
+  className,
+  children,
+}: {
+  href: string | null;
+  className: string;
+  children: React.ReactNode;
+}) =>
+  href ? (
+    <Link href={href} className={className} title="View profile">
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
 
 const ConversationMessage = ({
   userData,
@@ -46,6 +67,26 @@ const ConversationMessage = ({
   const participant = selectedConversation?.userId;
 
   console.log(participant)
+
+  // The chat only carries the pro's user id, but stylist pages are addressed by business
+  // name, so look it up once per opened chat. Stays null (header not clickable) if the
+  // other person has no business profile or the lookup fails.
+  const participantId = participant?._id;
+  const [profileLink, setProfileLink] = useState<{ id: string; href: string } | null>(null);
+  useEffect(() => {
+    if (!participantId) return;
+    let cancelled = false;
+    getStylistBusinessName(participantId).then((name) => {
+      if (!cancelled && name) {
+        setProfileLink({ id: participantId, href: `/beauty-pros/${encodeURIComponent(name)}` });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [participantId]);
+  // Only use a link that belongs to the chat that is open now (not the previous one).
+  const profileHref = profileLink && profileLink.id === participantId ? profileLink.href : null;
 
   const handleBack = () => {
     dispatch(setSelectedChatUser(null));
@@ -218,7 +259,10 @@ const ConversationMessage = ({
                   className="text-2xl cursor-pointer text-secondary-color"
                 />
               </div>
-              <div className="flex justify-center items-center gap-2">
+              <ParticipantLink
+                href={profileHref}
+                className="flex justify-center items-center gap-2"
+              >
                 <Image
                   width={2000}
                   height={2000}
@@ -228,10 +272,12 @@ const ConversationMessage = ({
                       ? `${imageUrl}${participant.profileImage}`
                       : AllImages?.dummyProfile
                   }
-                  alt="Profile"
+                  alt={participant?.fullName ? `${participant.fullName} profile` : "Profile"}
                 />
                 <div>
-                  <span className="font-bold text-base sm:text-lg lg:text-xl flex items-center gap-1">
+                  <span
+                    className={`font-bold text-base sm:text-lg lg:text-xl flex items-center gap-1 ${profileHref ? "hover:text-secondary-color transition-colors" : ""}`}
+                  >
                     {participant?.fullName}
                     {onlineUsers?.includes(participant?._id) && (
                       <Tooltip title="Online">
@@ -240,7 +286,7 @@ const ConversationMessage = ({
                     )}
                   </span>
                 </div>
-              </div>
+              </ParticipantLink>
             </div>
           </div>
 
