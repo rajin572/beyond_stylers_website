@@ -1,67 +1,44 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/config/site";
+import { isIndexingAllowed } from "@/helpers/config/envConfig";
 import {
-  getAllStylists,
-  getCategories,
-} from "@/service/StylistService/StylistServiceApi";
-import { IStylist, ICategory } from "@/types";
+  categoryPath,
+  getAllPublicCategories,
+  getAllPublicStylists,
+  stylistPath,
+} from "@/lib/seoData";
 
-type ChangeFreq = MetadataRoute.Sitemap[number]["changeFrequency"];
+// Built per request from the API so new stylists and categories appear immediately.
+export const dynamic = "force-dynamic";
 
-const staticRoutes: {
-  path: string;
-  priority: number;
-  changeFrequency: ChangeFreq;
-}[] = [
-    { path: "/", priority: 1, changeFrequency: "daily" },
-    { path: "/beauty-pros", priority: 0.9, changeFrequency: "daily" },
-    { path: "/explore", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
-    { path: "/how-it-works", priority: 0.5, changeFrequency: "monthly" },
-    { path: "/contact", priority: 0.4, changeFrequency: "monthly" },
-    { path: "/terms-of-service", priority: 0.2, changeFrequency: "yearly" },
-    { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
-  ];
+const staticPaths = [
+  "/",
+  "/beauty-pros",
+  "/explore",
+  "/how-it-works",
+  "/about-us",
+  "/contact",
+  "/terms-of-service",
+  "/privacy-policy",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  // Non-live deployments publish an empty sitemap.
+  if (!isIndexingAllowed()) return [];
 
-  const base: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
-    url: `${siteConfig.url}${r.path}`,
-    lastModified: now,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  // Dynamic entries are best-effort: if the API is down we still emit the static pages.
+  const [stylists, categories] = await Promise.all([
+    getAllPublicStylists().catch(() => []),
+    getAllPublicCategories().catch(() => []),
+  ]);
 
-  // Dynamic entries are best-effort — if the API is unreachable at build/request
-  // time we still emit a valid sitemap of the static pages.
-  let stylistUrls: MetadataRoute.Sitemap = [];
-  try {
-    const res = await getAllStylists({ page: "1", limit: "100" });
-    const stylists: IStylist[] = res?.data ?? [];
-    stylistUrls = stylists.map((s) => ({
-      url: `${siteConfig.url}/beauty-pros/${encodeURIComponent(s.businessName)}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    }));
-  } catch {
-    stylistUrls = [];
-  }
-
-  let portfolioUrls: MetadataRoute.Sitemap = [];
-  try {
-    const res = await getCategories(1, undefined, 100);
-    const categories: ICategory[] = res?.data?.categories ?? [];
-    portfolioUrls = categories.map((c) => ({
-      url: `${siteConfig.url}/explore/${c._id}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
-  } catch {
-    portfolioUrls = [];
-  }
-
-  return [...base, ...stylistUrls, ...portfolioUrls];
+  return [
+    ...staticPaths.map((path) => ({ url: absoluteUrl(path) })),
+    // The stylist list endpoint has no updated date, so no lastmod (a fake "now" is worse).
+    ...stylists.map((s) => ({ url: absoluteUrl(stylistPath(s.businessName)) })),
+    ...categories.map((c) => ({
+      url: absoluteUrl(categoryPath(c._id)),
+      ...(c.updatedAt ? { lastModified: new Date(c.updatedAt) } : {}),
+    })),
+  ];
 }

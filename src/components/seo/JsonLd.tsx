@@ -1,5 +1,7 @@
 // Renders a JSON-LD structured-data script. Server component — safe to embed
 // anywhere in the tree. `data` may be a single schema object or an array.
+// `<` is escaped so API-supplied text (business names, reviews) can never close the
+// script tag early.
 const JsonLd = ({
   data,
 }: {
@@ -7,9 +9,7 @@ const JsonLd = ({
 }) => (
   <script
     type="application/ld+json"
-    // JSON.stringify output is safe here (no user-controlled </script> injection
-    // since we serialise plain data objects).
-    dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
   />
 );
 

@@ -44,8 +44,7 @@ export const updateProfile = async (
 export const getMyAddresses = async () => {
   try {
     const res = await fetchWithAuth(`/user-addresses/my-address`, {
-      cache: "force-cache",
-      next: { tags: [TagTypes.address] },
+      cache: "no-store",
     });
     return await res.json();
   } catch (error: any) {

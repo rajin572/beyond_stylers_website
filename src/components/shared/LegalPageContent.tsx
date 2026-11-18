@@ -12,7 +12,7 @@ interface Props {
 
 const LegalPageContent = ({ description, html, type }: Props) => {
     const Icon = type === "privacy" ? IoShieldCheckmarkOutline : IoDocumentTextOutline;
-    const label = type === "privacy" ? "Privacy & Security" : "Legal Agreement";
+    const label = type === "privacy" ? "Privacy Policy" : "Terms of Service";
 
     return (
         <div>
@@ -41,7 +41,7 @@ const LegalPageContent = ({ description, html, type }: Props) => {
                                 style={{ background: "linear-gradient(135deg, #99FDFF18, #D1B3FF28)", borderColor: "#8b48fb33" }}
                             >
                                 <Icon size={14} className="text-secondary-color" />
-                                <span className="text-secondary-color text-xs font-semibold uppercase tracking-widest">{label}</span>
+                                <h1 className="text-secondary-color text-xs font-semibold uppercase tracking-widest">{label}</h1>
                             </div>
                             <div className="flex-1 h-px" style={{ background: "linear-gradient(to right, #8b48fb33, transparent)" }} />
                         </div>

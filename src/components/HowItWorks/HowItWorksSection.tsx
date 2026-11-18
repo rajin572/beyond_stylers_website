@@ -4,7 +4,7 @@ import Container from '../ui/Container';
 import SectionBanner from '../ui/SectionBanner';
 import GradientCard from '../shared/GradientCard';
 
-const steps = [
+export const howItWorksSteps = [
     {
         id: '01',
         title: 'Browse without signing in',
@@ -74,9 +74,10 @@ const HowItWorksSection = () => {
 
             <Container className='relative min-h-[80vh] pb-10 z-10'>
                 <div className=' flex flex-col gap-16'>
-                    {steps.map((step) => (
+                    {howItWorksSteps.map((step, i) => (
                         <div
                             key={step.id}
+                            id={`step-${i + 1}`}
                             className={`flex flex-col md:flex-row items-center gap-8 ${step.imageLeft ? 'md:flex-row-reverse' : ''}`}
                         >
                             {/* Text side */}
@@ -109,12 +110,10 @@ const HowItWorksSection = () => {
                 <div className="relative pt-16 lg:pt-20">
                     <div className={`xl:text-6xl lg:text-5xl md:text-4xl sm:text-3xl text-2xl font-extrabold text-start tracking-wider font-cagliari`}>
 
-                        <h1 className="text-base-color">
-                            Why Clients Love
-                        </h1>
-                        <h1 className="text-secondary-color">
-                            Beyond Styles
-                        </h1>
+                        <h2>
+                            <span className="block text-base-color">Why Clients Love</span>
+                            <span className="block text-secondary-color">Beyond Styles</span>
+                        </h2>
 
                     </div>
 

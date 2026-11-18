@@ -10,7 +10,7 @@ import Navbar from "@/components/shared/Navbar";
 // import CustomCursor from "@/components/ui/Animation/CustomCursor";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
-import { siteJsonLd } from "@/lib/seo";
+import { publicRobots, siteJsonLd } from "@/lib/seo";
 import { getServerUrl } from "@/helpers/config/envConfig";
 
 const graphik = localFont({
@@ -39,9 +39,8 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: {
-    canonical: "/",
-  },
+  // No root canonical on purpose: it would be inherited by every page that doesn't set
+  // its own and point them all at the home page. Each page sets it via buildMetadata.
   formatDetection: {
     telephone: false,
     email: false,
@@ -63,17 +62,8 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     creator: siteConfig.twitter,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // Indexable only when NEXT_PUBLIC_ALLOW_INDEXING=true (the live site).
+  robots: publicRobots(),
   manifest: "/manifest.webmanifest",
   category: "beauty",
 };

@@ -26,11 +26,13 @@ interface PortfolioRecord {
 
 interface Props {
     categoryId: string;
+    /** Page heading (h1), e.g. "Braids looks". */
+    heading: string;
     portfolios: IPortfolioCategoryItem[];
     meta: IMeta | null;
 }
 
-const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
+const LooksDetailsInner = ({ categoryId, heading, portfolios, meta }: Props) => {
     const [modalRecord, setModalRecord] = useState<PortfolioRecord | null>(null);
     const [localPortfolios, setLocalPortfolios] = useState<IPortfolioCategoryItem[]>(portfolios);
     const searchParams = useSearchParams();
@@ -75,6 +77,9 @@ const LooksDetailsInner = ({ categoryId, portfolios, meta }: Props) => {
     return (
         <Container className="py-16 lg:py-20 mt-10 lg:mt-14">
             <BackToPreviousPage />
+            <h1 className="mt-4 mb-8 text-3xl lg:text-4xl xl:text-5xl font-extrabold font-cagliari text-base-color">
+                {heading}
+            </h1>
 
             {!localPortfolios?.length ? (
                 <p className="text-center text-gray-500 py-16">No portfolio items in this category yet.</p>

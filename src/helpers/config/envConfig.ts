@@ -14,6 +14,13 @@ export const getSiteUrl = () => {
   return url.replace(/\/$/, "");
 };
 
+// The ONE indexing switch. Only the live deployment sets NEXT_PUBLIC_ALLOW_INDEXING=true;
+// anything else (unset, "false", a typo) keeps search engines and AI crawlers out, so a
+// testing or preview copy is never indexed by accident. Baked in at build time — rebuild
+// after changing it.
+export const isIndexingAllowed = () =>
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
 export const mapsApiKey = () => {
   return process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
 };

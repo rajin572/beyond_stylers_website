@@ -28,16 +28,18 @@ const SectionBanner: React.FC<SectionBannerProps> = ({
         />
 
         <Container className="relative z-10 w-full h-full flex flex-col justify-center space-y-3.5 lg:space-y-5 items-center">
-          <div className={`xl:text-6xl lg:text-5xl sm:text-4xl text-3xl font-extrabold text-start font-cagliari flex items-center gap-2 sm:gap-3.5 lg:gap-5 ${wrapTitles ? "md:flex-row flex-col" : "flex-col"}`}>
+          <h1 className={`xl:text-6xl lg:text-5xl sm:text-4xl text-3xl font-extrabold text-start font-cagliari flex items-center gap-2 sm:gap-3.5 lg:gap-5 ${wrapTitles ? "md:flex-row flex-col" : "flex-col"}`}>
 
-            <h1 className="text-base-color">
+            <span className="text-base-color">
               {title}
-            </h1>
+            </span>
+            {/* Keeps a space between the words in the h1 text that crawlers read; flex ignores it visually. */}
+            {" "}
             <span className="text-secondary-color">
               {highlight}
             </span>
 
-          </div>
+          </h1>
           <p className="text-sm sm:text-base lg:text-lg xl:text-2xl text-base-color font-medium text-center">{description}</p>
 
         </Container>

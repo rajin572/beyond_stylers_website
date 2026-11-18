@@ -87,9 +87,9 @@ const ContactUsSection = () => {
 
                 {/* Right — form */}
                 <div className="flex flex-col gap-2">
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-base-color mb-10">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-base-color mb-10">
                         Get in touch
-                    </h2>
+                    </h1>
                     <p className="text-gray-500 text-sm mb-4">
                         You can reach us anytime via{' '}
                         <a

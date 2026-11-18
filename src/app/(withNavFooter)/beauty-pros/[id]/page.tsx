@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import TabContentLoader from "@/components/shared/TabContentLoader";
 import { getStylistDetails } from "@/service/StylistService/StylistServiceApi";
 import { getServerUrl } from "@/helpers/config/envConfig";
 import { siteConfig } from "@/config/site";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, toDescription } from "@/lib/seo";
 import { BusinessInfoTabContent, PortfolioTabContent, ReviewsTabContent, ServicesTabContent, StylistHeaderAsync } from "@/components/BeautyPros/ExploreTabContents";
 import SpecialistsDetailsPage from "@/components/BeautyPros/SpecialistsDetailsPage";
 
@@ -19,6 +20,14 @@ export async function generateMetadata({
     const res = await getStylistDetails(id);
     const stylist = res?.data;
 
+    // A stylist that doesn't exist must not be served as an empty 200 page (a "soft 404").
+    // Crawlers get metadata before streaming starts (htmlLimitedBots), so this returns a
+    // real 404 to them. `res === null` means the API was unreachable: that is NOT "missing",
+    // so we fall back to a generic title instead of de-indexing a real profile during an outage.
+    const isMissing =
+        !!res && (res.statusCode === 404 || res.statusCode === 400 || (res.success !== false && !stylist));
+    if (isMissing) notFound();
+
     if (!stylist) {
         return buildMetadata({ title: "Stylist", path: `/beauty-pros/${id}` });
     }
@@ -27,13 +36,16 @@ export async function generateMetadata({
     const address: string = stylist.location?.address || "";
     const rating = Number(stylist.averageRating ?? 0).toFixed(1);
     const reviews = stylist.totalReview ?? 0;
-    const description = `Book ${name}${address ? ` in ${address}` : ""} on ${siteConfig.name}. View portfolio, services and ${reviews} review${reviews === 1 ? "" : "s"} (${rating}★) and reserve your appointment online.`;
+    const description = toDescription(
+        `Book ${name}${address ? ` in ${address}` : ""} on ${siteConfig.name}. View portfolio, services and ${reviews} review${reviews === 1 ? "" : "s"}${reviews ? ` (${rating}★)` : ""} and reserve your appointment online.`,
+        160
+    );
     const image = stylist.coverPhoto
         ? `${getServerUrl()}${stylist.coverPhoto}`
         : undefined;
 
     return buildMetadata({
-        title: name,
+        title: `${name} – Book Hair & Beauty Online`,
         description,
         path: `/beauty-pros/${id}`,
         image,

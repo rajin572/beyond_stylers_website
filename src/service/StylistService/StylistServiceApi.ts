@@ -30,7 +30,7 @@ export const getAllStylists = async (searchParams: SearchParams = {}) => {
 
 export const getStylistDetails = async (userId: string) => {
   try {
-    const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { next: { revalidate: 60 } });
+    const res = await fetchWithAuth(`/stylist-services/all/${userId}`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
@@ -42,7 +42,7 @@ export const getStylistDetails = async (userId: string) => {
 
 export const getStylistServices = async (stylistId: string, page = 1, limit = 10) => {
   try {
-    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { next: { revalidate: 60 } });
+    const res = await fetchWithAuth(`/stylist-services/stylist/${stylistId}?page=${page}&limit=${limit}`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
@@ -78,7 +78,7 @@ export const getStylistBusinessInfo = async (stylistId: string) => {
 
 export const getRatingOverview = async (stylistId: string) => {
   try {
-    const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { next: { revalidate: 60 } });
+    const res = await fetchWithAuth(`/service-reviews/rating-breakdown/${stylistId}`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
@@ -90,7 +90,7 @@ export const getRatingOverview = async (stylistId: string) => {
 export const getStylistReviews = async (stylistId: string, sort?: string) => {
   const query = sort ? `?sort=${sort}` : "";
   try {
-    const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { next: { revalidate: 60 } });
+    const res = await fetchWithAuth(`/service-reviews/all/${stylistId}${query}`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
@@ -102,6 +102,7 @@ export const getStylistReviews = async (stylistId: string, sort?: string) => {
 
 export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") => {
   try {
+    // The only cached read on the site: legal text rarely changes (5 min, product decision).
     const res = await fetchWithAuth(`/legal?type=${type}`, { next: { revalidate: 300 } });
     return await res.json();
   } catch (error) {
@@ -114,7 +115,7 @@ export const getLegalContent = async (type: "termsCondition" | "privacyPolicy") 
 
 export const getTopRatedStylists = async () => {
   try {
-    const res = await fetchWithAuth(`/profile/top-rated-stylist`, { next: { revalidate: 300 } });
+    const res = await fetchWithAuth(`/profile/top-rated-stylist`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
@@ -142,7 +143,7 @@ export const getCategories = async (page = 1, searchTerm?: string, limit?: numbe
     params.set("page", String(page));
     if (limit) params.set("limit", String(limit));
     if (searchTerm) params.set("searchTerm", searchTerm);
-    const res = await fetchWithAuth(`/categories?${params.toString()}`, { next: { revalidate: 300 } });
+    const res = await fetchWithAuth(`/categories?${params.toString()}`, { cache: "no-store" });
     return await res.json();
   } catch (error) {
     unstable_rethrow(error);
