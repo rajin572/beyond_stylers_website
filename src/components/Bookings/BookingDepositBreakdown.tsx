@@ -24,7 +24,7 @@ const BookingDepositBreakdown = ({ plan }: { plan: IPaymentPlan }) => (
                 <p className="text-xs text-secondary-color">
                     {plan.mode === "onsite"
                         ? "Nothing to pay online"
-                        : `${DEPOSIT_PERCENT}% deposit + ${formatMoney(plan.fee)} booking fee to secure your slot`}
+                        : `${formatMoney(plan.payNow - plan.fee)} deposit + ${formatMoney(plan.fee)} booking fee`}
                 </p>
             </div>
             <p className="text-2xl font-bold text-base-color shrink-0">{formatMoney(plan.payNow)}</p>
