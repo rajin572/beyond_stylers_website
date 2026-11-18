@@ -155,6 +155,12 @@ const JoinClient = () => {
                         Log in
                     </Link>
                 </p>
+                <p className="text-center text-sm sm:text-base text-gray-500 mt-2">
+                    Are you a beauty professional?{" "}
+                    <a href="https://stylist.beyondstyles.co.uk/join/pro" className="text-secondary-color font-semibold">
+                        Join as a pro
+                    </a>
+                </p>
             </div>
         </AuthSectionTemplate>
     );

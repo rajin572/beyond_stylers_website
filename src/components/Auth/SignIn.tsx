@@ -109,7 +109,7 @@ const SignIn = () => {
                     {/* Footer */}
                     <p className="text-center text-xs sm:text-sm lg:text-base text-gray-500">
                         Don&apos;t have an account?{" "}
-                        <Link href="/join" className="text-secondary-color font-semibold">
+                        <Link href="/join/client" className="text-secondary-color font-semibold">
                             Sign up
                         </Link>
                     </p>

@@ -45,6 +45,8 @@ const ConversationMessage = ({
   const roomId = selectedConversation?._id;
   const participant = selectedConversation?.userId;
 
+  console.log(participant)
+
   const handleBack = () => {
     dispatch(setSelectedChatUser(null));
   };

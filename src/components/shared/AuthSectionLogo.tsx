@@ -14,7 +14,7 @@ const AuthSectionLogo = ({
   return (
     <div className={`${skip ? "hidden" : "block"} mt-10`}>
       {showLogo ? (
-        <Link href="/join">
+        <Link href="/join/client">
           <Image
             src={AllImages.logo}
             alt="Beyond Logo"

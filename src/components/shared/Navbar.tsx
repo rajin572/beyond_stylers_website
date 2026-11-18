@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AllImages } from "../../../public/assets/AllImages";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Dropdown, MenuProps } from "antd";
 import * as motion from "motion/react-client";
 import { useScroll, useMotionValueEvent } from "motion/react";
@@ -17,13 +17,13 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { useGetUserData } from "@/context/useGetUserData";
 import NotificationBell from "./NotificationBell";
 import { logout } from "@/service/AuthService/AuthServiceAPi";
+import Cookies from "js-cookie";
 import { ISignInUser } from "@/types";
 import { getServerUrl } from "@/helpers/config/envConfig";
 
 
 const Navbar = () => {
   const path = usePathname();
-  const router = useRouter();
   const rawUserData: ISignInUser | null = useGetUserData();
   const [mounted, setMounted] = useState(false);
   // Cookie-based auth is only known on the client. Gate it behind `mounted` so the
@@ -98,12 +98,19 @@ const Navbar = () => {
     };
   }, [mobileMenuOpen]);
 
-  const handleLogOut = () => {
-    logout();
-    router.push("/");
-    setTimeout(() => {
-      router.refresh();
-    }, 1000);
+  const handleLogOut = async () => {
+    // Wait for the server action to delete the auth cookies, then also clear them in the
+    // browser (they are not httpOnly) in case the action failed. Finish with a FULL page load:
+    // the navbar, socket and other client state read the cookie only when they mount, so a
+    // client-side router.push would leave them showing the old session.
+    try {
+      await logout();
+    } catch {
+      // fall through: the client-side removal below still ends the session
+    }
+    Cookies.remove("bsw_access_token", { path: "/" });
+    Cookies.remove("bsw_refresh_token", { path: "/" });
+    window.location.assign("/");
   };
 
 
@@ -300,7 +307,7 @@ const Navbar = () => {
                     </Link>
                     <Link
                       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                      href="/join"
+                      href="/join/client"
                       className=" px-4 py-1.5 rounded-full border-2 border-secondary-color bg-secondary-color text-primary-color"
                     >
                       Sign Up
@@ -323,7 +330,7 @@ const Navbar = () => {
                 >
                   Sign In
                 </Link>
-                <Link href="/join" className="group py-1! px-2! flex items-center gap-1 border-2 border-secondary-color! bg-secondary-color! text-primary-color! rounded-full">
+                <Link href="/join/client" className="group py-1! px-2! flex items-center gap-1 border-2 border-secondary-color! bg-secondary-color! text-primary-color! rounded-full">
                   <p className="font-semibold">Sign Up</p>
                   <div className="bg-primary-color p-0.5 rounded-full">
                     <HiOutlineLogin className=" text-xl text-secondary-color" />
